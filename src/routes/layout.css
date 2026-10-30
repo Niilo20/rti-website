@@ -2,6 +2,30 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+@font-face {
+	font-family: 'Noto Sans';
+	src: url('/fonts/NotoSans-Regular.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Noto Sans';
+	src: url('/fonts/NotoSans-Italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Noto Serif';
+	src: url('/fonts/NotoSerif-Regular.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
 /* RTI brand tokens from docs/design/DESIGN.md — Tailwind CSS v4. */
 @theme {
 	--color-rti-background: #ede4d8;
@@ -17,7 +41,7 @@
 	--color-rti-text-inverse: #f6efe6;
 	--color-rti-border-subtle: #c7b9aa;
 
-	/* Font files will be added when approved assets are available. */
+	/* Self-hosted Noto font families. */
 	--font-sans: 'Noto Sans', Arial, sans-serif;
 	--font-serif: 'Noto Serif', Georgia, serif;
 }
