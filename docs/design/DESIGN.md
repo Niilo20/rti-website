@@ -36,7 +36,7 @@ The plum is a **restrained accent**, not a dominant background. `border-subtle` 
 - Hero, section and service headings: **Noto Serif**, generally 700.
 - Tailwind: `font-sans` and `font-serif`; the CSS theme maps these to the approved families with fallbacks.
 - Use Finnish diacritics correctly (ä, ö, å), appropriate line height and responsive line breaks.
-- **Font files are not bundled yet**: theme names/fallbacks are configured, but Noto is not guaranteed to render until licensed font files are supplied and loaded. Prefer locally hosted font assets before final visual QA. Do not claim font fidelity before that is done.
+- **Noto font files are bundled and loaded locally** from `static/fonts/`: variable Noto Sans regular/italic and Noto Serif regular. The `@font-face` definitions are in `src/routes/layout.css`. Validate their appearance in browser QA. **License notices:** add the original corresponding Google Fonts `OFL.txt` files to the repository before public distribution; they are not yet included.
 - Use the approved full-name logo SVG; **do not render the brand mark as ordinary heading text**.
 
 ## Homepage visual direction
@@ -80,4 +80,4 @@ The following six review-only PNGs are committed under `docs/design/references/`
 
 Screenshot dimensions are visual references, not fixed responsive breakpoints. There is no supplied 1920px screenshot; assess that width through responsive QA rather than manufacturing a mockup.
 
-The **actual website assets** (approved final logo SVG, genuine photographs and locally hosted Noto font files) still need to be supplied under `static/brand/`, `static/images/`, and optionally `static/fonts/`. Do not confuse reference screenshots with production images, and do not claim those website assets are already present. No TopHat manifests or workflow material is required.
+The **actual website assets** are partially available: locally hosted Noto WOFF2 files exist under `static/fonts/`, while the approved final logo SVG and genuine photographs still need to be supplied under `static/brand/` and `static/images/`. Do not confuse reference screenshots with production images, and do not claim those website assets are already present. No TopHat manifests or workflow material is required.
