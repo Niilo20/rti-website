@@ -55,15 +55,29 @@ The eventual site navigation labels are **ETUSIVU, PALVELUT, REFERENSSIT, MIKKO,
 
 ## Responsive references and craftsmanship
 
-- **390px mobile:** primary narrow-screen treatment, compact header and mobile navigation.
-- **768px tablet:** portrait layout.
-- **1440px desktop:** primary composition, 900px initial viewport height with vertical scrolling beyond it.
-- **1920px wide desktop:** centered layout, previously targeted around a 1360px content max-width.
+- **390px mobile:** primary narrow-screen treatment, compact header and mobile navigation. Use the mobile design and its separate open-navigation reference.
+- **768px tablet:** portrait layout. Use the tablet design and its separate open-navigation reference.
+- **1280px desktop:** available current desktop design screenshot. Treat this as a design reference, **not** as a required CSS breakpoint.
+- **1440px desktop QA:** verify the intended composition at a 900px initial viewport height with vertical scrolling, adapting faithfully from the available desktop reference.
+- **1920px wide desktop QA:** verify centered layout, previously targeted around a 1360px content max-width; **no separate 1920px mockup has been provided**.
 - Also review **320px** for usability/no unintended horizontal overflow and intermediate widths. These are QA widths, **not mandatory CSS breakpoints**.
 - Verify hero crops, spacing rhythm, heading wrapping, readable contrast, touch targets, keyboard focus, navigation states and reduced-motion behavior. Adapt intentionally rather than cloning screenshots at rigid widths.
 
-## Reference files and assets — not yet imported
+## Available design screenshots and precedence
 
-Store final review-only screenshots in `docs/design/references/` (390 / 768 / 1440 / 1920). Store real website-ready files in `static/brand/`, `static/images/` and optionally `static/fonts/`.
+The following six review-only PNGs are committed under `docs/design/references/`. They guide **visual implementation** and should never be used as runtime page images.
 
-These locations are **planned, not claims that the files already exist**. Do not start design-fidelity implementation until the source screenshots and required approved assets are actually accessible in the working project. Do not copy any TopHat manifests, workflow rules or validation files here.
+| Reference file | Role |
+| --- | --- |
+| [`homepage-desktop-1280.png`](references/homepage-desktop-1280.png) | Current desktop layout reference; refine and verify at 1280px and 1440px |
+| [`homepage-mobile-390.png`](references/homepage-mobile-390.png) | Current 390px mobile homepage design |
+| [`homepage-mobile-390-navigation.png`](references/homepage-mobile-390-navigation.png) | Mobile navigation **open state**, not a separate page |
+| [`homepage-tablet-768.png`](references/homepage-tablet-768.png) | Current 768px portrait-tablet homepage design |
+| [`homepage-tablet-768-navigation.png`](references/homepage-tablet-768-navigation.png) | Tablet navigation **open state**, not a separate page |
+| [`original-homepage-mockup.png`](references/original-homepage-mockup.png) | **Historical reference only**: atmosphere and early composition; never override newer approved layouts or branding |
+
+**Authority:** For their respective viewport and navigation states, follow the newer named responsive screenshots rather than the historical mockup. For any conflicting detail, the latest explicit client/owner decision takes precedence. In particular, the approved **full-name Rakennustyö Immonen logo** (not the rejected acronym), **Noto Serif / Noto Sans**, and the agreed homepage content structure take precedence over outdated details visible in screenshots. Do not invent missing sections, logos, wording, assets or behavior to reconcile a conflict; raise it for owner review.
+
+Screenshot dimensions are visual references, not fixed responsive breakpoints. There is no supplied 1920px screenshot; assess that width through responsive QA rather than manufacturing a mockup.
+
+The **actual website assets** (approved final logo SVG, genuine photographs and locally hosted Noto font files) still need to be supplied under `static/brand/`, `static/images/`, and optionally `static/fonts/`. Do not confuse reference screenshots with production images, and do not claim those website assets are already present. No TopHat manifests or workflow material is required.
