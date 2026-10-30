@@ -30,10 +30,10 @@ Do not assume those checks test visual behavior or accessibility.
 
 ## Design and content authority
 
-1. Follow the **latest client-approved** mockups, genuine assets, content and explicit owner decisions. Verify those sources are present and accessible before visual implementation; they are not yet in the new starter repository.
+1. **Read `docs/design/DESIGN.md`** for the recovered palette, typography, layout decisions and reference-file locations. Follow the **latest client-approved** mockups, genuine assets, content and explicit owner decisions. The approved screenshots, final logo and photography have not yet been imported; verify they are accessible before visual implementation.
 2. If reference versions conflict, favor the most recent explicitly approved decision and flag meaningful uncertainty.
 3. Do **not** invent a new visual identity, logo, photographs, testimonials, completed projects, business claims, contact information or final copy.
-4. Approved direction: **Warm, Refined Craftsmanship**; earthy palette with restrained plum accents; dark header (`#232213` was approved); **Noto Serif** headings and **Noto Sans** body/UI. Older references to Libre Baskerville are superseded.
+4. Approved direction: **Warm, Refined Craftsmanship**; use the named Tailwind CSS v4 brand tokens in `src/routes/layout.css` instead of inventing hex values. **Noto Serif** headings and **Noto Sans** body/UI supersede Libre Baskerville. The families are configured but their font files are **not yet loaded**; add approved, licensed font assets before claiming visual fidelity.
 5. Use the full **Rakennustyö Immonen** name in the approved logo, **not** the rejected RTI acronym wordmark.
 6. Homepage composition: header → hero → 3 services → 4 reference previews → About Mikko → footer. Hero uses the approved evening terrace/pergola image, headline “Rakennetaan parempaa arkiympäristöä.” and plum “SOITA MIKOLLE” action, subject to the final approved copy and real telephone link.
 7. Use factual, modest Finnish copy and real work photography; do not substitute generic AI imagery or promotional filler.
