@@ -30,12 +30,12 @@ If approved materials are unavailable or contradict one another, flag the gap fo
 
 ## Responsive reference targets
 
-| Viewport width | Intent |
-| --- | --- |
-| **390px** | Primary mobile design; compact header and accessible mobile menu |
-| **768px** | Tablet portrait layout |
-| **1440px** | Primary desktop reference (initial viewport height 900px; page scrolls) |
-| **1920px** | Wide desktop with intentionally centered content (approx. 1360px maximum container, subject to approved design) |
+| Viewport width | Intent                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| **390px**      | Primary mobile design; compact header and accessible mobile menu                                                |
+| **768px**      | Tablet portrait layout                                                                                          |
+| **1440px**     | Primary desktop reference (initial viewport height 900px; page scrolls)                                         |
+| **1920px**     | Wide desktop with intentionally centered content (approx. 1360px maximum container, subject to approved design) |
 
 These are **manual QA checkpoints, not fixed CSS breakpoints**. Design fluidly between sizes, check 320px as a minimum usability/overflow fallback, and inspect intermediate widths where layout or navigation changes.
 
@@ -44,6 +44,7 @@ These are **manual QA checkpoints, not fixed CSS breakpoints**. Design fluidly b
 ### 1. Foundation and approved design inputs
 
 Tasks:
+
 - Confirm the final mockups, design decisions, Finnish content and actual RTI assets are accessible to Codex.
 - Establish reusable, minimal design tokens for colors, fonts, spacing and layout based on the approved references.
 - Confirm the homepage's semantic structure and the plan for shared header/footer without overengineering component abstractions.
@@ -55,6 +56,7 @@ Tasks:
 ### 2. Header, navigation and hero
 
 Tasks:
+
 - Build the approved full-name branding and five-label navigation presentation, current-page underline and keyboard-visible focus states.
 - Implement the sticky desktop header with its intended larger-to-compact scroll behavior.
 - Implement the 390px mobile header (reference height approximately 64px) and accessible menu overlay; handle focus, close behavior and page scrolling carefully.
@@ -65,6 +67,7 @@ Tasks:
 ### 3. Homepage content and footer
 
 Tasks:
+
 - Implement the three services cards with meaningful headings and approved copy.
 - Implement four references previews with supplied real project imagery and appropriate image descriptions.
 - Implement the About Mikko section using approved content and imagery.
@@ -76,6 +79,7 @@ Tasks:
 ### 4. Responsive refinement and craftsmanship
 
 Tasks:
+
 - Compare implementation side by side with approved designs at the four reference widths and inspect intermediate widths/320px fallback.
 - Refine spacing rhythm, line wrapping, typography, image crops, card behavior, visual hierarchy and header transitions.
 - Review hover, focus, active and menu states, touch targets and reduced-motion behavior.
@@ -86,6 +90,7 @@ Tasks:
 ### 5. Homepage acceptance: accessibility, SEO, performance and manual QA
 
 Tasks:
+
 - Review WCAG 2.2 AA-relevant basics: semantic landmarks/headings, labels, keyboard support, visible focus, contrast, image alternatives, zoom/reflow and motion preferences.
 - Verify Finnish language metadata, useful title/description, crawlable text, sensible heading hierarchy and real social-sharing metadata only when assets/URLs are known.
 - Review image formats, dimensions, lazy loading (except critical hero treatment), font loading, layout stability and unnecessary client-side JavaScript.
