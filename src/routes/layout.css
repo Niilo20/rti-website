@@ -1,3 +1,37 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/* RTI brand tokens from docs/design/DESIGN.md — Tailwind CSS v4. */
+@theme {
+	--color-rti-background: #ede4d8;
+	--color-rti-surface: #f6efe6;
+	--color-rti-surface-alt: #e4d4bf;
+	--color-rti-dark: #232213;
+	--color-rti-olive: #484730;
+	--color-rti-accent: #6c3e53;
+	--color-rti-accent-hover: #563044;
+	--color-rti-accent-active: #432535;
+	--color-rti-text-primary: #302c25;
+	--color-rti-text-secondary: #514b41;
+	--color-rti-text-inverse: #f6efe6;
+	--color-rti-border-subtle: #c7b9aa;
+
+	/* Font files will be added when approved assets are available. */
+	--font-sans: 'Noto Sans', Arial, sans-serif;
+	--font-serif: 'Noto Serif', Georgia, serif;
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		color: var(--color-rti-text-primary);
+		background-color: var(--color-rti-background);
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-serif);
+	}
+}
