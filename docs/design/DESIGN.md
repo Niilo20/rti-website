@@ -13,20 +13,20 @@ This is the **small, practical design reference** for the Rakennustyö Immonen h
 
 The actual source of truth for these colors in code is the `@theme` block in `src/routes/layout.css` (Tailwind CSS v4).
 
-| Design role | Hex | Tailwind utility example |
-| --- | --- | --- |
-| Page background | `#EDE4D8` | `bg-rti-background` |
-| Light surface / cards | `#F6EFE6` | `bg-rti-surface` |
-| Alternate sand surface | `#E4D4BF` | `bg-rti-surface-alt` |
-| Dark header | `#232213` | `bg-rti-dark` |
-| Olive supporting areas | `#484730` | `bg-rti-olive` |
-| Plum action / accent | `#6C3E53` | `bg-rti-accent` |
-| Plum hover | `#563044` | `hover:bg-rti-accent-hover` |
-| Plum active | `#432535` | `active:bg-rti-accent-active` |
-| Primary text | `#302C25` | `text-rti-text-primary` |
-| Secondary text | `#514B41` | `text-rti-text-secondary` |
-| Light text on dark surfaces | `#F6EFE6` | `text-rti-text-inverse` |
-| Subtle decorative border | `#C7B9AA` | `border-rti-border-subtle` |
+| Design role                 | Hex       | Tailwind utility example      |
+| --------------------------- | --------- | ----------------------------- |
+| Page background             | `#EDE4D8` | `bg-rti-background`           |
+| Light surface / cards       | `#F6EFE6` | `bg-rti-surface`              |
+| Alternate sand surface      | `#E4D4BF` | `bg-rti-surface-alt`          |
+| Dark header                 | `#232213` | `bg-rti-dark`                 |
+| Olive supporting areas      | `#484730` | `bg-rti-olive`                |
+| Plum action / accent        | `#6C3E53` | `bg-rti-accent`               |
+| Plum hover                  | `#563044` | `hover:bg-rti-accent-hover`   |
+| Plum active                 | `#432535` | `active:bg-rti-accent-active` |
+| Primary text                | `#302C25` | `text-rti-text-primary`       |
+| Secondary text              | `#514B41` | `text-rti-text-secondary`     |
+| Light text on dark surfaces | `#F6EFE6` | `text-rti-text-inverse`       |
+| Subtle decorative border    | `#C7B9AA` | `border-rti-border-subtle`    |
 
 The plum is a **restrained accent**, not a dominant background. `border-subtle` is decorative, **not** a body-text color or a guaranteed sufficiently contrasted control boundary. Test contrast in the actual UI.
 
@@ -44,6 +44,7 @@ The plum is a **restrained accent**, not a dominant background. `border-subtle` 
 **Warm, Refined Craftsmanship:** honest, grounded, welcoming. Earthy light sections, dark warm-olive navigation, calm spacing, readable typography, genuine work photography and small plum accents. No generic contractor stock photos, decorative startup gradients, fake claims or flashy motion.
 
 Homepage section order:
+
 1. Header and navigation
 2. Hero — approved evening terrace/pergola photograph, readable left gradient, “Rakennetaan parempaa arkiympäristöä.” and “SOITA MIKOLLE” action with verified telephone link
 3. Services — **three** previews
@@ -67,14 +68,14 @@ The eventual site navigation labels are **ETUSIVU, PALVELUT, REFERENSSIT, MIKKO,
 
 The following six review-only PNGs are committed under `docs/design/references/`. They guide **visual implementation** and should never be used as runtime page images.
 
-| Reference file | Role |
-| --- | --- |
-| [`homepage-desktop-1280.png`](references/homepage-desktop-1280.png) | Current desktop layout reference; refine and verify at 1280px and 1440px |
-| [`homepage-mobile-390.png`](references/homepage-mobile-390.png) | Current 390px mobile homepage design |
-| [`homepage-mobile-390-navigation.png`](references/homepage-mobile-390-navigation.png) | Mobile navigation **open state**, not a separate page |
-| [`homepage-tablet-768.png`](references/homepage-tablet-768.png) | Current 768px portrait-tablet homepage design |
-| [`homepage-tablet-768-navigation.png`](references/homepage-tablet-768-navigation.png) | Tablet navigation **open state**, not a separate page |
-| [`original-homepage-mockup.png`](references/original-homepage-mockup.png) | **Historical reference only**: atmosphere and early composition; never override newer approved layouts or branding |
+| Reference file                                                                        | Role                                                                                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`homepage-desktop-1280.png`](references/homepage-desktop-1280.png)                   | Current desktop layout reference; refine and verify at 1280px and 1440px                                           |
+| [`homepage-mobile-390.png`](references/homepage-mobile-390.png)                       | Current 390px mobile homepage design                                                                               |
+| [`homepage-mobile-390-navigation.png`](references/homepage-mobile-390-navigation.png) | Mobile navigation **open state**, not a separate page                                                              |
+| [`homepage-tablet-768.png`](references/homepage-tablet-768.png)                       | Current 768px portrait-tablet homepage design                                                                      |
+| [`homepage-tablet-768-navigation.png`](references/homepage-tablet-768-navigation.png) | Tablet navigation **open state**, not a separate page                                                              |
+| [`original-homepage-mockup.png`](references/original-homepage-mockup.png)             | **Historical reference only**: atmosphere and early composition; never override newer approved layouts or branding |
 
 **Authority:** For their respective viewport and navigation states, follow the newer named responsive screenshots rather than the historical mockup. For any conflicting detail, the latest explicit client/owner decision takes precedence. In particular, the approved **full-name Rakennustyö Immonen logo** (not the rejected acronym), **Noto Serif / Noto Sans**, and the agreed homepage content structure take precedence over outdated details visible in screenshots. Do not invent missing sections, logos, wording, assets or behavior to reconcile a conflict; raise it for owner review.
 
