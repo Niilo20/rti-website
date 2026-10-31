@@ -28,7 +28,7 @@ Scope: homepage header and hero only. No other sections, routes, dependencies or
 
 This is an owner-requested experiment, pending visual acceptance. Header and hero share a centered 2400px maximum outer width. The header surrounding region uses `rti-dark`; the hero-only wrapper uses the proposed `rti-hero-frame` token (`#18180F`, pending owner visual QA), with the page background remaining warm cream for following content; the existing 1360px inner content cap and gutters are unchanged. The photograph stays within the hero, using the existing `object-fit: cover` and `55% center` positioning. Ultrawide crops stop changing above 2400px; cover cropping remains intentional rather than stretching the image.
 
-Below 40rem, hero minimum height is `max(100vw, 400px)` instead of 640px. It remains content-driven: there is no fixed height, overflow clipping or type reduction. Existing image sources, typography, CTA, gradients and 48px/40px vertical padding are preserved. Tablet/desktop height rules remain unchanged.
+Below 40rem, hero minimum height is `max(100vw, 400px)` instead of 640px. It remains content-driven: there is no fixed height, overflow clipping or type reduction. Existing image sources, typography, CTA and 48px/40px vertical padding are preserved. The later neutral-overlay refinement is described below. Tablet/desktop height rules remain unchanged.
 
 The following checks are **CSS geometry calculations and approximate local Noto font measurements, not browser screenshots or rendered-layout tests**. Pillow/FreeType measured the bundled fonts at heading weight 700 and body weight 400, with existing font sizes, spacing and word wrapping. Estimated occupied height includes text, rule, CTA and vertical padding; browser shaping and rounding may differ.
 
@@ -55,7 +55,7 @@ Source review confirms that the cap uses `100%` (not viewport width) and leaves 
 
 Standard layout, spacing, typography, responsive sizes, brand colors, borders, hover/active states, disabled-link styling, dialog backdrop, skip-link positioning and reduced-motion handling now use Tailwind utilities. The compact header uses a data attribute and responsive group variant; all interaction logic is unchanged. Existing brand tokens are reused. Custom numeric values retain the established type sizes, fluid formulas and outer cap rather than introduce a new visual scale.
 
-Only 49 lines of component-scoped CSS remain: the shared active-page underline pseudo-element and the three responsive hero readability gradients. Keeping these selectors and layered gradients together is clearer than long pseudo-element/gradient class chains. A small shared `@utility content-width` in `layout.css` preserves the existing inner alignment without repeating its responsive formulas. Global fonts, theme tokens and accessibility defaults remain in the stylesheet; ordinary component CSS was not moved there.
+Component-scoped CSS is limited to the shared active-page underline pseudo-element and responsive hero readability gradients. Keeping these selectors and layered gradients together is clearer than long pseudo-element/gradient class chains. A small shared `@utility content-width` in `layout.css` preserves the existing inner alignment without repeating its responsive formulas. Global fonts, theme tokens and accessibility defaults remain in the stylesheet; ordinary component CSS was not moved there.
 
 The 2400px outer maximum, dark gutters, mobile `max(100vw, 400px)` minimum, image fallback/crop, text and CTA are preserved. Generated CSS was inspected for responsive sizing and compact/reduced-motion variants; browser visual and interaction regression checks remain pending as noted above.
 
@@ -66,6 +66,12 @@ The 2400px outer maximum, dark gutters, mobile `max(100vw, 400px)` minimum, imag
 - `src/routes/+page.svelte` owns homepage SEO metadata and the single main landmark, composing `Hero` inside it. The layout retains global stylesheet/favicon responsibilities and contains no homepage-specific hero markup.
 
 Source comparison verifies unchanged header contents and hero markup/styles (ignoring indentation), a single shared-header invocation, a single main landmark and unchanged SEO metadata. Type, lint and build checks pass. Browser verification of menu Escape/focus return/scroll locking, compact scrolling, image selection, CTA activation, layout shifts, horizontal overflow and visual appearance remains required; source equivalence does not establish rendered QA. Both components retain their independent 2400px outer caps, and the proposed hero-frame token is unchanged.
+
+## Neutral hero overlay refinement
+
+The overlay now uses only transparent neutral black, with no brand-color mixing. Mobile and tablet use 40% black at the top, increasing modestly to 45% at 45% of the hero height and remaining at 45% below it. There is no opaque bottom fade or stacked bottom gradient. Desktop (64rem and above) uses a left-to-right gradient: 65% black at the left, 45% at 45% width, and 8% at the right, retaining more of the terrace lighting on the image side.
+
+Only overlay CSS changed. The source photographs and responsive formats, image positioning, text, CTA, component structure, sizing, 2400px cap, hero-frame token and brand palette are unchanged. Source review verifies these boundaries; the required type/lint/build/diff checks pass. Final perceived color balance and text contrast over the actual responsive crops still require owner visual QA; no rendered browser or contrast audit is claimed.
 
 ## Required human review and manual QA
 

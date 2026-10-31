@@ -92,32 +92,13 @@
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		background: linear-gradient(
-			to bottom,
-			color-mix(in srgb, var(--color-rti-dark) 8%, transparent),
-			color-mix(in srgb, var(--color-rti-dark) 65%, transparent) 55%,
-			var(--color-rti-dark)
-		);
-	}
-	@media (min-width: 40rem) {
-		.hero::before {
-			background:
-				linear-gradient(
-					90deg,
-					color-mix(in srgb, var(--color-rti-dark) 78%, transparent),
-					color-mix(in srgb, var(--color-rti-dark) 20%, transparent)
-				),
-				linear-gradient(0deg, var(--color-rti-dark), transparent 90%);
-		}
+		/* Neutral darkening with a small increase behind mobile/tablet text. */
+		background: linear-gradient(to bottom, rgb(0 0 0 / 40%), rgb(0 0 0 / 45%) 45%);
 	}
 	@media (min-width: 64rem) {
 		.hero::before {
-			background: linear-gradient(
-				90deg,
-				color-mix(in srgb, var(--color-rti-dark) 80%, transparent),
-				color-mix(in srgb, var(--color-rti-dark) 45%, transparent) 45%,
-				color-mix(in srgb, var(--color-rti-dark) 8%, transparent)
-			);
+			/* Protect the text on the left while keeping the terrace lighting visible. */
+			background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 45%) 45%, rgb(0 0 0 / 8%));
 		}
 	}
 </style>
