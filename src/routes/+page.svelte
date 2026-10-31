@@ -1,5 +1,8 @@
 <script lang="ts">
 	import Hero from '#lib/components/home/Hero.svelte';
+	import ServicesPreview from '#lib/components/home/ServicesPreview.svelte';
+	import ReferencesPreview from '#lib/components/home/ReferencesPreview.svelte';
+	import AboutPreview from '#lib/components/home/AboutPreview.svelte';
 </script>
 
 <svelte:head>
@@ -12,4 +15,7 @@
 
 <main class="bg-rti-background" id="main" tabindex="-1">
 	<Hero />
+	<ServicesPreview />
+	<ReferencesPreview />
+	<AboutPreview />
 </main>
