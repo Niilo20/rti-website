@@ -32,6 +32,8 @@
 	--color-rti-surface: #f6efe6;
 	--color-rti-surface-alt: #e4d4bf;
 	--color-rti-dark: #232213;
+	/* Proposed ultrawide hero frame; pending owner visual QA. */
+	--color-rti-hero-frame: #18180f;
 	--color-rti-olive: #484730;
 	--color-rti-accent: #6c3e53;
 	--color-rti-accent-hover: #563044;
@@ -57,5 +59,36 @@
 	h2,
 	h3 {
 		font-family: var(--font-serif);
+	}
+}
+
+@layer base {
+	body {
+		margin: 0;
+	}
+	a,
+	button {
+		-webkit-tap-highlight-color: transparent;
+	}
+	a:focus-visible,
+	button:focus-visible {
+		outline: 3px solid var(--color-rti-text-inverse);
+		outline-offset: 5px;
+	}
+	main:focus {
+		outline: none;
+	}
+}
+
+/* Shared inner alignment; outer composition sizing uses utilities at each landmark. */
+@utility content-width {
+	width: min(100% - 40px, 1360px);
+	margin-inline: auto;
+
+	@media (min-width: 40rem) {
+		width: min(100% - 64px, 1360px);
+	}
+	@media (min-width: 64rem) {
+		width: min(100% - 128px, 1360px);
 	}
 }
