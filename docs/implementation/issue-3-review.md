@@ -51,6 +51,14 @@ The measurements suggest a practical starting point at ordinary text size, with 
 
 Source review confirms that the cap uses `100%` (not viewport width) and leaves inner widths below their parent width. No overflow-hiding workaround was added. Actual horizontal overflow, crop appearance and mobile content fit remain unverified in a browser because this session exposes no browser surfaces. Human QA must cover all nine widths above, plus text zoom and the existing menu/sticky states.
 
+## Tailwind CSS v4-first refactor
+
+Standard layout, spacing, typography, responsive sizes, brand colors, borders, hover/active states, disabled-link styling, dialog backdrop, skip-link positioning and reduced-motion handling now use Tailwind utilities. The compact header uses a data attribute and responsive group variant; all interaction logic is unchanged. Existing brand tokens are reused. Custom numeric values retain the established type sizes, fluid formulas and outer cap rather than introduce a new visual scale.
+
+Only 49 lines of component-scoped CSS remain: the shared active-page underline pseudo-element and the three responsive hero readability gradients. Keeping these selectors and layered gradients together is clearer than long pseudo-element/gradient class chains. A small shared `@utility content-width` in `layout.css` preserves the existing inner alignment without repeating its responsive formulas. Global fonts, theme tokens and accessibility defaults remain in the stylesheet; ordinary component CSS was not moved there.
+
+The 2400px outer maximum, dark gutters, mobile `max(100vw, 400px)` minimum, image fallback/crop, text and CTA are preserved. Generated CSS was inspected for responsive sizing and compact/reduced-motion variants; browser visual and interaction regression checks remain pending as noted above.
+
 ## Required human review and manual QA
 
 Review code and compare against the approved screenshots at 390/768/1280/1440/1920px, with 320px and intermediate widths. Check crops, text contrast, heading wraps, logo legibility, sticky scrolling, and 200% text zoom/reflow. Check keyboard and touch opening/closing, Escape, focus containment/return, page scroll restoration, resizing an open menu to desktop, and reduced-motion preferences. Verify that future links neither navigate nor jump to the page top. Inspect responsive image selection and fallback in browser tools.

@@ -78,36 +78,15 @@
 	}
 }
 
-/* Experimental outer composition cap; inner content keeps its existing alignment. */
-.composition-width {
-	width: min(100%, 2400px);
-	margin-inline: auto;
-}
-.content-width {
+/* Shared inner alignment; outer composition sizing uses utilities at each landmark. */
+@utility content-width {
 	width: min(100% - 40px, 1360px);
 	margin-inline: auto;
-}
-.skip-link {
-	position: fixed;
-	top: 8px;
-	left: 20px;
-	z-index: 30;
-	padding: 12px 16px;
-	background: var(--color-rti-surface);
-	color: var(--color-rti-text-primary);
-	transform: translateY(-160%);
-}
-.skip-link:focus {
-	transform: translateY(0);
-	outline-color: var(--color-rti-accent);
-}
-@media (min-width: 40rem) {
-	.content-width {
+
+	@media (min-width: 40rem) {
 		width: min(100% - 64px, 1360px);
 	}
-}
-@media (min-width: 64rem) {
-	.content-width {
+	@media (min-width: 64rem) {
 		width: min(100% - 128px, 1360px);
 	}
 }

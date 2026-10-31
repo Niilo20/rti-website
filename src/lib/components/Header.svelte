@@ -51,25 +51,41 @@
 </script>
 
 {#snippet wordmark()}
-	<span class="brand-line">RAKENNUSTYÖ</span>
-	<span class="brand-name">IMMONEN</span>
+	<span
+		class="text-[11px] leading-normal font-medium tracking-[0.12em] text-rti-surface-alt lg:text-[13px]"
+		>RAKENNUSTYÖ</span
+	>
+	<span class="text-[21px] leading-[1.2] font-bold tracking-[0.04em] lg:text-[25px]">IMMONEN</span>
 {/snippet}
 
-<a class="skip-link" href="#main">Siirry sisältöön</a>
-<div class="header-space">
-	<header class="composition-width" class:compact>
-		<div class="header-inner content-width">
+<a
+	class="fixed top-2 left-5 z-30 -translate-y-[160%] bg-rti-surface px-4 py-3 text-rti-text-primary focus:translate-y-0 focus:outline-rti-accent"
+	href="#main">Siirry sisältöön</a
+>
+<div class="h-16 bg-rti-dark sm:h-19 lg:h-22">
+	<header
+		class="group fixed inset-x-0 top-0 z-20 mx-auto w-full max-w-[2400px] bg-rti-dark text-rti-text-inverse"
+		data-compact={compact}
+	>
+		<div
+			class="content-width flex h-16 items-center justify-between sm:h-19 lg:grid lg:h-22 lg:grid-cols-[max-content_1fr_max-content] lg:gap-[clamp(20px,2vw,40px)] lg:transition-[height] lg:duration-180 lg:ease-[ease] lg:group-data-[compact=true]:h-16 lg:motion-reduce:transition-none"
+		>
 			<a
-				class="brand"
+				class="grid min-h-11 shrink-0 content-center font-sans whitespace-nowrap"
 				bind:this={homeLink}
 				href={resolve('/')}
 				aria-label="Rakennustyö Immonen – etusivu"
 			>
 				{@render wordmark()}
 			</a>
-			<nav class="desktop-nav" aria-label="Päänavigaatio">
+			<nav
+				class="desktop-nav hidden items-center gap-[clamp(16px,1.8vw,32px)] justify-self-center lg:flex"
+				aria-label="Päänavigaatio"
+			>
 				{#each items as item, i (item)}
 					<a
+						class="relative py-4 text-sm leading-normal font-semibold tracking-[0.1em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle"
+						class:current-page={i === 0}
 						href={i === 0 ? resolve('/') : '#'}
 						aria-current={i === 0 ? 'page' : undefined}
 						aria-disabled={i !== 0 ? 'true' : undefined}
@@ -78,12 +94,13 @@
 				{/each}
 			</nav>
 			<a
-				class="header-phone"
+				class="hidden min-h-12 items-center justify-center gap-3 rounded-md border border-rti-border-subtle px-4.5 py-2.5 text-sm leading-normal font-semibold tracking-[0.04em] whitespace-nowrap hover:bg-rti-olive active:bg-rti-accent-active lg:inline-flex"
 				href={`tel:${contactPhone.number}`}
 				aria-label={`Soita Mikolle: ${contactPhone.display}`}
 				aria-describedby="header-temporary-contact"
 			>
 				<svg
+					class="shrink-0 text-rti-surface-alt"
 					width="20"
 					height="20"
 					viewBox="0 0 24 24"
@@ -103,7 +120,7 @@
 				>Väliaikainen puhelinnumero. Vaihdettava ennen julkaisua.</span
 			>
 			<button
-				class="menu-toggle"
+				class="grid size-11 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
 				bind:this={menuButton}
 				aria-label="Avaa valikko"
 				aria-expanded={menuOpen}
@@ -125,14 +142,17 @@
 </div>
 
 <dialog
+	class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-rti-dark p-0 text-rti-text-inverse backdrop:bg-rti-dark"
 	id="mobile-menu"
 	bind:this={menu}
 	aria-label="Päänavigaatio"
 	onclose={() => (menuOpen = false)}
 >
-	<div class="menu-header content-width">
+	<div
+		class="content-width flex h-16 items-center justify-between border-b border-rti-border-subtle/15 sm:h-19"
+	>
 		<a
-			class="brand"
+			class="grid min-h-11 shrink-0 content-center font-sans whitespace-nowrap"
 			href={resolve('/')}
 			aria-label="Rakennustyö Immonen – etusivu"
 			onclick={() => closeMenu()}
@@ -140,7 +160,7 @@
 			{@render wordmark()}
 		</a>
 		<button
-			class="menu-toggle"
+			class="grid size-11 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
 			aria-label="Sulje valikko"
 			bind:this={closeButton}
 			onclick={() => closeMenu()}
@@ -156,9 +176,14 @@
 			>
 		</button>
 	</div>
-	<nav class="mobile-nav" aria-label="Mobiilin päänavigaatio">
+	<nav
+		class="px-6 pt-8 pb-12 sm:m-auto sm:max-w-140 sm:px-8 sm:pt-[clamp(48px,14vh,180px)] sm:pb-16"
+		aria-label="Mobiilin päänavigaatio"
+	>
 		{#each items as item, i (item)}
 			<a
+				class="relative block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle sm:py-6 sm:text-[28px]"
+				class:current-page={i === 0}
 				href={i === 0 ? resolve('/') : '#'}
 				aria-current={i === 0 ? 'page' : undefined}
 				aria-disabled={i !== 0 ? 'true' : undefined}
@@ -172,100 +197,8 @@
 </dialog>
 
 <style>
-	.header-space {
-		height: 64px;
-		background: var(--color-rti-dark);
-	}
-	header {
-		position: fixed;
-		inset: 0 0 auto;
-		z-index: 20;
-		background: var(--color-rti-dark);
-		color: var(--color-rti-text-inverse);
-	}
-	.header-inner,
-	.menu-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		height: 64px;
-	}
-	.brand {
-		display: grid;
-		align-content: center;
-		min-height: 44px;
-		flex-shrink: 0;
-		font-family: var(--font-sans);
-		white-space: nowrap;
-	}
-	.brand-line {
-		color: var(--color-rti-surface-alt);
-		font-size: 11px;
-		line-height: 1.5;
-		letter-spacing: 0.12em;
-		font-weight: 500;
-	}
-	.brand-name {
-		font-size: 21px;
-		line-height: 1.2;
-		letter-spacing: 0.04em;
-		font-weight: 700;
-	}
-	.desktop-nav,
-	.header-phone {
-		display: none;
-	}
-	.menu-toggle {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		color: inherit;
-		cursor: pointer;
-		border-radius: 2px;
-	}
-	.menu-toggle:hover {
-		background: var(--color-rti-olive);
-	}
-	dialog {
-		position: fixed;
-		inset: 0;
-		width: 100%;
-		max-width: none;
-		height: 100%;
-		height: 100dvh;
-		max-height: none;
-		margin: 0;
-		padding: 0;
-		border: 0;
-		background: var(--color-rti-dark);
-		color: var(--color-rti-text-inverse);
-		overflow-y: auto;
-	}
-	dialog::backdrop {
-		background: var(--color-rti-dark);
-	}
-	.menu-header {
-		border-bottom: 1px solid color-mix(in srgb, var(--color-rti-border-subtle) 15%, transparent);
-	}
-	.mobile-nav {
-		padding: 32px 24px 48px;
-	}
-	.mobile-nav a {
-		position: relative;
-		display: block;
-		padding: 20px 0;
-		font-size: 20px;
-		line-height: 1.4;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		border-bottom: 1px solid color-mix(in srgb, var(--color-rti-border-subtle) 12%, transparent);
-	}
-	a[aria-disabled='true'] {
-		color: var(--color-rti-border-subtle);
-		cursor: default;
-	}
-	a[aria-current='page']::after {
+	/* One active-page indicator shared by both navigation presentations. */
+	.current-page::after {
 		content: '';
 		position: absolute;
 		width: 48px;
@@ -274,91 +207,10 @@
 		left: 0;
 		background: var(--color-rti-border-subtle);
 	}
-	@media (min-width: 40rem) {
-		.header-space,
-		.header-inner,
-		.menu-header {
-			height: 76px;
-		}
-		.mobile-nav {
-			max-width: 560px;
-			margin: auto;
-			padding: clamp(48px, 14vh, 180px) 32px 64px;
-		}
-		.mobile-nav a {
-			font-size: 28px;
-			padding: 24px 0;
-		}
-	}
 	@media (min-width: 64rem) {
-		.header-space,
-		.header-inner {
-			height: 88px;
-		}
-		.header-inner {
-			display: grid;
-			grid-template-columns: max-content 1fr max-content;
-			gap: clamp(20px, 2vw, 40px);
-			transition: height 180ms ease;
-		}
-		.brand-line {
-			font-size: 13px;
-		}
-		.brand-name {
-			font-size: 25px;
-		}
-		.header-phone {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			gap: 12px;
-			min-height: 48px;
-			padding: 10px 18px;
-			border: 1px solid var(--color-rti-border-subtle);
-			border-radius: 6px;
-			font-size: 14px;
-			font-weight: 600;
-			letter-spacing: 0.04em;
-			white-space: nowrap;
-		}
-		.header-phone svg {
-			color: var(--color-rti-surface-alt);
-			flex-shrink: 0;
-		}
-		.header-phone:hover {
-			background: var(--color-rti-olive);
-		}
-		.header-phone:active {
-			background: var(--color-rti-accent-active);
-		}
-		.compact .header-inner {
-			height: 64px;
-		}
-		.menu-toggle {
-			display: none;
-		}
-		.desktop-nav {
-			display: flex;
-			align-items: center;
-			gap: clamp(16px, 1.8vw, 32px);
-			justify-self: center;
-		}
-		.desktop-nav a {
-			position: relative;
-			padding: 16px 0;
-			font-size: 14px;
-			line-height: 1.5;
-			letter-spacing: 0.1em;
-			font-weight: 600;
-		}
-		.desktop-nav a[aria-current='page']::after {
+		.desktop-nav .current-page::after {
 			width: 100%;
 			bottom: 7px;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.header-inner {
-			transition: none;
 		}
 	}
 </style>
