@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { contactPhone } from '#lib/contact.ts';
 
 	const items = ['ETUSIVU', 'PALVELUT', 'REFERENSSIT', 'MIKKO', 'YHTEYS'];
 	let compact = $state(false);
@@ -49,6 +50,11 @@
 	});
 </script>
 
+{#snippet wordmark()}
+	<span class="brand-line">RAKENNUSTYÖ</span>
+	<span class="brand-name">IMMONEN</span>
+{/snippet}
+
 <a class="skip-link" href="#main">Siirry sisältöön</a>
 <div class="header-space">
 	<header class:compact>
@@ -59,12 +65,7 @@
 				href={resolve('/')}
 				aria-label="Rakennustyö Immonen – etusivu"
 			>
-				<img
-					src="/brand/rakennustyo-immonen-logo.svg"
-					alt="Rakennustyö Immonen"
-					width="100"
-					height="100"
-				/>
+				{@render wordmark()}
 			</a>
 			<nav class="desktop-nav" aria-label="Päänavigaatio">
 				{#each items as item, i (item)}
@@ -76,6 +77,31 @@
 					>
 				{/each}
 			</nav>
+			<a
+				class="header-phone"
+				href={`tel:${contactPhone.number}`}
+				aria-label={`Soita Mikolle: ${contactPhone.display}`}
+				aria-describedby="header-temporary-contact"
+			>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+					><path
+						d="m5 3 4 1 1 5-3 2a15 15 0 0 0 6 6l2-3 5 1 1 4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"
+					/></svg
+				>
+				{contactPhone.display}
+			</a>
+			<span id="header-temporary-contact" class="sr-only"
+				>Väliaikainen puhelinnumero. Vaihdettava ennen julkaisua.</span
+			>
 			<button
 				class="menu-toggle"
 				bind:this={menuButton}
@@ -111,12 +137,7 @@
 			aria-label="Rakennustyö Immonen – etusivu"
 			onclick={() => closeMenu()}
 		>
-			<img
-				src="/brand/rakennustyo-immonen-logo.svg"
-				alt="Rakennustyö Immonen"
-				width="100"
-				height="100"
-			/>
+			{@render wordmark()}
 		</a>
 		<button
 			class="menu-toggle"
@@ -169,18 +190,28 @@
 		height: 64px;
 	}
 	.brand {
-		display: inline-flex;
-		align-items: center;
+		display: grid;
+		align-content: center;
+		min-height: 44px;
+		flex-shrink: 0;
+		font-family: var(--font-sans);
+		white-space: nowrap;
 	}
-	.brand img {
-		width: 54px;
-		height: 54px;
-		object-fit: contain;
-		transition:
-			width 180ms ease,
-			height 180ms ease;
+	.brand-line {
+		color: var(--color-rti-surface-alt);
+		font-size: 11px;
+		line-height: 1.5;
+		letter-spacing: 0.12em;
+		font-weight: 500;
 	}
-	.desktop-nav {
+	.brand-name {
+		font-size: 21px;
+		line-height: 1.2;
+		letter-spacing: 0.04em;
+		font-weight: 700;
+	}
+	.desktop-nav,
+	.header-phone {
 		display: none;
 	}
 	.menu-toggle {
@@ -248,10 +279,6 @@
 		.menu-header {
 			height: 76px;
 		}
-		.brand img {
-			width: 64px;
-			height: 64px;
-		}
 		.mobile-nav {
 			max-width: 560px;
 			margin: auto;
@@ -268,18 +295,43 @@
 			height: 88px;
 		}
 		.header-inner {
+			display: grid;
+			grid-template-columns: max-content 1fr max-content;
+			gap: clamp(20px, 2vw, 40px);
 			transition: height 180ms ease;
 		}
-		.brand img {
-			width: 80px;
-			height: 80px;
+		.brand-line {
+			font-size: 13px;
+		}
+		.brand-name {
+			font-size: 25px;
+		}
+		.header-phone {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 12px;
+			min-height: 48px;
+			padding: 10px 18px;
+			border: 1px solid var(--color-rti-border-subtle);
+			border-radius: 6px;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			white-space: nowrap;
+		}
+		.header-phone svg {
+			color: var(--color-rti-surface-alt);
+			flex-shrink: 0;
+		}
+		.header-phone:hover {
+			background: var(--color-rti-olive);
+		}
+		.header-phone:active {
+			background: var(--color-rti-accent-active);
 		}
 		.compact .header-inner {
 			height: 64px;
-		}
-		.compact .brand img {
-			width: 56px;
-			height: 56px;
 		}
 		.menu-toggle {
 			display: none;
@@ -287,7 +339,8 @@
 		.desktop-nav {
 			display: flex;
 			align-items: center;
-			gap: clamp(24px, 3vw, 48px);
+			gap: clamp(16px, 1.8vw, 32px);
+			justify-self: center;
 		}
 		.desktop-nav a {
 			position: relative;
@@ -303,8 +356,7 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.header-inner,
-		.brand img {
+		.header-inner {
 			transition: none;
 		}
 	}

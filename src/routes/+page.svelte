@@ -1,8 +1,6 @@
 <script lang="ts">
 	import Header from '#lib/components/Header.svelte';
-
-	// TEMPORARY OWNER-SUPPLIED NUMBER: replace with Mikko's verified number before production.
-	const temporaryPhone = '+358401231234';
+	import { contactPhone } from '#lib/contact.ts';
 </script>
 
 <svelte:head>
@@ -53,7 +51,11 @@
 				<h1 id="hero-heading">Rakennetaan parempaa arkiympäristöä.</h1>
 				<div class="hero-rule" aria-hidden="true"></div>
 				<p>Remontit ja rakennustyöt Kotkan seudulla – luotettavasti ja ammattitaidolla.</p>
-				<a class="call-action" href={`tel:${temporaryPhone}`} aria-describedby="temporary-contact">
+				<a
+					class="call-action"
+					href={`tel:${contactPhone.number}`}
+					aria-describedby="temporary-contact"
+				>
 					<svg
 						width="20"
 						height="20"

@@ -5,13 +5,13 @@ Scope: homepage header and hero only. No other sections, routes, dependencies or
 ## Owner decisions and design interpretation
 
 - All five navigation labels appear. ETUSIVU resolves to `/`; the four future-page links use `href="#"`, prevent default activation and expose `aria-disabled="true"`. They deliberately remain in keyboard order for inspection.
-- The hero CTA uses the owner-supplied temporary `+358401231234`. **Replace this number with Mikko's verified production number before publishing.** It is marked in source and in the CTA's accessible description.
-- The owner explicitly approved the supplied `static/brand/rakennustyo-immonen-logo.svg` for Issue #3 on 2026-10-31. Use it intact, including its RTI emblem and full name. This decision supersedes the older acronym prohibition in AGENTS.md for this asset. No alternate wordmark was invented.
+- The desktop header and hero CTAs share `src/lib/contact.ts` and use the owner-supplied temporary `+358401231234`. **Replace this number with Mikko's verified production number before publishing.** The header displays `040 123 1234`; both CTAs link to `tel:+358401231234`. The placeholder is marked in source and in each CTA's accessible description.
+- Latest visual-review decision: replace the rejected acronym logo with a temporary HTML/CSS wordmark, “RAKENNUSTYÖ” above emphasized “IMMONEN”, in both the header and navigation overlay. It uses existing Noto Sans and brand tokens. The supplied SVG remains unchanged and unused pending final logo approval. This supersedes the earlier approval of its use.
 - The approved intro is transcribed from the responsive screenshots: “Remontit ja rakennustyöt Kotkan seudulla – luotettavasti ja ammattitaidolla.”
 - Mobile uses the supplied square image; tablet/desktop use the wide image. Each has AVIF → WebP → JPEG fallback. The decorative image has empty alternative text, explicit dimensions and high fetch priority, without lazy loading.
 - The narrow reference's missing photograph is superseded by the explicit instruction to use the supplied mobile crop. CTA wording stays on one line where space permits instead of reproducing the reference's awkward split.
-- No screenshot phone number, email, business ID or other unverified contact information is copied into the header/menu. The tablet menu's unverified contact/footer blocks are omitted.
-- Header heights: 64px mobile, 76px tablet, 88px desktop; desktop compacts to 64px after 40px scrolling. Reserved document space prevents a content jump. Content width is capped at 1360px on wide screens.
+- The desktop header restores the outlined telephone CTA from the desktop reference using the owner-authorized placeholder, rather than the screenshot number. No screenshot email, business ID or other unverified contact information is copied into the header/menu. The tablet menu's unverified contact/footer blocks are omitted.
+- Header heights: 64px mobile, 76px tablet, 88px desktop; desktop compacts to 64px after 40px scrolling. Reserved document space prevents a content jump. Content width is capped at 1360px on wide screens. Desktop branding, navigation and phone occupy three grid columns with fluid gaps; the existing overlay presentation remains below 64rem.
 - Existing local Noto font configuration and brand tokens are preserved. The original font license notices remain a pre-existing public-distribution requirement described in DESIGN.md.
 
 ## Verification
