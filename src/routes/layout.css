@@ -32,6 +32,8 @@
 	--color-rti-surface: #f6efe6;
 	--color-rti-surface-alt: #e4d4bf;
 	--color-rti-dark: #232213;
+	/* Proposed ultrawide hero frame; pending owner visual QA. */
+	--color-rti-hero-frame: #18180f;
 	--color-rti-olive: #484730;
 	--color-rti-accent: #6c3e53;
 	--color-rti-accent-hover: #563044;

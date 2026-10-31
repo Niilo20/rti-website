@@ -26,7 +26,7 @@ Scope: homepage header and hero only. No other sections, routes, dependencies or
 
 ## Experimental outer cap and mobile square
 
-This is an owner-requested experiment, pending visual acceptance. Header and hero share a centered 2400px maximum outer width. Their surrounding regions use `rti-dark`; the existing 1360px inner content cap and gutters are unchanged. The photograph stays within the hero, using the existing `object-fit: cover` and `55% center` positioning. Ultrawide crops stop changing above 2400px; cover cropping remains intentional rather than stretching the image.
+This is an owner-requested experiment, pending visual acceptance. Header and hero share a centered 2400px maximum outer width. The header surrounding region uses `rti-dark`; the hero-only wrapper uses the proposed `rti-hero-frame` token (`#18180F`, pending owner visual QA), with the page background remaining warm cream for following content; the existing 1360px inner content cap and gutters are unchanged. The photograph stays within the hero, using the existing `object-fit: cover` and `55% center` positioning. Ultrawide crops stop changing above 2400px; cover cropping remains intentional rather than stretching the image.
 
 Below 40rem, hero minimum height is `max(100vw, 400px)` instead of 640px. It remains content-driven: there is no fixed height, overflow clipping or type reduction. Existing image sources, typography, CTA, gradients and 48px/40px vertical padding are preserved. Tablet/desktop height rules remain unchanged.
 
