@@ -6,7 +6,7 @@ This is the **small, practical design reference** for the Rakennustyö Immonen h
 
 - **Latest approved client mockups and direct decisions** have priority over historical drafts.
 - The palette below is recovered from the previous RTI "Warm, Refined Craftsmanship" design handoff. Verify its appearance against the latest approved screenshots during visual QA; do not silently change token values.
-- Old documents containing **four service cards, three reference previews, the RTI acronym logo, or Libre Baskerville headings are superseded** by later decisions.
+- Historical references showing **three service cards**, three reference previews, the RTI acronym logo, or Libre Baskerville headings are superseded by later decisions. The owner's latest decision is **four service cards** (31 October 2026); service names and copy remain subject to factual approval.
 - When imagery, logo artwork, final copy, or a screenshot is missing, flag it for the owner; do not improvise a replacement.
 
 ## Color palette
@@ -50,10 +50,12 @@ Homepage section order:
 
 1. Header and navigation
 2. Hero — approved evening terrace/pergola photograph, readable left gradient, “Rakennetaan parempaa arkiympäristöä.” and “SOITA MIKOLLE” action with verified telephone link
-3. Services — **three** previews
+3. Services — **four** previews, subject to confirmation of the fourth genuine service
 4. References — **four** real work previews
 5. About Mikko — genuine content and approved photograph
 6. Footer
+
+**Services layout (owner-approved 31 October 2026):** Use four equal cards in one row on wide desktops (approximately 1024px and above), a balanced 2 × 2 grid on tablets (approximately 640–1023px), and four vertically stacked cards on narrow mobile widths. Keep the section heading and introduction above the cards when using the four-column layout so each card has useful width. Treat widths as responsive guidance, not mandatory rigid breakpoints. Maintain the same spacing, typography, and accessible reading order as the approved design. The fourth service category, and all descriptions, must be confirmed against the client's real work; do not invent an offering merely to fill the grid or present temporary content as final.
 
 The eventual site navigation labels are **ETUSIVU, PALVELUT, REFERENSSIT, MIKKO, YHTEYS**, but only the homepage is in scope today. Do not create links that pretend unbuilt pages work; the temporary treatment needs owner approval.
 
