@@ -24,6 +24,33 @@ Scope: homepage header and hero only. No other sections, routes, dependencies or
 - Reviewed source for modal semantics, native Escape/focus containment, focus return, resize cleanup, overflow restoration, target sizes and reduced-motion handling.
 - **Rendered/browser/manual interaction checks were not performed.** No browser surface is available in this session (`cua.getState()` returned no browsers; in-app browser creation reported unavailable). Source review and passing commands do not establish visual fidelity or accessibility acceptance.
 
+## Experimental outer cap and mobile square
+
+This is an owner-requested experiment, pending visual acceptance. Header and hero share a centered 2400px maximum outer width. Their surrounding regions use `rti-dark`; the existing 1360px inner content cap and gutters are unchanged. The photograph stays within the hero, using the existing `object-fit: cover` and `55% center` positioning. Ultrawide crops stop changing above 2400px; cover cropping remains intentional rather than stretching the image.
+
+Below 40rem, hero minimum height is `max(100vw, 400px)` instead of 640px. It remains content-driven: there is no fixed height, overflow clipping or type reduction. Existing image sources, typography, CTA, gradients and 48px/40px vertical padding are preserved. Tablet/desktop height rules remain unchanged.
+
+The following checks are **CSS geometry calculations and approximate local Noto font measurements, not browser screenshots or rendered-layout tests**. Pillow/FreeType measured the bundled fonts at heading weight 700 and body weight 400, with existing font sizes, spacing and word wrapping. Estimated occupied height includes text, rule, CTA and vertical padding; browser shaping and rounding may differ.
+
+| Mobile viewport | Preferred hero minimum | Inner width | Existing heading size | Estimated occupied height |
+| --------------- | ---------------------- | ----------- | --------------------- | ------------------------- |
+| 320px           | 400px                  | 280px       | 27px                  | 344px                     |
+| 375px           | 400px                  | 335px       | 28.9px                | 351px                     |
+| 390px           | 400px                  | 350px       | 30px                  | 355px                     |
+| 430px           | 430px                  | 390px       | 33.1px                | 366px                     |
+| 480px           | 480px                  | 440px       | 37px                  | 380px                     |
+
+The measurements suggest a practical starting point at ordinary text size, with a three-line heading and two-line intro at these widths. The 400px floor is necessary below 400px, so 320/375/390px are intentionally taller than square. At 390px only about 45px remains beyond the estimated content and padding: this is a text-led composition with less uninterrupted photograph than the former 640px hero. Retain content growth for zoom, font fallback or longer text; do not force an exact square. Visual readability, CTA visibility, crop balance and whether additional height is desirable still require browser review before drawing a final visual conclusion.
+
+| Desktop viewport | Outer width | Dark gutter each side | Inner width | Hero minimum height |
+| ---------------- | ----------- | --------------------- | ----------- | ------------------- |
+| 1440px           | 1440px      | 0px                   | 1312px      | 742.5px             |
+| 1920px           | 1920px      | 0px                   | 1360px      | 760px               |
+| 2560px           | 2400px      | 80px                  | 1360px      | 760px               |
+| 3440px           | 2400px      | 520px                 | 1360px      | 760px               |
+
+Source review confirms that the cap uses `100%` (not viewport width) and leaves inner widths below their parent width. No overflow-hiding workaround was added. Actual horizontal overflow, crop appearance and mobile content fit remain unverified in a browser because this session exposes no browser surfaces. Human QA must cover all nine widths above, plus text zoom and the existing menu/sticky states.
+
 ## Required human review and manual QA
 
 Review code and compare against the approved screenshots at 390/768/1280/1440/1920px, with 320px and intermediate widths. Check crops, text contrast, heading wraps, logo legibility, sticky scrolling, and 200% text zoom/reflow. Check keyboard and touch opening/closing, Escape, focus containment/return, page scroll restoration, resizing an open menu to desktop, and reduced-motion preferences. Verify that future links neither navigate nor jump to the page top. Inspect responsive image selection and fallback in browser tools.

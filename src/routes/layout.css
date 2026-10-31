@@ -78,6 +78,11 @@
 	}
 }
 
+/* Experimental outer composition cap; inner content keeps its existing alignment. */
+.composition-width {
+	width: min(100%, 2400px);
+	margin-inline: auto;
+}
 .content-width {
 	width: min(100% - 40px, 1360px);
 	margin-inline: auto;

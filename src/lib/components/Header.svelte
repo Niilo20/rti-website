@@ -57,7 +57,7 @@
 
 <a class="skip-link" href="#main">Siirry sisältöön</a>
 <div class="header-space">
-	<header class:compact>
+	<header class="composition-width" class:compact>
 		<div class="header-inner content-width">
 			<a
 				class="brand"
@@ -174,6 +174,7 @@
 <style>
 	.header-space {
 		height: 64px;
+		background: var(--color-rti-dark);
 	}
 	header {
 		position: fixed;

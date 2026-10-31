@@ -13,7 +13,7 @@
 
 <Header />
 <main id="main" tabindex="-1">
-	<section class="hero" aria-labelledby="hero-heading">
+	<section class="hero composition-width" aria-labelledby="hero-heading">
 		<picture>
 			<source
 				media="(max-width: 39.999rem)"
@@ -81,6 +81,9 @@
 </main>
 
 <style>
+	main {
+		background: var(--color-rti-dark);
+	}
 	.hero {
 		position: relative;
 		isolation: isolate;
@@ -113,7 +116,8 @@
 	.hero-inner {
 		display: flex;
 		align-items: flex-end;
-		min-height: 640px;
+		/* Preferred square, with a 400px floor; content can expand at text zoom. */
+		min-height: max(100vw, 400px);
 		padding-block: 48px 40px;
 	}
 	.hero-copy {
