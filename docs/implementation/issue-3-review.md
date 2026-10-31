@@ -59,6 +59,14 @@ Only 49 lines of component-scoped CSS remain: the shared active-page underline p
 
 The 2400px outer maximum, dark gutters, mobile `max(100vw, 400px)` minimum, image fallback/crop, text and CTA are preserved. Generated CSS was inspected for responsive sizing and compact/reduced-motion variants; browser visual and interaction regression checks remain pending as noted above.
 
+## Component responsibilities
+
+- `src/lib/components/layout/SiteHeader.svelte` is the former `Header.svelte`, moved without changing its contents. The root layout renders it exactly once before page content. It retains the skip link, wordmark, navigation, dialog, focus/scroll management, compact-header state and associated styling.
+- `src/lib/components/home/Hero.svelte` owns the existing hero frame wrapper, section markup, responsive images, shared phone CTA and scoped gradients. Extraction adds no rendered wrapper or new props.
+- `src/routes/+page.svelte` owns homepage SEO metadata and the single main landmark, composing `Hero` inside it. The layout retains global stylesheet/favicon responsibilities and contains no homepage-specific hero markup.
+
+Source comparison verifies unchanged header contents and hero markup/styles (ignoring indentation), a single shared-header invocation, a single main landmark and unchanged SEO metadata. Type, lint and build checks pass. Browser verification of menu Escape/focus return/scroll locking, compact scrolling, image selection, CTA activation, layout shifts, horizontal overflow and visual appearance remains required; source equivalence does not establish rendered QA. Both components retain their independent 2400px outer caps, and the proposed hero-frame token is unchanged.
+
 ## Required human review and manual QA
 
 Review code and compare against the approved screenshots at 390/768/1280/1440/1920px, with 320px and intermediate widths. Check crops, text contrast, heading wraps, logo legibility, sticky scrolling, and 200% text zoom/reflow. Check keyboard and touch opening/closing, Escape, focus containment/return, page scroll restoration, resizing an open menu to desktop, and reduced-motion preferences. Verify that future links neither navigate nor jump to the page top. Inspect responsive image selection and fallback in browser tools.
