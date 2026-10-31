@@ -4,21 +4,21 @@ Related issue: [Homepage 3/5](https://github.com/VesaMalaska/rti-website/issues/
 
 ## Delivered for review
 
-- `home/ServicesPreview.svelte`: three cards with the owner-confirmed names **Remontit, Rakentaminen, Terassit**. Descriptions remain visibly unfinished pending approval.
+- `home/ServicesPreview.svelte`: four cards: provisional **Remontit, Rakentaminen, Terassit** plus an explicitly labeled development-only fourth-service reservation. All names and descriptions require client confirmation.
 - `home/ReferencesPreview.svelte`: four explicitly labeled content reservations with 4:3 image regions and olive caption areas. These are not published portfolio records.
 - `home/AboutPreview.svelte`: responsive image/text composition with an explicit missing-portrait notice and pending introduction.
 - `layout/SiteFooter.svelte`: shared footer rendered once after the page content by `+layout.svelte`; full-name typographic wordmark, navigation and centralized development contact number.
 - `+page.svelte` composes Hero → ServicesPreview → ReferencesPreview → AboutPreview inside the existing main landmark. Header, hero, metadata, fonts and palette are unchanged. No components were moved.
 
-The branch starts from `7aeb6ca`, the latest fetched `origin/main` and merge of PR #13. No additional pages, dependencies, tests, hosting configuration or deployment changes were introduced.
+The branch starts from `7aeb6ca` (PR #13) and integrates `2456635` from `origin/main` (PR #15, approved four-card Services specification), without conflicts or discarding Issue #4 work. No additional pages, dependencies, tests, hosting configuration or deployment changes were introduced.
 
 ## Owner decisions and content status
 
-The current responsive screenshots show four service categories and three reference previews. The assigned task takes precedence: three services and four references. During implementation the owner selected **Remontit, Rakentaminen, Terassit**, and confirmed that the reference/portrait materials are drafts and placeholders to be replaced later. No final service descriptions were supplied in that response; the older four-card copy has not been presented as final for this new selection.
+The latest owner decision and DESIGN.md supersede the earlier three-service requirement: four service cards and four references. **Remontit, Rakentaminen, Terassit** remain provisional and subject to client confirmation; the fourth category is unconfirmed. It is represented by a null entry in the component data and a visible development-only reservation, not an invented service. Replace that entry only once a genuine category is approved. All service descriptions remain outstanding. The owner also confirmed that reference/portrait materials are drafts and placeholders to be replaced later.
 
 | Area        | Status                                                                     | Required before content acceptance                                                                                 |
 | ----------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Services    | Structure and confirmed names implemented; awaiting genuine content        | Approve descriptions for the selected three services                                                               |
+| Services    | Four-card structure implemented; provisional content only                  | Confirm all four genuine categories, including the missing fourth, and approve every description                   |
 | References  | Four reserved cards implemented; final portfolio blocked by missing inputs | Select four genuine completed projects; approve photographs, publication permission, public descriptions and crops |
 | About Mikko | Image/text structure implemented; final content blocked by missing inputs  | Supply an approved genuine portrait and factual introduction; approve the composition                              |
 | Footer      | Shared structure implemented; contact content awaiting confirmation        | Replace centralized development number with verified number; supply any other details intended for publication     |
@@ -36,7 +36,7 @@ These components are ready for review as an unfinished content layout. **Issue #
 
 Existing brand tokens and the 1360px `content-width` utility are reused. Section compositions have a 2400px outer cap, with the cream background continuing beneath the hero, sand references section and dark footer. No new colors or global CSS were introduced.
 
-Service cards stack at narrow widths, use two columns from 40rem and three from 64rem. Section introductions move alongside their grids from 80rem. References use one column below 40rem and two above it to accommodate four items. About stacks below 48rem. The footer moves from one to two to three columns. Layout is content-driven, with `min-w-0` grid children and no fixed text heights. These choices require rendered comparison at reference and intermediate widths.
+Service cards stack below 40rem, use a 2 × 2 grid from 40rem, and four equal columns from 64rem. The Services heading/introduction stay above the cards at every width. Equal grid row sizing keeps cards aligned; desktop gaps and padding are reduced at 64rem before expanding again at 80rem to protect text width. Reference introductions move alongside their grids from 80rem. References use one column below 40rem and two above it to accommodate four items. About stacks below 48rem. The footer moves from one to two to three columns. Layout is content-driven, with `min-w-0` grid children and no fixed text heights. These choices require rendered comparison at reference and intermediate widths.
 
 The footer repeats the owner-approved interim navigation: home resolves to `/`; future destinations use `href="#"`, prevent default activation and expose `aria-disabled="true"`. A visible note explains that other pages are in preparation. Links have at least 44px target height and inherit the existing light focus outline on the dark footer. Content cards are noninteractive; no fake read-more or project links are added.
 
@@ -53,8 +53,9 @@ The footer displays `contactPhone.display` as text, with a visible development-o
 
 ## Required human code review and manual QA
 
-Run `pnpm dev` in a browser-enabled local environment. Compare against the committed responsive references while accounting for the explicit three-service/four-reference decision and pending content. Review at 320, 390, 768, 1280, 1440 and 1920px, intermediate widths around 640/768/1024/1280px, and 2560/3440px ultrawide. Verify:
+Run `pnpm dev` in a browser-enabled local environment. Compare against the committed responsive references while accounting for the approved four-service/four-reference decision and pending content. Review at 320, 390, 768, 1024, 1280, 1440 and 1920px, intermediate widths around 640/768/1024/1280px, and 2560/3440px ultrawide. Verify:
 
+- At 320/390px verify four stacked service cards; at 768px verify a balanced 2 × 2 grid; at 1024/1440/1920px verify one row of four equal cards with the heading above. Check breakpoint transitions, long Finnish words and future approved descriptions.
 - Warm background transitions, 1360px alignment, card gaps, section spacing and text wrapping; no horizontal overflow or clipped content at 200% zoom.
 - Header/hero crops and typography, existing mobile menu focus/close/scroll behavior and compact sticky-header transition after scrolling through the longer page.
 - Keyboard focus visibility in the footer, functional home links, and future links that announce unavailable status and do not jump or navigate.
