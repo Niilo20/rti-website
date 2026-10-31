@@ -6,7 +6,7 @@ Scope: homepage header and hero only. No other sections, routes, dependencies or
 
 - All five navigation labels appear. ETUSIVU resolves to `/`; the four future-page links use `href="#"`, prevent default activation and expose `aria-disabled="true"`. They deliberately remain in keyboard order for inspection.
 - The hero CTA uses the owner-supplied temporary `+358401231234`. **Replace this number with Mikko's verified production number before publishing.** It is marked in source and in the CTA's accessible description.
-- The supplied SVG is used intact. It contains an RTI emblem and the full name, conflicting with the older prohibition of the acronym in AGENTS.md. Latest main describes this as an approved asset, and the implementation request explicitly calls for existing assets; owner should confirm this asset in visual review. No alternate wordmark was invented.
+- The owner explicitly approved the supplied `static/brand/rakennustyo-immonen-logo.svg` for Issue #3 on 2026-10-31. Use it intact, including its RTI emblem and full name. This decision supersedes the older acronym prohibition in AGENTS.md for this asset. No alternate wordmark was invented.
 - The approved intro is transcribed from the responsive screenshots: “Remontit ja rakennustyöt Kotkan seudulla – luotettavasti ja ammattitaidolla.”
 - Mobile uses the supplied square image; tablet/desktop use the wide image. Each has AVIF → WebP → JPEG fallback. The decorative image has empty alternative text, explicit dimensions and high fetch priority, without lazy loading.
 - The narrow reference's missing photograph is superseded by the explicit instruction to use the supplied mobile crop. CTA wording stays on one line where space permits instead of reproducing the reference's awkward split.
