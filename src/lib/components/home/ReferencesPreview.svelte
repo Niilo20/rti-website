@@ -1,6 +1,30 @@
 <script lang="ts">
-	// Reserved layout slots, not portfolio records. No unapproved originals are published.
-	const referenceSlots = [1, 2, 3, 4] as const;
+	const references = [
+		{
+			slug: 'ulkorakennuksen-rakennus',
+			title: 'Ulkorakennuksen rakennus',
+			alt: 'Punainen ulkorakennus, puuterassi ja portaat metsän reunassa.'
+		},
+		{
+			slug: 'uuden-talon-rakennus',
+			title: 'Uuden talon rakennus',
+			alt: 'Vaalean talon puuverhoiltu julkisivu ja istutuksia sen edustalla.'
+		},
+		{
+			slug: 'uuden-talon-rakennus-2',
+			title: 'Uuden talon rakennus 2',
+			alt: 'Sinisen puuverhoillun talon katettu sisäänkäynti ja valkoiset portaat.'
+		},
+		{
+			slug: 'uuden-terassin-rakennus',
+			title: 'Uuden terassin rakennus',
+			alt: 'Talon vierustan puuterassi, puukaide ja rimoitettu näkösuoja.'
+		}
+	] as const;
+
+	// Match content-width gutters, the 24px card gap and the 1:2 section split at xl.
+	const imageSizes =
+		'(min-width: 1488px) 425px, (min-width: 1280px) calc((100vw - 212px) / 3), (min-width: 1024px) calc((100vw - 152px) / 2), (min-width: 640px) calc((100vw - 88px) / 2), calc(100vw - 40px)';
 </script>
 
 <div class="bg-rti-surface-alt">
@@ -15,24 +39,37 @@
 				</h2>
 				<div class="my-5 h-0.5 w-10 bg-rti-accent" aria-hidden="true"></div>
 				<p class="max-w-prose leading-relaxed text-rti-text-secondary">
-					Sisältö valmisteilla. Neljä esiteltävää kohdetta, niiden kuvat ja julkaistavat tiedot
-					odottavat hyväksyntää.
+					Kuvia neljästä rakennuskohteesta. Tarkemmat kohdetiedot odottavat hyväksyntää.
 				</p>
 			</div>
 			<ul class="grid gap-6 sm:grid-cols-2">
-				{#each referenceSlots as slot (slot)}
+				{#each references as reference (reference.slug)}
+					{@const coverPath = `/images/references/${reference.slug}/cover`}
 					<li
 						class="min-w-0 overflow-hidden rounded-sm border border-rti-border-subtle bg-rti-surface"
 					>
-						<div
-							class="flex aspect-[4/3] items-center justify-center p-6 text-center text-sm leading-relaxed text-rti-text-secondary"
-						>
-							Hyväksytty kohdekuva puuttuu
-						</div>
+						<picture>
+							<source
+								type="image/avif"
+								srcset={`${coverPath}/640.avif 640w, ${coverPath}/960.avif 960w`}
+								sizes={imageSizes}
+							/>
+							<img
+								src={`${coverPath}/640.webp`}
+								srcset={`${coverPath}/640.webp 640w, ${coverPath}/960.webp 960w`}
+								sizes={imageSizes}
+								alt={reference.alt}
+								width="960"
+								height="720"
+								loading="lazy"
+								decoding="async"
+								class="block aspect-[4/3] w-full object-cover"
+							/>
+						</picture>
 						<div class="bg-rti-olive p-5 text-rti-text-inverse sm:p-6">
-							<h3 class="text-xl leading-snug font-bold">Kohdepaikka {slot}</h3>
+							<h3 class="text-xl leading-snug font-bold">{reference.title}</h3>
 							<p class="mt-2 text-sm leading-relaxed">
-								Kohde ja julkaistavat tiedot vahvistamatta.
+								Tarkemmat kohdetiedot odottavat hyväksyntää.
 							</p>
 						</div>
 					</li>
