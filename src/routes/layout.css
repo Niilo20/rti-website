@@ -53,6 +53,8 @@
 		font-family: var(--font-sans);
 		color: var(--color-rti-text-primary);
 		background-color: var(--color-rti-background);
+		/* Leave room for the expanded sticky header and keyboard focus outline. */
+		scroll-padding-block-start: 7rem;
 	}
 
 	h1,
