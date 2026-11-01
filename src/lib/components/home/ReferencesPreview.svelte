@@ -46,9 +46,9 @@
 				{#each references as reference (reference.slug)}
 					{@const coverPath = `/images/references/${reference.slug}/cover`}
 					<li
-						class="min-w-0 overflow-hidden rounded-sm border border-rti-border-subtle bg-rti-surface"
+						class="flex min-w-0 flex-col overflow-hidden rounded-sm border border-rti-border-subtle bg-rti-surface"
 					>
-						<picture>
+						<picture class="block shrink-0">
 							<source
 								type="image/avif"
 								srcset={`${coverPath}/640.avif 640w, ${coverPath}/960.avif 960w`}
@@ -66,7 +66,7 @@
 								class="block aspect-[4/3] w-full object-cover"
 							/>
 						</picture>
-						<div class="bg-rti-olive p-5 text-rti-text-inverse sm:p-6">
+						<div class="flex-1 bg-rti-olive p-5 wrap-anywhere text-rti-text-inverse sm:p-6">
 							<h3 class="text-xl leading-snug font-bold">{reference.title}</h3>
 							<p class="mt-2 text-sm leading-relaxed">
 								Tarkemmat kohdetiedot odottavat hyväksyntää.

@@ -9,7 +9,7 @@
 	<div class="mx-auto max-w-[2400px] py-12 sm:py-14 lg:py-16">
 		<div class="content-width">
 			<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
-				<div>
+				<div class="min-w-0 wrap-anywhere">
 					<a
 						class="inline-grid min-h-11 content-center font-sans"
 						href={resolve('/')}
@@ -24,7 +24,7 @@
 						>
 					</a>
 				</div>
-				<nav aria-label="Alatunnisteen navigaatio">
+				<nav class="min-w-0 wrap-anywhere" aria-label="Alatunnisteen navigaatio">
 					<ul class="grid gap-1">
 						{#each pages as page, i (page)}
 							<li>
@@ -43,7 +43,7 @@
 						Muut sivut ovat valmisteilla.
 					</p>
 				</nav>
-				<div>
+				<div class="min-w-0 wrap-anywhere">
 					<h2 class="font-sans text-sm font-semibold tracking-wide">YHTEYSTIEDOT</h2>
 					<p class="mt-4 leading-relaxed">Puhelin: {contactPhone.display}</p>
 					<p class="mt-3 max-w-prose text-sm leading-relaxed text-rti-surface-alt">

@@ -13,10 +13,11 @@
 				on vielä avoin.
 			</p>
 		</div>
-		<ul class="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-6">
+		<!-- Shared content rows align descriptions when a neighbouring title wraps. -->
+		<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 xl:gap-6">
 			{#each services as service (service ?? 'pending-service')}
 				<li
-					class="flex min-w-0 flex-col rounded-sm border border-rti-border-subtle bg-rti-surface p-6 sm:p-7 lg:p-5 xl:p-7"
+					class="flex min-w-0 flex-col rounded-sm border border-rti-border-subtle bg-rti-surface p-6 wrap-anywhere sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-0 sm:p-7 lg:p-5 xl:p-7"
 				>
 					<p class="mb-6 text-xs font-semibold tracking-widest text-rti-text-secondary">
 						KEHITYSVERSIO
