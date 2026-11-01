@@ -6,6 +6,8 @@
 </script>
 
 <svelte:head>
+	<!-- Development content: remove only after publication blockers and owner review are resolved. -->
+	<meta name="robots" content="noindex, nofollow" />
 	<title>Rakennustyö Immonen – remontit ja rakennustyöt Kotkan seudulla</title>
 	<meta
 		name="description"

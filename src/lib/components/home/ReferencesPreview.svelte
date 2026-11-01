@@ -54,9 +54,14 @@
 								srcset={`${coverPath}/640.avif 640w, ${coverPath}/960.avif 960w`}
 								sizes={imageSizes}
 							/>
-							<img
-								src={`${coverPath}/640.webp`}
+							<source
+								type="image/webp"
 								srcset={`${coverPath}/640.webp 640w, ${coverPath}/960.webp 960w`}
+								sizes={imageSizes}
+							/>
+							<img
+								src={`${coverPath}/640.jpg`}
+								srcset={`${coverPath}/640.jpg 640w, ${coverPath}/960.jpg 960w`}
 								sizes={imageSizes}
 								alt={reference.alt}
 								width="960"
