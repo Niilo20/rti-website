@@ -119,7 +119,7 @@ The planned homepage structure is:
 
 1. Shared site header
 2. Hero
-3. Three service previews
+3. Four service previews
 4. Four reference previews
 5. About Mikko
 6. Shared site footer
