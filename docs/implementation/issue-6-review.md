@@ -11,16 +11,16 @@ inspected all six design-reference PNGs as a contact sheet. Later owner decision
 (four services/references, genuine covers, temporary full-name wordmark, current
 hero/header refinements) supersede older screenshot details.
 
-| Classification                       | Finding                                                                                                                                                                               | Action                                                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Confirmed technical defect           | `adapter-auto` does not produce the intended standalone static site; no prerender option exists.                                                                                      | Replace with compatible official static adapter and root prerender; retain hydration for menu/placeholder safeguards.      |
-| Confirmed technical defect           | Default crawl policy and absent noindex allow unfinished descriptions and the temporary telephone number to enter search results if a preview is public.                              | Add explicit development-stage `noindex, nofollow` to homepage HTML; keep crawler access so robots can read the directive. |
-| Confirmed technical defect           | Layout still declares the unrelated Svelte starter favicon.                                                                                                                           | Remove that declaration/import and unused starter asset; do not invent approved branding.                                  |
-| Safe improvement                     | Reference pictures support AVIF/WebP but do not use the already bundled JPEG fallback.                                                                                                | Add explicit WebP source and responsive JPEG img fallback, preserving dimensions, sizes, alt text and lazy loading.        |
-| Requires manual browser verification | Native dialog, skip link, focus visibility, Escape/return, Tab containment, resize cleanup and scroll locking are present in source. No confirmed interaction defect from inspection. | Preserve behavior; exercise the checklist below.                                                                           |
-| Requires manual browser verification | Hero contrast depends on real crops/overlay; font swap, zoom, sticky header clearance and navigation fit require rendering.                                                           | Preserve approved visuals; verify actual browser output.                                                                   |
-| Requires owner/client decision       | Final logo, approved text/portrait, project details, confirmed company/contact data and production metadata inputs are incomplete.                                                    | Keep explicit development notices and existing phone/navigation safeguards.                                                |
-| Publication blocker                  | Content gaps, absent original font license notices and outstanding visual/interaction QA prevent acceptance/public distribution.                                                      | Resolve inputs and human review before lifting noindex.                                                                    |
+| Classification                       | Finding                                                                                                                                                                               | Action                                                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Confirmed technical defect           | `adapter-auto` does not produce the intended standalone static site; no prerender option exists.                                                                                      | Replace with compatible official static adapter and root prerender; retain hydration for menu/placeholder safeguards. |
+| Confirmed technical defect           | Default crawl policy and absent noindex allow unfinished descriptions and the temporary telephone number to enter search results if a preview is public.                              | Add explicit development-stage `noindex` to homepage HTML; keep crawler access so robots can read the directive.      |
+| Confirmed technical defect           | Layout still declares the unrelated Svelte starter favicon.                                                                                                                           | Remove that declaration/import and unused starter asset; do not invent approved branding.                             |
+| Requires owner/client decision       | Reference pictures already use the approved AVIF-first / WebP-fallback implementation.                                                                                                | Preserve it per owner review; revert the audit's JPEG fallback without changing image assets.                         |
+| Requires manual browser verification | Native dialog, skip link, focus visibility, Escape/return, Tab containment, resize cleanup and scroll locking are present in source. No confirmed interaction defect from inspection. | Preserve behavior; exercise the checklist below.                                                                      |
+| Requires manual browser verification | Hero contrast depends on real crops/overlay; font swap, zoom, sticky header clearance and navigation fit require rendering.                                                           | Preserve approved visuals; verify actual browser output.                                                              |
+| Requires owner/client decision       | Final logo, approved text/portrait, project details, confirmed company/contact data and production metadata inputs are incomplete.                                                    | Keep explicit development notices and existing phone/navigation safeguards.                                           |
+| Publication blocker                  | Content gaps, absent original font license notices and outstanding visual/interaction QA prevent acceptance/public distribution.                                                      | Resolve inputs and human review before lifting noindex.                                                               |
 
 Source audit: one main landmark and meaningful h1; h2 sections/footer contacts
 and h3 cards form a logical hierarchy. Header/footer/nav landmarks are named,
@@ -38,13 +38,16 @@ Graph and structured business metadata remain absent because inputs are unverifi
   strict checking remains enabled, without a catch-all fallback. No other
   dependency versions changed and no runtime package was added.
 - `routes/+page.svelte`, `static/robots.txt`: homepage explicitly requests
-  `noindex, nofollow`; robots.txt allows access to read that directive. This is
+  `noindex`; robots.txt allows access to read that directive. This is
   search guidance, not access control. Keep the preview off search results until
-  the owner clears publication blockers, then deliberately remove the directive.
+  the owner approves publication and clears blockers, then deliberately remove
+  `noindex`. Owner review retains `noindex` alone, allowing normal link following.
 - `routes/+layout.svelte`, `lib/assets/favicon.svg`: remove the Svelte starter
   favicon; approved favicon artwork remains a client input.
-- `home/ReferencesPreview.svelte`: AVIF → WebP → JPEG responsive selection, using
-  existing files. No image regeneration, crop or dimensions changed.
+- `home/ReferencesPreview.svelte`: restored the previously approved AVIF-first /
+  WebP-fallback implementation after owner review. Responsive `srcset`, `sizes`,
+  lazy loading, dimensions, alt text and crops are preserved. No image assets
+  were deleted or modified.
 
 No components moved; route composition, header/dialog code, hero gradients,
 palette, spacing, fonts, genuine photographs and development phone/navigation
@@ -99,13 +102,17 @@ no unverified asset rewrite or guessed metric values were introduced. Original
 matching OFL notices are absent from `static/`/`docs/` and must be supplied before
 public distribution; no license text was invented.
 
-Compiled immutable output totals **105,330 bytes JS / 40,831 bytes gzip** across
+Initial audit build immutable output totals **105,330 bytes JS / 40,831 bytes gzip** across
 13 files and **26,787 bytes CSS / 6,502 bytes gzip** across two files. These are
 file totals, not measured request/transfer or execution costs. No extra client
 JavaScript, animation or CSS was needed. Font swap can still shift text; no CLS,
 LCP, Lighthouse score or network performance result is claimed.
 
 ## Verification actually completed
+
+`pnpm check`, `pnpm lint`, `pnpm build` and `git diff --check` were rerun
+after the owner-requested AVIF/WebP and `noindex` corrections; all passed.
+No additional browser QA was performed for these corrections.
 
 - `pnpm check`: passed, zero errors and warnings.
 - `pnpm lint`: passed (Prettier and ESLint).
@@ -117,7 +124,7 @@ LCP, Lighthouse score or network performance result is claimed.
   and h1, four h2 and eight h3; robots directive; five images with correct loading
   attributes; every referenced image path exists. No canonical or favicon link.
   Only `build/index.html` is emitted as a page, with no fallback document.
-- Production preview HTTP smoke check: `/` returns **200**, byte-for-byte equal to
+- Initial audit production preview HTTP smoke check: `/` returns **200**, byte-for-byte equal to
   built HTML; `/palvelut` returns **404**, not the homepage. Initial sandbox port
   binding/connect attempts failed; the same check passed outside the sandbox.
 - **Rendered viewports inspected: none.** Computer-use inventory has no browsers;
