@@ -19,7 +19,7 @@ The actual source of truth for these colors in code is the `@theme` block in `sr
 | Light surface / cards       | `#F6EFE6` | `bg-rti-surface`              |
 | Alternate sand surface      | `#E4D4BF` | `bg-rti-surface-alt`          |
 | Dark header                 | `#232213` | `bg-rti-dark`                 |
-| Hero outer frame (proposed) | `#18180F` | `bg-rti-hero-frame`           |
+| Hero outer frame (proposed) | `#181815` | `bg-rti-hero-frame`           |
 | Olive supporting areas      | `#484730` | `bg-rti-olive`                |
 | Plum action / accent        | `#6C3E53` | `bg-rti-accent`               |
 | Plum hover                  | `#563044` | `hover:bg-rti-accent-hover`   |
@@ -31,7 +31,9 @@ The actual source of truth for these colors in code is the `@theme` block in `sr
 
 The plum is a **restrained accent**, not a dominant background. `border-subtle` is decorative, **not** a body-text color or a guaranteed sufficiently contrasted control boundary. Test contrast in the actual UI.
 
-**Experimental, pending owner visual QA:** `--color-rti-hero-frame` provides a subtle dark frame around the centered hero on ultrawide displays. Apply `bg-rti-hero-frame` only to the full-width wrapper around the 2400px-capped hero. The header keeps `rti-dark`; the photograph, readability gradients and following warm cream section background remain unchanged. At widths up to 2400px, the hero fills the frame, so the proposed color is not exposed. This addition does not change the approved existing palette values.
+**Experimental, pending owner visual QA:** `--color-rti-hero-frame` uses `#181815` as a less saturated, dark neutral-warm candidate replacing `#18180F`, which appeared slightly too olive-brown in owner QA. Apply `bg-rti-hero-frame` only to the full-width wrapper around the centered hero photograph, which remains capped at 2400px. The photograph, neutral-black readability gradients and following warm cream section background remain unchanged. At widths up to 2400px, the hero fills the frame, so the proposed color is not exposed. Other palette values remain unchanged.
+
+The fixed sticky header background spans the full viewport width, including ultrawide displays, using `bg-rti-dark` without an outer width cap. Its centered inner content retains the existing 1360px maximum width and responsive gutters. Scroll-dependent shrinking and mobile navigation remain unchanged; the hero's independent 2400px photograph cap does not constrain the header.
 
 ## Typography
 

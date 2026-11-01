@@ -64,7 +64,7 @@
 >
 <div class="h-16 bg-rti-dark sm:h-19 lg:h-22">
 	<header
-		class="group fixed inset-x-0 top-0 z-20 mx-auto w-full max-w-[2400px] bg-rti-dark text-rti-text-inverse"
+		class="group fixed inset-x-0 top-0 z-20 w-full bg-rti-dark text-rti-text-inverse"
 		data-compact={compact}
 	>
 		<div
