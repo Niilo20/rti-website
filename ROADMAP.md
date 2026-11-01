@@ -21,7 +21,7 @@ Known approved direction and homepage requirements:
 - **Visual direction:** Warm, Refined Craftsmanship; earthy palette, restrained plum accents, dark header (previously approved as `#232213`).
 - **Typography:** Noto Serif for headings and Noto Sans for body/UI (the later approved choice supersedes earlier Libre Baskerville references).
 - **Logo:** Rakennustyö Immonen spelled out; do not reintroduce the rejected RTI acronym as a wordmark. Confirm the approved full-name logo asset.
-- **Home section order:** Header → Hero → Services (3 cards) → References (4 previews) → About Mikko → Footer.
+- **Home section order:** Header → Hero → Services (4 cards) → References (4 previews) → About Mikko → Footer.
 - **Hero direction:** Approved evening terrace/pergola photograph, left-side readability gradient, heading “Rakennetaan parempaa arkiympäristöä.” and plum CTA “SOITA MIKOLLE”. Use approved final copy/asset when available.
 - **Global navigation labels:** ETUSIVU, PALVELUT, REFERENSSIT, MIKKO, YHTEYS. These are the eventual multipage navigation structure, **not** authorization to build those pages now.
 - **Voice and content:** Grounded, factual Finnish copy and genuine work photography; avoid unsupported claims, generic AI-written sales slogans and invented client references.
@@ -68,7 +68,7 @@ Tasks:
 
 Tasks:
 
-- Implement the three services cards with meaningful headings and approved copy.
+- Implement four responsive service cards with meaningful headings and approved copy. Arrange them in one row on wide desktop, a 2 × 2 grid on tablet, and a single column on mobile, following `docs/design/DESIGN.md`. Confirm all four real service categories and their descriptions with the client; do not invent a fourth offering.
 - Implement four references previews with supplied real project imagery and appropriate image descriptions.
 - Implement the About Mikko section using approved content and imagery.
 - Complete the footer with factual business/contact details and valid actions when supplied.
