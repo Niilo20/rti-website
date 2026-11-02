@@ -57,7 +57,18 @@ Homepage section order:
 5. About Mikko — genuine content and approved photograph
 6. Footer
 
-**Services layout (owner-approved 31 October 2026):** Use four equal cards in one row on wide desktops (approximately 1024px and above), a balanced 2 × 2 grid on tablets (approximately 640–1023px), and four vertically stacked cards on narrow mobile widths. Keep the section heading and introduction above the cards when using the four-column layout so each card has useful width. Treat widths as responsive guidance, not mandatory rigid breakpoints. Maintain the same spacing, typography, and accessible reading order as the approved design. The fourth service category, and all descriptions, must be confirmed against the client's real work; do not invent an offering merely to fill the grid or present temporary content as final.
+**Services editorial direction (owner-approved 2 November 2026, [Issue #23](https://github.com/VesaMalaska/rti-website/issues/23)):** Restore the Stitch composition's subtle PALVELUT eyebrow, prominent Noto Serif heading, short supporting text and restrained plum rule. Use quiet light-surface cards with subtle borders, construction-related line icons and deliberate spacing. Reuse the existing palette; no new tokens, shadows, motion or service actions are needed. This supersedes the 31 October instruction to always keep the introduction above the four cards on wide screens.
+
+The four-stage responsive composition uses the existing centered 1360px content cap and gutters:
+
+- **Wide desktop (96rem / 1536px and above):** Introduction on the left (17.5rem), four cards in one row on the right, separated from the introduction by 2.5rem. At the content cap, this leaves roughly 248px per card including padding and border.
+- **Smaller desktop (64rem / 1024px to below 96rem):** Introduction above four cards in one full-width row. At 1280, 1360 and 1440px, preserve this roomier card composition rather than crowding the introduction alongside them.
+- **Tablet (40rem / 640px to below 64rem):** Introduction above a balanced 2 × 2 card grid.
+- **Mobile (below 40rem):** Introduction above four naturally sized, stacked cards.
+
+These breakpoints are implementation choices based on the available content width, subject to owner visual QA. Check 320, 390, 640, 768, 1024, 1280, 1360, 1440, 1536 and 1920px, immediately around each transition, and with increased text size/zoom. Preserve intro-first source order, semantic headings/list, decorative icons and natural height; never clip content to force matching card dimensions.
+
+**Content remains provisional:** “Huolellista työtä, joka kestää.” is mockup/editorial text awaiting client approval, identified by a visible development notice near the introduction. Remontit, Rakentaminen and Terassit remain provisional displayed categories; the fourth is explicitly “Palvelu vahvistamatta”, with a neutral plan-sheet icon. All descriptions still await confirmation. Do not adopt the mockup's Korjaukset category, business claims or descriptions as approved content. Omit LUE LISÄÄ actions until genuine destinations exist. Issue #4 retains factual content completion and Issue #6 retains comprehensive QA; this refinement does not complete either.
 
 The eventual site navigation labels are **ETUSIVU, PALVELUT, REFERENSSIT, MIKKO, YHTEYS**, but only the homepage is in scope today. Do not create links that pretend unbuilt pages work; the temporary treatment needs owner approval.
 
