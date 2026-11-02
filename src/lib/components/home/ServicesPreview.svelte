@@ -34,9 +34,9 @@
 	aria-labelledby="services-heading"
 	aria-describedby="services-status"
 >
-	<div class="content-width grid gap-8 sm:gap-10 2xl:grid-cols-[17.5rem_minmax(0,1fr)]">
+	<div class="content-width grid gap-8 sm:gap-10 lg:grid-cols-[17.5rem_minmax(0,1fr)]">
 		<div class="min-w-0">
-			<p class="mb-3 text-xs font-semibold tracking-[0.2em] text-rti-text-secondary">PALVELUT</p>
+			<p class="mb-3 text-xs font-bold tracking-[0.2em] text-rti-accent">PALVELUT</p>
 			<h2
 				id="services-heading"
 				class="max-w-xl text-3xl leading-tight font-bold text-balance sm:text-4xl"
@@ -52,7 +52,7 @@
 				vahvistusta.
 			</p>
 		</div>
-		<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 2xl:self-start">
+		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
 			{#each services as service (service.title)}
 				<li
 					class="flex min-w-0 flex-col rounded-sm border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere"
@@ -78,6 +78,13 @@
 					<p class="mt-2 leading-relaxed text-rti-text-secondary">
 						{service.description}
 					</p>
+					<!-- Visual placeholder only; replace with an accessible link when a real destination exists. -->
+					<span
+						class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent"
+						aria-hidden="true"
+					>
+						LUE LISÄÄ <span class="text-base leading-none">→</span>
+					</span>
 				</li>
 			{/each}
 		</ul>
