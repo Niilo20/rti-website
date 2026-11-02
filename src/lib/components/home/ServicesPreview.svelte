@@ -33,7 +33,7 @@
 	aria-labelledby="services-heading"
 	aria-describedby="services-status"
 >
-	<div class="content-width grid gap-8 sm:gap-10 lg:grid-cols-[17.5rem_minmax(0,1fr)]">
+	<div class="content-width grid gap-8 sm:gap-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
 		<div class="min-w-0">
 			<p class="mb-3 text-xs font-bold tracking-[0.2em] text-rti-accent">PALVELUT</p>
 			<h2
@@ -53,46 +53,48 @@
 		</div>
 		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
 			{#each services as service (service.title)}
-				<li
-					class="flex min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere"
-				>
-					{#if 'image' in service}
-						<img
-							src={service.image}
-							alt=""
-							class="mb-5 size-16 shrink-0 object-contain"
+				<li class="min-w-0">
+					<div
+						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+					>
+						{#if 'image' in service}
+							<img
+								src={service.image}
+								alt=""
+								class="mb-5 size-14 shrink-0 object-contain"
+								aria-hidden="true"
+							/>
+						{:else}
+							<svg
+								class="mb-5 size-9 shrink-0 {service.iconColor}"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+								focusable="false"
+							>
+								{#each service.icon as path (path)}
+									<path d={path} />
+								{/each}
+							</svg>
+						{/if}
+						<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
+							{service.title}
+						</h3>
+						<p class="mt-2 leading-relaxed text-rti-text-secondary">
+							{service.description}
+						</p>
+						<!-- Visual placeholder only; replace with an accessible link when a real destination exists. -->
+						<span
+							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent"
 							aria-hidden="true"
-						/>
-					{:else}
-					<svg
-						class="mb-5 size-9 shrink-0 {service.iconColor}"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.5"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-						focusable="false"
-					>
-						{#each service.icon as path (path)}
-							<path d={path} />
-						{/each}
-					</svg>
-					{/if}
-					<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
-						{service.title}
-					</h3>
-					<p class="mt-2 leading-relaxed text-rti-text-secondary">
-						{service.description}
-					</p>
-					<!-- Visual placeholder only; replace with an accessible link when a real destination exists. -->
-					<span
-						class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent"
-						aria-hidden="true"
-					>
-						LUE LISÄÄ <span class="text-base leading-none">→</span>
-					</span>
+						>
+							LUE LISÄÄ <span class="text-base leading-none">→</span>
+						</span>
+					</div>
 				</li>
 			{/each}
 		</ul>
