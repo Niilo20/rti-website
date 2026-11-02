@@ -52,12 +52,34 @@ Homepage section order:
 
 1. Header and navigation
 2. Hero — approved evening terrace/pergola photograph, readable left gradient, “Rakennetaan parempaa arkiympäristöä.” and “SOITA MIKOLLE” action with verified telephone link
-3. Services — **four** previews, subject to confirmation of the fourth genuine service
+3. Services — **four** previews using owner-requested provisional Stitch categories and copy; all require Mikko’s confirmation
 4. References — **four** real work previews
 5. About Mikko — genuine content and approved photograph
 6. Footer
 
-**Services layout (owner-approved 31 October 2026):** Use four equal cards in one row on wide desktops (approximately 1024px and above), a balanced 2 × 2 grid on tablets (approximately 640–1023px), and four vertically stacked cards on narrow mobile widths. Keep the section heading and introduction above the cards when using the four-column layout so each card has useful width. Treat widths as responsive guidance, not mandatory rigid breakpoints. Maintain the same spacing, typography, and accessible reading order as the approved design. The fourth service category, and all descriptions, must be confirmed against the client's real work; do not invent an offering merely to fill the grid or present temporary content as final.
+**Services editorial direction (owner-approved 2 November 2026, [Issue #23](https://github.com/VesaMalaska/rti-website/issues/23)):** Restore the Stitch composition's subtle plum PALVELUT eyebrow, prominent Noto Serif heading, short supporting text and restrained plum rule. Use quiet light-surface cards with subtle borders, construction-related line icons and deliberate spacing. Reuse the existing palette; no new tokens, shadows or motion are needed. The latest follow-up authorizes non-interactive visual action placeholders. This supersedes the 31 October instruction to always keep the introduction above the four cards on wide screens.
+
+The four-stage responsive composition uses the existing centered 1360px content cap and gutters:
+
+- **Wide desktop (96rem / 1536px and above):** Introduction on the left (17.5rem), four cards in one row on the right, separated from the introduction by 2.5rem. At the content cap, this leaves roughly 248px per card including padding and border.
+- **Smaller desktop (64rem / 1024px to below 96rem):** Introduction on the left (17.5rem), balanced 2 × 2 card grid on the right, with a 2.5rem gap. This explicitly supersedes the previous introduction-above-four-horizontal-cards rule. At 1024px, the 896px usable container leaves 280px per card; at 1280, 1360 and 1440px, cards have approximately 408, 448 and 488px respectively. This follows the References section’s general side-by-side composition while starting earlier because service cards need less width than project photography.
+- **Tablet (40rem / 640px to below 64rem):** Introduction above a balanced 2 × 2 card grid.
+- **Mobile (below 40rem):** Introduction above four naturally sized, stacked cards.
+
+The latest owner follow-up supersedes the previously approved smaller-desktop arrangement. Keep the introduction alongside the cards from 64rem and change only the card grid from two to four columns at 96rem. Retain the existing container, gutters and intro-first source order. These transitions are justified by usable card width; rendered confirmation remains pending. Check 320, 390, 640, 768, 1024, 1280, 1360, 1440, 1536 and 1920px, immediately around each transition, and with increased text size/zoom. Preserve intro-first source order, semantic headings/list, decorative icons and natural height; never clip content to force matching card dimensions.
+
+**Card refinement (Issue #23 owner follow-up):** Use one coherent inline SVG system: 24 × 24 viewBox, 36px rendered dimensions, 1.5-unit round-capped/joined strokes and approximately 20-unit optical bounds. The home, roof truss, hammer and fence motifs follow the displayed provisional categories. Icons are decorative and hidden from assistive technology. Use existing olive (`rti-olive`), warm earth (`rti-text-secondary`) and plum (`rti-accent`) tokens without extending the palette. Retain the warm `rti-surface` card fill and soften decorative `rti-border-subtle` borders to 50% opacity. Keep 24px padding, 20px icon-to-title spacing and 8px title-to-description spacing. Cards share their row height, with no forced minimum height. The list aligns to the start, independent of introduction height; icons, headings and descriptions flow naturally from the top; remove shared internal subgrid rows so a wrapped neighbouring title or taller introduction cannot create empty space inside the title/description group.
+
+**Content remains provisional (owner-requested Stitch placeholders):** The follow-up explicitly authorizes displaying all four original mockup categories and descriptions during development, superseding the earlier neutral fourth-service reservation. It does **not** approve these as facts about Mikko's business. One visible notice beside the introduction identifies **all** text and service names as Stitch draft content awaiting Mikko's confirmation. The editorial headline remains “Huolellista työtä, joka kestää.” and the supporting paragraph is “Teen niin pienet kuin suuretkin rakennus- ja remonttityöt koteihin, mökeille ja yrityksille.”
+
+| Provisional category | Provisional description                                     |
+| -------------------- | ----------------------------------------------------------- |
+| Remontit             | Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.         |
+| Rakentaminen         | Uudisrakennukset, lisärakennukset ja rakennustyöt.          |
+| Korjaukset           | Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset. |
+| Terassit & pihatyöt  | Terassit, aidat ja piharakenteet.                           |
+
+All four categories, descriptions and introductory claims require confirmation with Mikko before publication. Show plum **LUE LISÄÄ →** as a non-interactive visual placeholder near each card’s bottom, using automatic top margin plus 24px minimum separation after the description. It has no link/button role, destination, click behavior, keyboard focus, hover state or pointer cursor. These purely visual spans are hidden from assistive technology. Replace them with real accessible links, including meaningful service-specific accessible names, once approved service destinations exist. This supersedes the earlier instruction to omit the visual actions entirely. Issue #4 retains factual content completion and Issue #6 retains comprehensive QA; this refinement does not complete either.
 
 The eventual site navigation labels are **ETUSIVU, PALVELUT, REFERENSSIT, MIKKO, YHTEYS**, but only the homepage is in scope today. Do not create links that pretend unbuilt pages work; the temporary treatment needs owner approval.
 

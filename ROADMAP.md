@@ -68,7 +68,7 @@ Tasks:
 
 Tasks:
 
-- Implement four responsive service cards with meaningful headings and approved copy. Arrange them in one row on wide desktop, a 2 × 2 grid on tablet, and a single column on mobile, following `docs/design/DESIGN.md`. Confirm all four real service categories and their descriptions with the client; do not invent a fourth offering.
+- Implement four responsive service cards with meaningful headings and approved copy. Use the editorial introduction-left / four-cards-right composition on wide desktop, introduction left / 2 × 2 cards right on smaller desktop, a 2 × 2 grid on tablet, and a single column on mobile, following the Issue #23 refinement in `docs/design/DESIGN.md`. Confirm all four real service categories and their descriptions with the client; do not invent a fourth offering.
 - Implement four references previews with supplied real project imagery and appropriate image descriptions.
 - Implement the About Mikko section using approved content and imagery.
 - Complete the footer with factual business/contact details and valid actions when supplied.
