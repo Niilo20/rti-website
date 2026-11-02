@@ -23,8 +23,7 @@
 		{
 			title: 'Terassit & pihatyöt',
 			description: 'Terassit, aidat ja piharakenteet.',
-			icon: ['M4 21V6l2-3 2 3v15', 'M10 21V6l2-3 2 3v15', 'M16 21V6l2-3 2 3v15', 'M2 9h20M2 17h20'],
-			iconColor: 'text-rti-olive'
+			image: '/icons/services/terassit-pihatyot.svg'
 		}
 	] as const;
 </script>
@@ -55,8 +54,16 @@
 		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
 			{#each services as service (service.title)}
 				<li
-					class="flex min-w-0 flex-col rounded-sm border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere"
+					class="flex min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere"
 				>
+					{#if 'image' in service}
+						<img
+							src={service.image}
+							alt=""
+							class="mb-5 size-16 shrink-0 object-contain"
+							aria-hidden="true"
+						/>
+					{:else}
 					<svg
 						class="mb-5 size-9 shrink-0 {service.iconColor}"
 						viewBox="0 0 24 24"
@@ -72,6 +79,7 @@
 							<path d={path} />
 						{/each}
 					</svg>
+					{/if}
 					<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
 						{service.title}
 					</h3>
