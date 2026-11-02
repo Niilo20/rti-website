@@ -47,7 +47,7 @@
 					{@const coverPath = `/images/references/${reference.slug}/cover`}
 					<li class="min-w-0">
 						<div
-							class="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-rti-border-subtle/50 bg-rti-surface shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+							class="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-rti-olive/50 bg-rti-surface shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
 						>
 							<picture class="block shrink-0">
 								<source
