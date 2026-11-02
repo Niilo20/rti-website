@@ -49,7 +49,7 @@
 						<div
 							class="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-rti-olive/50 bg-rti-surface shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
 						>
-							<picture class="block shrink-0">
+							<picture class="block shrink-0 overflow-hidden bg-rti-olive">
 								<source
 									type="image/avif"
 									srcset={`${coverPath}/640.avif 640w, ${coverPath}/960.avif 960w`}
