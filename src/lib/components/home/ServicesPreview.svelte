@@ -1,6 +1,32 @@
 <script lang="ts">
-	// Provisional categories require client confirmation. Replace null only after approval.
-	const services = ['Remontit', 'Rakentaminen', 'Terassit', null] as const;
+	// Owner-requested Stitch development copy; every category and claim awaits Mikko's approval.
+	// Icons share a 24-unit grid, 1.5-unit stroke and approximately 20-unit optical bounds.
+	const services = [
+		{
+			title: 'Remontit',
+			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.',
+			icon: ['m3 10 9-7 9 7', 'M5 9v12h14V9', 'M9 21v-8h6v8'],
+			iconColor: 'text-rti-olive'
+		},
+		{
+			title: 'Rakentaminen',
+			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.',
+			icon: ['m2 13 10-10 10 10', 'M12 3v18', 'M4 21h16', 'm5 21 7-12 7 12'],
+			iconColor: 'text-rti-text-secondary'
+		},
+		{
+			title: 'Korjaukset',
+			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.',
+			icon: ['m13 3 8 8-3 3-2-2L6 22l-3-3L13 9l-3-3Z'],
+			iconColor: 'text-rti-accent'
+		},
+		{
+			title: 'Terassit & pihatyöt',
+			description: 'Terassit, aidat ja piharakenteet.',
+			icon: ['M4 21V6l2-3 2 3v15', 'M10 21V6l2-3 2 3v15', 'M16 21V6l2-3 2 3v15', 'M2 9h20M2 17h20'],
+			iconColor: 'text-rti-olive'
+		}
+	] as const;
 </script>
 
 <section
@@ -19,21 +45,21 @@
 			</h2>
 			<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
 			<p class="max-w-xl leading-relaxed text-rti-text-secondary">
-				Palvelujen nimet ja kuvaukset vahvistetaan asiakkaan kanssa.
+				Teen niin pienet kuin suuretkin rakennus- ja remonttityöt koteihin, mökeille ja yrityksille.
 			</p>
 			<p id="services-status" class="mt-4 max-w-xl text-sm leading-relaxed text-rti-text-secondary">
-				Kehitysversio: otsikko on luonnos. Neljäs palvelu on vielä avoin.
+				Kehitysversio: palvelujen nimet ja kaikki tekstit ovat luonnoksia ja odottavat Mikon
+				vahvistusta.
 			</p>
 		</div>
-		<!-- Shared content rows keep descriptions aligned when neighbouring titles wrap. -->
-		<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-			{#each services as service (service ?? 'pending-service')}
+		<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 2xl:self-start">
+			{#each services as service (service.title)}
 				<li
-					class="min-w-0 rounded-sm border border-rti-border-subtle bg-rti-surface p-6 wrap-anywhere sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-0 sm:p-7 lg:p-5 2xl:p-6"
+					class="flex min-w-0 flex-col rounded-sm border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere"
 				>
 					<svg
-						class="mb-7 size-10 text-rti-accent sm:mb-8"
-						viewBox="0 0 40 40"
+						class="mb-5 size-9 shrink-0 {service.iconColor}"
+						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
 						stroke-width="1.5"
@@ -42,24 +68,15 @@
 						aria-hidden="true"
 						focusable="false"
 					>
-						{#if service === 'Remontit'}
-							<path d="m5 18 15-13 15 13M9 15v20h22V15M16 35V22h8v13" />
-						{:else if service === 'Rakentaminen'}
-							<path d="m4 21 16-16 16 16M20 5v30M8 35h24M10 35l10-16 10 16" />
-						{:else if service === 'Terassit'}
-							<path d="M5 16h30M5 29h30M8 10v25M16 10v25M24 10v25M32 10v25M5 10h30" />
-						{:else}
-							<!-- A neutral plan sheet leaves the unconfirmed category undefined. -->
-							<path d="M10 5h14l6 6v24H10ZM24 5v7h6M16 20h8M16 26h5" />
-						{/if}
+						{#each service.icon as path (path)}
+							<path d={path} />
+						{/each}
 					</svg>
 					<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
-						{service ?? 'Palvelu vahvistamatta'}
+						{service.title}
 					</h3>
-					<p class="mt-3 leading-relaxed text-rti-text-secondary">
-						{service === null
-							? 'Neljäs palvelu ja sen kuvaus odottavat vahvistusta.'
-							: 'Palvelukuvaus odottaa hyväksyntää.'}
+					<p class="mt-2 leading-relaxed text-rti-text-secondary">
+						{service.description}
 					</p>
 				</li>
 			{/each}

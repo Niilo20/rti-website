@@ -52,7 +52,7 @@ Homepage section order:
 
 1. Header and navigation
 2. Hero — approved evening terrace/pergola photograph, readable left gradient, “Rakennetaan parempaa arkiympäristöä.” and “SOITA MIKOLLE” action with verified telephone link
-3. Services — **four** previews, subject to confirmation of the fourth genuine service
+3. Services — **four** previews using owner-requested provisional Stitch categories and copy; all require Mikko’s confirmation
 4. References — **four** real work previews
 5. About Mikko — genuine content and approved photograph
 6. Footer
@@ -66,9 +66,20 @@ The four-stage responsive composition uses the existing centered 1360px content 
 - **Tablet (40rem / 640px to below 64rem):** Introduction above a balanced 2 × 2 card grid.
 - **Mobile (below 40rem):** Introduction above four naturally sized, stacked cards.
 
-These breakpoints are implementation choices based on the available content width, subject to owner visual QA. Check 320, 390, 640, 768, 1024, 1280, 1360, 1440, 1536 and 1920px, immediately around each transition, and with increased text size/zoom. Preserve intro-first source order, semantic headings/list, decorative icons and natural height; never clip content to force matching card dimensions.
+The owner has reviewed and approved this four-stage responsive composition at smaller and wide desktop widths. The follow-up retains all breakpoints and outer layout dimensions; the latest card styling and longer provisional copy still require visual QA. Check 320, 390, 640, 768, 1024, 1280, 1360, 1440, 1536 and 1920px, immediately around each transition, and with increased text size/zoom. Preserve intro-first source order, semantic headings/list, decorative icons and natural height; never clip content to force matching card dimensions.
 
-**Content remains provisional:** “Huolellista työtä, joka kestää.” is mockup/editorial text awaiting client approval, identified by a visible development notice near the introduction. Remontit, Rakentaminen and Terassit remain provisional displayed categories; the fourth is explicitly “Palvelu vahvistamatta”, with a neutral plan-sheet icon. All descriptions still await confirmation. Do not adopt the mockup's Korjaukset category, business claims or descriptions as approved content. Omit LUE LISÄÄ actions until genuine destinations exist. Issue #4 retains factual content completion and Issue #6 retains comprehensive QA; this refinement does not complete either.
+**Card refinement (Issue #23 owner follow-up):** Use one coherent inline SVG system: 24 × 24 viewBox, 36px rendered dimensions, 1.5-unit round-capped/joined strokes and approximately 20-unit optical bounds. The home, roof truss, hammer and fence motifs follow the displayed provisional categories. Icons are decorative and hidden from assistive technology. Use existing olive (`rti-olive`), warm earth (`rti-text-secondary`) and plum (`rti-accent`) tokens without extending the palette. Retain the warm `rti-surface` card fill and soften decorative `rti-border-subtle` borders to 50% opacity. Keep 24px padding, 20px icon-to-title spacing and 8px title-to-description spacing. Cards share their row height, but their content flows naturally from the top; remove shared internal subgrid rows so a wrapped neighbouring title or taller introduction cannot create empty space inside the title/description group.
+
+**Content remains provisional (owner-requested Stitch placeholders):** The follow-up explicitly authorizes displaying all four original mockup categories and descriptions during development, superseding the earlier neutral fourth-service reservation. It does **not** approve these as facts about Mikko's business. One visible notice beside the introduction identifies **all** text and service names as Stitch draft content awaiting Mikko's confirmation. The editorial headline remains “Huolellista työtä, joka kestää.” and the supporting paragraph is “Teen niin pienet kuin suuretkin rakennus- ja remonttityöt koteihin, mökeille ja yrityksille.”
+
+| Provisional category | Provisional description                                     |
+| -------------------- | ----------------------------------------------------------- |
+| Remontit             | Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.         |
+| Rakentaminen         | Uudisrakennukset, lisärakennukset ja rakennustyöt.          |
+| Korjaukset           | Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset. |
+| Terassit & pihatyöt  | Terassit, aidat ja piharakenteet.                           |
+
+All four categories, descriptions and introductory claims require confirmation with Mikko before publication. Omit LUE LISÄÄ actions until genuine destinations exist. Issue #4 retains factual content completion and Issue #6 retains comprehensive QA; this refinement does not complete either.
 
 The eventual site navigation labels are **ETUSIVU, PALVELUT, REFERENSSIT, MIKKO, YHTEYS**, but only the homepage is in scope today. Do not create links that pretend unbuilt pages work; the temporary treatment needs owner approval.
 
