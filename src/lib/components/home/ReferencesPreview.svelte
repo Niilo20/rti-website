@@ -45,32 +45,34 @@
 			<ul class="grid gap-6 sm:grid-cols-2">
 				{#each references as reference (reference.slug)}
 					{@const coverPath = `/images/references/${reference.slug}/cover`}
-					<li
-						class="flex min-w-0 flex-col overflow-hidden rounded-sm border border-rti-border-subtle bg-rti-surface"
-					>
-						<picture class="block shrink-0">
-							<source
-								type="image/avif"
-								srcset={`${coverPath}/640.avif 640w, ${coverPath}/960.avif 960w`}
-								sizes={imageSizes}
-							/>
-							<img
-								src={`${coverPath}/640.webp`}
-								srcset={`${coverPath}/640.webp 640w, ${coverPath}/960.webp 960w`}
-								sizes={imageSizes}
-								alt={reference.alt}
-								width="960"
-								height="720"
-								loading="lazy"
-								decoding="async"
-								class="block aspect-[4/3] w-full object-cover"
-							/>
-						</picture>
-						<div class="flex-1 bg-rti-olive p-5 wrap-anywhere text-rti-text-inverse sm:p-6">
-							<h3 class="text-xl leading-snug font-bold">{reference.title}</h3>
-							<p class="mt-2 text-sm leading-relaxed">
-								Tarkemmat kohdetiedot odottavat hyväksyntää.
-							</p>
+					<li class="min-w-0">
+						<div
+							class="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-rti-olive/50 bg-rti-surface shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+						>
+							<picture class="block shrink-0 overflow-hidden bg-rti-olive">
+								<source
+									type="image/avif"
+									srcset={`${coverPath}/640.avif 640w, ${coverPath}/960.avif 960w`}
+									sizes={imageSizes}
+								/>
+								<img
+									src={`${coverPath}/640.webp`}
+									srcset={`${coverPath}/640.webp 640w, ${coverPath}/960.webp 960w`}
+									sizes={imageSizes}
+									alt={reference.alt}
+									width="960"
+									height="720"
+									loading="lazy"
+									decoding="async"
+									class="block aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105"
+								/>
+							</picture>
+							<div class="flex-1 bg-rti-olive p-5 wrap-anywhere text-rti-text-inverse sm:p-6">
+								<h3 class="text-xl leading-snug font-bold">{reference.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed">
+									Tarkemmat kohdetiedot odottavat hyväksyntää.
+								</p>
+							</div>
 						</div>
 					</li>
 				{/each}
