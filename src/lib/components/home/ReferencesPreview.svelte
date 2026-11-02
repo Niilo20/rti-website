@@ -47,7 +47,7 @@
 					{@const coverPath = `/images/references/${reference.slug}/cover`}
 					<li class="min-w-0">
 						<div
-							class="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-rti-border-subtle/50 bg-rti-surface shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+							class="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-rti-border-subtle/50 bg-rti-surface shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
 						>
 							<picture class="block shrink-0">
 								<source
@@ -64,7 +64,7 @@
 									height="720"
 									loading="lazy"
 									decoding="async"
-									class="block aspect-[4/3] w-full object-cover"
+									class="block aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-105"
 								/>
 							</picture>
 							<div class="flex-1 bg-rti-olive p-5 wrap-anywhere text-rti-text-inverse sm:p-6">
