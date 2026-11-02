@@ -1,3 +1,4 @@
-# allow crawling everything by default
+# Allow crawlers to read the homepage's development-stage noindex directive.
+# This is not access control; remove noindex only after publication review.
 User-agent: *
 Disallow:
