@@ -4,9 +4,9 @@ This is the **repository-level working agreement for Codex**. Keep it practical 
 
 ## Goal and current scope
 
-Build a high-quality, accessible, responsive, search-friendly homepage (`/`) for **Rakennustyö Immonen**, using the client-approved design and real business content.
+Build high-quality, accessible, responsive, search-friendly pages for **Rakennustyö Immonen**, using the client-approved design and real business content.
 
-The homepage is the reference implementation for subsequent work. **Only homepage sprint chunks in `ROADMAP.md` are currently in scope.** Do not implement other pages unless the owner explicitly requests them.
+The homepage is the reference implementation. The owner-approved Phase 2 scope in `ROADMAP.md` includes `/palvelut` and `/referenssit`; implement only the assigned issue/task within that phase. Do not implement later Phase 2 sections or other pages unless explicitly assigned.
 
 **Craftsmanship principle:** Use AI to reduce repetitive implementation work, not to reduce care. Understand the user-facing problem; make deliberate UX decisions; deliver simple, maintainable, thoughtful work rather than generic output.
 
@@ -143,7 +143,7 @@ The header and footer belong to the shared site layout even though they appear i
 - For the current hero implementation, also verify the experimental mobile proportions and **2400px outer width cap**, including behavior on ultrawide viewports such as 2560px and 3440px.
 - Preserve the approved sticky-header behavior, active-page underline and accessible mobile navigation. Account for menu close/focus/scroll states and touch interaction.
 - Five navigation labels are planned: ETUSIVU, PALVELUT, REFERENSSIT, MIKKO, YHTEYS.
-- **Do not create the other routes now.** The currently approved interim approach uses `href="#"` for unimplemented destinations, with default navigation prevented. These placeholders must be replaced with real routes before publication.
+- Implement only routes explicitly assigned by the approved Phase 2 roadmap and current task. Keep unimplemented destinations clearly non-functional; do not create misleading links.
 - Respect typography, line length, spacing, image crop, hover/focus/active states and readability. Subtle details matter when they serve the experience.
 - Keep JavaScript and dependencies minimal. Prefer native browser capabilities and existing Svelte/CSS features.
 - Optimize images with appropriate dimensions, formats and loading priority. Avoid unnecessary layout shift and motion.
