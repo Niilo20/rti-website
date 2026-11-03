@@ -1,4 +1,4 @@
-<section class="bg-rti-background py-16 sm:py-20 lg:py-24" aria-labelledby="contact-invitation">
+<section class="bg-rti-background py-12 sm:py-16 lg:py-20" aria-labelledby="contact-invitation">
 	<div class="content-width">
 		<div class="max-w-2xl">
 			<p class="mb-3 text-xs font-bold tracking-[0.2em] text-rti-accent">SEURAAVA ASKEL</p>
