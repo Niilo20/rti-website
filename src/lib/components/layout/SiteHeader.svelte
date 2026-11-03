@@ -1,9 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { contactPhone } from '#lib/contact.ts';
 
-	const items = ['ETUSIVU', 'PALVELUT', 'REFERENSSIT', 'MIKKO', 'YHTEYS'];
+	type NavItem = { label: string; href?: '/' | '/palvelut' | '/referenssit' };
+	const items: NavItem[] = [
+		{ label: 'ETUSIVU', href: '/' },
+		{ label: 'PALVELUT', href: '/palvelut' },
+		{ label: 'REFERENSSIT', href: '/referenssit' },
+		{ label: 'MIKKO' },
+		{ label: 'YHTEYS' }
+	];
+	type NavHref = NavItem['href'];
 	let compact = $state(false);
 	let menuOpen = $state(false);
 	let menu: HTMLDialogElement;
@@ -20,6 +29,10 @@
 		menu.showModal();
 		menuOpen = true;
 		closeButton.focus({ preventScroll: true });
+	}
+
+	function isCurrent(href: NavHref) {
+		return href !== undefined && page.url.pathname === resolve(href);
 	}
 
 	$effect(() => {
@@ -82,15 +95,20 @@
 				class="desktop-nav hidden items-center gap-[clamp(16px,1.8vw,32px)] justify-self-center lg:flex"
 				aria-label="Päänavigaatio"
 			>
-				{#each items as item, i (item)}
-					<a
-						class="relative py-4 text-sm leading-normal font-semibold tracking-[0.1em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle"
-						class:current-page={i === 0}
-						href={i === 0 ? resolve('/') : '#'}
-						aria-current={i === 0 ? 'page' : undefined}
-						aria-disabled={i !== 0 ? 'true' : undefined}
-						onclick={i !== 0 ? (event) => event.preventDefault() : undefined}>{item}</a
-					>
+				{#each items as item (item.label)}
+					{#if item.href}
+						<a
+							class="relative py-4 text-sm leading-normal font-semibold tracking-[0.1em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle"
+							class:current-page={isCurrent(item.href)}
+							href={resolve(item.href)}
+							aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a
+						>
+					{:else}
+						<span
+							class="py-4 text-sm leading-normal font-semibold tracking-[0.1em] text-rti-border-subtle"
+							aria-disabled="true">{item.label}</span
+						>
+					{/if}
 				{/each}
 			</nav>
 			<a
@@ -180,18 +198,21 @@
 		class="px-6 pt-8 pb-12 sm:m-auto sm:max-w-140 sm:px-8 sm:pt-[clamp(48px,14vh,180px)] sm:pb-16"
 		aria-label="Mobiilin päänavigaatio"
 	>
-		{#each items as item, i (item)}
-			<a
-				class="relative block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle sm:py-6 sm:text-[28px]"
-				class:current-page={i === 0}
-				href={i === 0 ? resolve('/') : '#'}
-				aria-current={i === 0 ? 'page' : undefined}
-				aria-disabled={i !== 0 ? 'true' : undefined}
-				onclick={(event) => {
-					if (i !== 0) event.preventDefault();
-					else closeMenu();
-				}}>{item}</a
-			>
+		{#each items as item (item.label)}
+			{#if item.href}
+				<a
+					class="relative block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle sm:py-6 sm:text-[28px]"
+					class:current-page={isCurrent(item.href)}
+					href={resolve(item.href)}
+					aria-current={isCurrent(item.href) ? 'page' : undefined}
+					onclick={() => closeMenu(false)}>{item.label}</a
+				>
+			{:else}
+				<span
+					class="block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] text-rti-border-subtle sm:py-6 sm:text-[28px]"
+					aria-disabled="true">{item.label}</span
+				>
+			{/if}
 		{/each}
 	</nav>
 </dialog>
