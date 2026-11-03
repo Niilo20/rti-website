@@ -1,16 +1,16 @@
-# RTI Website — Homepage Roadmap
+# RTI Website — Development Roadmap
 
-**Status:** Proposed for review  
-**Current scope:** Homepage (`/`) only  
+**Status:** Homepage baseline implemented; Phase 2 multipage work planned (not publication approval)  
+**Current scope:** Homepage (`/`) plus approved Phase 2 plans for `/palvelut` and `/referenssit`  
 **Development method:** Codex implementation → pull request → human code review and manual QA → approval and merge
 
 ## Purpose
 
-Build the Rakennustyö Immonen homepage as the reference implementation for the website's visual language, responsive behavior, accessibility, SEO foundations and code quality. Get this one page right before planning or implementing the remaining pages.
+Build the Rakennustyö Immonen homepage as the reference implementation for the website's visual language, responsive behavior, accessibility, SEO foundations and code quality. Use the homepage as the established reference while extending the site with independently reviewable pages.
 
 **Hopping Wolf principle:** AI removes repetitive technical burden so we can concentrate on the real problem, user experience and thoughtful craftsmanship. Working code is the starting point, not the definition of a finished product.
 
-This roadmap deliberately does **not** plan the other pages. No TopHat orchestration, mandatory TDD, Vitest or Playwright is required.
+The original homepage sprint plan is retained below as a historical baseline. Phase 2 is defined after it. No TopHat orchestration, mandatory TDD, Vitest or Playwright is required.
 
 ## Design authority and prerequisites
 
@@ -39,7 +39,7 @@ If approved materials are unavailable or contradict one another, flag the gap fo
 
 These are **manual QA checkpoints, not fixed CSS breakpoints**. Design fluidly between sizes, check 320px as a minimum usability/overflow fallback, and inspect intermediate widths where layout or navigation changes.
 
-## Sprint chunks
+## Phase 1 — Homepage sprint chunks
 
 ### 1. Foundation and approved design inputs
 
@@ -106,4 +106,50 @@ Tasks:
 - Human reviews code and rendered UI, requests changes when needed and explicitly approves before merge.
 - A passing build is **not** proof of visual fidelity, usability or accessibility.
 - This phase approves a **homepage reference**, not a fully released multipage website. Navigation to future pages must not be presented as working until those pages exist.
-- Do not expand this roadmap to additional pages until the homepage is approved and the owner requests the next planning step.
+- Phase 2 was explicitly requested by the owner after the homepage visual baseline was accepted for continued development (without declaring all homepage content or QA complete).
+
+## Phase 2 — Palvelut and Referenssit (owner-approved direction, 2026-11-03)
+
+### Goal and design contract
+
+Implement two **dedicated routes** using one-page, vertically scrolling layouts: `/palvelut` and `/referenssit`. Preserve the existing shared header/footer, Warm Refined Craftsmanship styling, Noto typography, centered content widths, and responsive behavior. Each page item is a **separate full-width section**, with alternating existing warm background tokens like the homepage. No individual service or project-detail routes are needed in this phase. Do not fabricate client-approved content, project facts, contact data, or photography.
+
+The homepage is a working visual baseline, **not final publication approval**. Outstanding content approvals in Issue #4 and release/QA checks in Issue #6 remain open. Phase 2 work must not accidentally publish the unfinished site; review existing `noindex` behavior at integration time.
+
+### Phase 2A — Shared route and section foundations
+
+- Implement the two explicit SvelteKit page routes and correct active-navigation state; remove dead-link behavior **only for routes that really exist**. Keep Mikko/Yhteys destinations guarded until built.
+- Reuse established layout primitives/tokens; avoid a new page builder or generic component architecture. Plan visible heading hierarchy, alternating section surfaces, sensible scroll landmarks and responsive image placement.
+- Confirm the route integration works with static prerendering and browser back/forward navigation.
+
+### Phase 2B — Palvelut: four consecutive service sections
+
+- Add a compact page introduction followed by exactly four service sections, in this order: **Remontit**, **Rakentaminen**, **Korjaukset**, **Terassit & pihatyöt**.
+- Alternate existing warm background colors between successive sections. Provide adequate visual separation, editorial headings, useful client-approved text and appropriate genuine photos **only if available**; clearly mark approval gaps in development documentation, not as invented final claims.
+- A simple image-and-copy composition may alternate image side on desktop and stack gracefully on mobile. Avoid unnecessary service jump-navigation or separate service pages.
+- End with one clear, verified contact CTA when contact data and destination are known; do not create fake clickable actions.
+
+### Phase 2C — Referenssit: browsable single-page project collection
+
+- Add a page introduction, then one section **per real project** with alternating warm backgrounds, meaningful project heading, factual description (when approved), and real project photography. Start with the four existing reference projects; do not invent projects or details.
+- Use a compact **on-page project index** (names linked to anchored project sections) to make a longer list practical. Native anchors must work without JavaScript, with stable unique IDs and appropriate scroll offset below the sticky header. Provide an unobtrusive “Takaisin kohdeluetteloon” return link where useful. An index is navigation, not filtering; do not implement category filters until warranted by actual project volume/metadata.
+- Each project section can contain a restrained accessible multi-photo gallery **only where real assets exist**. Preserve image ordering, alt text, sizes, aspect ratios, loading efficiency and responsive behavior. Choose the simplest usable gallery interaction (or an accessible non-interactive image grid) based on the actual media and user QA; do not build a carousel engine or lightbox without a validated need.
+- Scale gracefully beyond four projects through an explicit, maintainable project-data structure; avoid unnecessary CMS or database work.
+
+### Phase 2D — Integrated QA and release readiness
+
+- Test widths 320, 390, 768, 1024, 1440, 1920px and meaningful intermediate sizes; no overflow, clipped sticky-header targets or misleading affordances.
+- Verify semantic headings/landmarks, keyboard navigation, visible focus, alt text, reduced motion, appropriate contrast, scroll anchors and browser history.
+- Verify real navigation from header/homepage previews to the implemented destinations; only convert placeholder `LUE LISÄÄ` actions into functional links when the destinations are appropriate. Preserve existing accessible behavior otherwise.
+- Run `pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check`; document browser QA accurately, complete human review and approval before merging. Publication readiness is a later explicit decision after outstanding content/QA blockers are resolved.
+
+### Delivery order and issue isolation
+
+1. Shared route/navigation and section foundations.
+2. Palvelut one-page service sections.
+3. Referenssit one-page project sections and project data.
+4. Referenssit on-page project index/anchor navigation.
+5. Referenssit project image presentation/gallery, scoped to verified assets and a simple accessible solution.
+6. Cross-page integration and manual QA.
+
+Each task should have a narrow branch/PR targeting `main`, with explicit owner approval before merging. Dependent tasks may wait for their predecessor; keep documentation and asset approval gaps visible. Avoid treating the roadmap itself as approval to implement all tasks in a single PR.
