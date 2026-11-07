@@ -25,7 +25,12 @@
 		},
 		{
 			title: 'Korjaukset',
-			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.'
+			description: 'Pienet ja suuremmat korjaustyöt sekä rakennusten kunnostukset tarpeen mukaan.',
+			items: [
+				'Vahinkokorjaukset',
+				'Rakenteiden korjaukset ja kunnostukset',
+				'Pienet korjaus- ja huoltotyöt'
+			]
 		},
 		{
 			title: 'Terassit ja ulkorakennukset',
@@ -76,7 +81,19 @@
 						<ul class="mt-4 space-y-2 text-rti-text-secondary">
 							{#each service.items as item (item)}
 								<li class="flex gap-3 leading-snug">
-									<span class="font-bold text-rti-accent" aria-hidden="true">✓</span>
+									<svg
+										class="mt-0.5 size-5 shrink-0 text-rti-accent"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+										focusable="false"
+									>
+										<path d="m5 12 4 4L19 6" />
+									</svg>
 									<span>{item}</span>
 								</li>
 							{/each}
