@@ -1,13 +1,20 @@
+<script lang="ts">
+	import ServicesIntroduction from '#lib/components/services/ServicesIntroduction.svelte';
+	import ServiceSections from '#lib/components/services/ServiceSections.svelte';
+	import ServicesContact from '#lib/components/services/ServicesContact.svelte';
+</script>
+
 <svelte:head>
 	<meta name="robots" content="noindex" />
 	<title>Palvelut – Rakennustyö Immonen</title>
+	<meta
+		name="description"
+		content="Rakennustyö Immosen palvelualueet: rakentaminen, remontit, korjaukset sekä terassit ja ulkorakennukset."
+	/>
 </svelte:head>
 
-<main id="main" tabindex="-1" class="bg-rti-background">
-	<section class="content-width py-16 sm:py-20 lg:py-24" aria-labelledby="page-title">
-		<h1 id="page-title" class="text-4xl leading-tight font-bold sm:text-5xl">Palvelut</h1>
-		<p class="mt-5 max-w-2xl text-base leading-relaxed text-rti-text-secondary sm:text-lg">
-			Palvelusisältöä täydennetään.
-		</p>
-	</section>
+<main id="main" tabindex="-1">
+	<ServicesIntroduction />
+	<ServiceSections />
+	<ServicesContact />
 </main>
