@@ -2,81 +2,86 @@
 	const services = [
 		{
 			title: 'Remontit',
-			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.',
-			image: '/images/references/uuden-talon-rakennus/cover',
-			alt: 'Vaalean talon puuverhoiltu julkisivu ja istutuksia sen edustalla.'
+			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.'
 		},
 		{
 			title: 'Rakentaminen',
 			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.',
-			image: '/images/references/ulkorakennuksen-rakennus/cover',
-			alt: 'Punainen ulkorakennus, puuterassi ja portaat metsän reunassa.'
+			image: '/images/references/uuden-talon-rakennus/cover',
+			alt: 'Vaalean talon puuverhoiltu julkisivu ja istutuksia sen edustalla.',
+			caption: 'Kuva kohteesta Uuden talon rakennus.'
 		},
 		{
 			title: 'Korjaukset',
-			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.',
-			image: '/images/references/uuden-talon-rakennus-2/cover',
-			alt: 'Sinisen puuverhoillun talon katettu sisäänkäynti ja valkoiset portaat.'
+			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.'
 		},
 		{
 			title: 'Terassit & pihatyöt',
 			description: 'Terassit, aidat ja piharakenteet.',
 			image: '/images/references/uuden-terassin-rakennus/cover',
-			alt: 'Talon vierustan puuterassi, puukaide ja rimoitettu näkösuoja.'
+			alt: 'Talon vierustan puuterassi, puukaide ja rimoitettu näkösuoja.',
+			caption: 'Kuva kohteesta Uuden terassin rakennus.'
 		}
 	] as const;
 
 	const imageSizes =
-		'(min-width: 1536px) 620px, (min-width: 1024px) 45vw, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
+		'(min-width: 1496px) 720px, (min-width: 1024px) 52vw, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
 </script>
 
 <div>
 	{#each services as service, index (service.title)}
 		<section
-			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-14"
+			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-16"
 			aria-labelledby="service-{index + 1}-title"
+			aria-describedby="service-draft-note"
 		>
 			<div
-				class="content-width grid items-center gap-7 sm:gap-8 lg:gap-12 {index % 2 === 0
-					? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]'
-					: 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'}"
+				class="content-width {'image' in service
+					? 'grid items-center gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14'
+					: ''}"
 			>
-				<div class="min-w-0 {index % 2 === 1 ? 'lg:order-2' : ''}">
-					<p class="text-sm font-semibold tracking-[0.14em] text-rti-accent">
-						<span class="sr-only">Palvelu </span>{String(index + 1).padStart(2, '0')}
+				<div
+					class="min-w-0 {'image' in service ? '' : 'max-w-2xl'} {index === 1
+						? 'lg:order-2'
+						: 'lg:order-1'}"
+				>
+					<p class="font-serif text-xl leading-none text-rti-accent" aria-hidden="true">
+						{String(index + 1).padStart(2, '0')}
 					</p>
 					<h2
 						id="service-{index + 1}-title"
-						class="mt-2 text-3xl leading-tight font-bold sm:text-4xl"
+						class="mt-3 font-serif text-3xl leading-tight font-bold text-balance sm:text-4xl"
 					>
 						{service.title}
 					</h2>
-					<p class="mt-3 max-w-prose leading-relaxed text-rti-text-secondary">
+					<div class="my-4 h-0.5 w-10 bg-rti-accent" aria-hidden="true"></div>
+					<p class="max-w-xl leading-relaxed text-rti-text-secondary sm:text-lg">
 						{service.description}
 					</p>
 				</div>
-				<picture
-					class="block min-w-0 overflow-hidden rounded-lg bg-rti-surface-alt {index % 2 === 1
-						? 'lg:order-1'
-						: ''}"
-				>
-					<source
-						type="image/avif"
-						srcset="{service.image}/640.avif 640w, {service.image}/960.avif 960w"
-						sizes={imageSizes}
-					/>
-					<img
-						src="{service.image}/640.webp"
-						srcset="{service.image}/640.webp 640w, {service.image}/960.webp 960w"
-						sizes={imageSizes}
-						alt={service.alt}
-						width="960"
-						height="720"
-						loading="lazy"
-						decoding="async"
-						class="block aspect-video w-full object-cover"
-					/>
-				</picture>
+				{#if 'image' in service}
+					<figure class="min-w-0 {index === 1 ? 'lg:order-1' : 'lg:order-2'}">
+						<picture class="block overflow-hidden rounded-lg bg-rti-background">
+							<source
+								type="image/avif"
+								srcset="{service.image}/640.avif 640w, {service.image}/960.avif 960w"
+								sizes={imageSizes}
+							/>
+							<img
+								src="{service.image}/640.webp"
+								srcset="{service.image}/640.webp 640w, {service.image}/960.webp 960w"
+								sizes={imageSizes}
+								alt={service.alt}
+								width="960"
+								height="720"
+								loading="lazy"
+								decoding="async"
+								class="block aspect-video w-full object-cover"
+							/>
+						</picture>
+						<figcaption class="mt-2 text-sm text-rti-text-secondary">{service.caption}</figcaption>
+					</figure>
+				{/if}
 			</div>
 		</section>
 	{/each}
