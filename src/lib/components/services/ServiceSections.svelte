@@ -11,7 +11,6 @@
 			],
 			image: '/images/references/uuden-talon-rakennus/cover',
 			alt: 'Vaalean talon puuverhoiltu julkisivu ja istutuksia sen edustalla.',
-			caption: 'Kuva kohteesta Uuden talon rakennus.',
 			imageSide: 'right'
 		},
 		{
@@ -34,7 +33,6 @@
 			items: ['Terassit ja patiot', 'Aidat ja rakenteet', 'Ulkorakennukset'],
 			image: '/images/references/uuden-terassin-rakennus/cover',
 			alt: 'Talon vierustan puuterassi, puukaide ja rimoitettu näkösuoja.',
-			caption: 'Kuva kohteesta Uuden terassin rakennus.',
 			imageSide: 'left'
 		}
 	] as const;
@@ -46,16 +44,13 @@
 <div>
 	{#each services as service, index (service.title)}
 		<section
-			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 {'image' in
-			service
-				? 'lg:py-12'
-				: 'lg:py-10'}"
+			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-8"
 			aria-labelledby="service-{index + 1}-title"
 			aria-describedby="service-draft-note"
 		>
 			<div
 				class="content-width {'image' in service
-					? 'grid items-center gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14'
+					? 'grid items-start gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14'
 					: ''}"
 			>
 				<div
@@ -108,7 +103,6 @@
 								class="block aspect-video w-full object-cover"
 							/>
 						</picture>
-						<figcaption class="mt-2 text-sm text-rti-text-secondary">{service.caption}</figcaption>
 					</figure>
 				{/if}
 			</div>
