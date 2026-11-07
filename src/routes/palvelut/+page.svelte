@@ -9,7 +9,7 @@
 	<title>Palvelut – Rakennustyö Immonen</title>
 	<meta
 		name="description"
-		content="Rakennustyö Immosen palvelualueet: remontit, rakentaminen, korjaukset sekä terassit ja pihatyöt."
+		content="Rakennustyö Immosen palvelualueet: rakentaminen, remontit, korjaukset sekä terassit ja ulkorakennukset."
 	/>
 </svelte:head>
 

@@ -1,26 +1,41 @@
 <script lang="ts">
 	const services = [
 		{
-			title: 'Remontit',
-			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.'
-		},
-		{
 			title: 'Rakentaminen',
-			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.',
+			description:
+				'Uudisrakennukset, lisärakennukset ja muut rakennustyöt suunnittelusta toteutukseen.',
+			items: [
+				'Uudisrakennukset',
+				'Lisärakennukset (esim. varastot, autotallit)',
+				'Laajennukset ja muut rakennustyöt'
+			],
 			image: '/images/references/uuden-talon-rakennus/cover',
 			alt: 'Vaalean talon puuverhoiltu julkisivu ja istutuksia sen edustalla.',
-			caption: 'Kuva kohteesta Uuden talon rakennus.'
+			caption: 'Kuva kohteesta Uuden talon rakennus.',
+			imageSide: 'right'
+		},
+		{
+			title: 'Remontit',
+			description:
+				'Kodin sisätilojen remontit, kuten keittiöt, kylpyhuoneet ja muut huoneistoremontit.',
+			items: [
+				'Sisäremontit ja pintatyöt',
+				'Keittiö- ja kylpyhuoneremontit',
+				'Tilamuutokset ja kunnostukset'
+			]
 		},
 		{
 			title: 'Korjaukset',
 			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.'
 		},
 		{
-			title: 'Terassit & pihatyöt',
-			description: 'Terassit, aidat ja piharakenteet.',
+			title: 'Terassit ja ulkorakennukset',
+			description: 'Terassit, aidat, piharakenteet ja ulkorakennukset.',
+			items: ['Terassit ja patiot', 'Aidat ja rakenteet', 'Ulkorakennukset'],
 			image: '/images/references/uuden-terassin-rakennus/cover',
 			alt: 'Talon vierustan puuterassi, puukaide ja rimoitettu näkösuoja.',
-			caption: 'Kuva kohteesta Uuden terassin rakennus.'
+			caption: 'Kuva kohteesta Uuden terassin rakennus.',
+			imageSide: 'left'
 		}
 	] as const;
 
@@ -31,7 +46,10 @@
 <div>
 	{#each services as service, index (service.title)}
 		<section
-			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-16"
+			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 {'image' in
+			service
+				? 'lg:py-12'
+				: 'lg:py-10'}"
 			aria-labelledby="service-{index + 1}-title"
 			aria-describedby="service-draft-note"
 		>
@@ -41,7 +59,8 @@
 					: ''}"
 			>
 				<div
-					class="min-w-0 {'image' in service ? '' : 'max-w-2xl'} {index === 1
+					class="min-w-0 {'image' in service ? '' : 'max-w-2xl'} {'imageSide' in service &&
+					service.imageSide === 'left'
 						? 'lg:order-2'
 						: 'lg:order-1'}"
 				>
@@ -58,9 +77,19 @@
 					<p class="max-w-xl leading-relaxed text-rti-text-secondary sm:text-lg">
 						{service.description}
 					</p>
+					{#if 'items' in service}
+						<ul class="mt-4 space-y-2 text-rti-text-secondary">
+							{#each service.items as item (item)}
+								<li class="flex gap-3 leading-snug">
+									<span class="font-bold text-rti-accent" aria-hidden="true">✓</span>
+									<span>{item}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
 				</div>
 				{#if 'image' in service}
-					<figure class="min-w-0 {index === 1 ? 'lg:order-1' : 'lg:order-2'}">
+					<figure class="min-w-0 {service.imageSide === 'left' ? 'lg:order-1' : 'lg:order-2'}">
 						<picture class="block overflow-hidden rounded-lg bg-rti-background">
 							<source
 								type="image/avif"
