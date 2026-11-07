@@ -36,7 +36,11 @@
 			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-14"
 			aria-labelledby="service-{index + 1}-title"
 		>
-			<div class="content-width grid items-center gap-7 sm:gap-8 lg:grid-cols-2 lg:gap-12">
+			<div
+				class="content-width grid items-center gap-7 sm:gap-8 lg:gap-12 {index % 2 === 0
+					? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]'
+					: 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]'}"
+			>
 				<div class="min-w-0 {index % 2 === 1 ? 'lg:order-2' : ''}">
 					<p class="text-sm font-semibold tracking-[0.14em] text-rti-accent">
 						<span class="sr-only">Palvelu </span>{String(index + 1).padStart(2, '0')}
@@ -70,7 +74,7 @@
 						height="720"
 						loading="lazy"
 						decoding="async"
-						class="block aspect-[4/3] w-full object-cover"
+						class="block aspect-video w-full object-cover"
 					/>
 				</picture>
 			</div>
