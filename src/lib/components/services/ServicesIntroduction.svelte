@@ -1,9 +1,9 @@
 <div class="bg-rti-hero-frame">
 	<section
-		class="services-hero relative isolate mx-auto w-full max-w-[2400px] bg-rti-dark text-rti-text-inverse"
+		class="services-hero relative isolate mx-auto grid w-full max-w-[2400px] bg-rti-dark text-rti-text-inverse"
 		aria-labelledby="page-title"
 	>
-		<picture class="absolute inset-0 -z-2">
+		<picture class="col-start-1 row-start-1 block w-full min-w-0">
 			<source
 				media="(max-width: 39.999rem)"
 				type="image/avif"
@@ -28,7 +28,7 @@
 			<source type="image/avif" srcset="/images/hero/palvelut-hero-desktop.avif" />
 			<source type="image/webp" srcset="/images/hero/palvelut-hero-desktop.webp" />
 			<img
-				class="h-full w-full object-cover object-[55%_center]"
+				class="block h-auto w-full"
 				src="/images/hero/palvelut-hero-desktop.jpg"
 				alt=""
 				width="1600"
@@ -37,7 +37,7 @@
 			/>
 		</picture>
 		<div
-			class="content-width flex min-h-[clamp(300px,80vw,360px)] items-end pt-10 pb-8 sm:min-h-90 sm:pt-12 sm:pb-10 lg:min-h-[clamp(360px,32vw,520px)] lg:items-center lg:py-14"
+			class="relative z-10 col-start-1 row-start-1 content-width flex items-end py-5 sm:items-center sm:py-6 lg:py-10"
 		>
 			<div class="w-full lg:max-w-165">
 				<p class="text-xs font-semibold tracking-[0.14em] sm:text-sm">PALVELUT</p>
@@ -64,12 +64,18 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		z-index: -1;
-		background: linear-gradient(to bottom, rgb(0 0 0 / 40%), rgb(0 0 0 / 45%) 45%);
+		z-index: 0;
+		background: linear-gradient(90deg, rgb(0 0 0 / 68%), rgb(0 0 0 / 40%) 70%, rgb(0 0 0 / 25%));
 	}
 	@media (min-width: 64rem) {
 		.services-hero::before {
-			background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 45%) 45%, rgb(0 0 0 / 8%));
+			background: linear-gradient(
+				90deg,
+				rgb(0 0 0 / 82%),
+				rgb(0 0 0 / 70%) 40%,
+				rgb(0 0 0 / 38%) 70%,
+				rgb(0 0 0 / 5%)
+			);
 		}
 	}
 </style>
