@@ -37,7 +37,7 @@
 			/>
 		</picture>
 		<div
-			class="relative z-10 col-start-1 row-start-1 content-width flex items-end py-5 sm:items-center sm:py-6 lg:py-10"
+			class="relative z-10 col-start-1 row-start-1 content-width flex items-center py-5 sm:py-6 lg:py-10"
 		>
 			<div class="w-full lg:max-w-165">
 				<p class="text-xs font-semibold tracking-[0.14em] sm:text-sm">PALVELUT</p>
