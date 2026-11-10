@@ -44,7 +44,7 @@
 			</h2>
 			<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
 			<p class="max-w-xl leading-relaxed text-rti-text-secondary">
-				Teen kaikenkokoisia rakennus- ja remonttitöitä koteihin, möjeille sekä yrityksille.
+				Teen kaikenkokoisia rakennus- ja remonttitöitä koteihin, mökeille sekä yrityksille.
 			</p>
 		</div>
 		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
