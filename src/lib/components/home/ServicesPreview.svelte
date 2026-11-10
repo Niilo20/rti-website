@@ -3,16 +3,16 @@
 	// Icons share a 24-unit grid, 1.5-unit stroke and approximately 20-unit optical bounds.
 	const services = [
 		{
-			title: 'Remontit',
-			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.',
-			icon: ['m3 10 9-7 9 7', 'M5 9v12h14V9', 'M9 21v-8h6v8'],
-			iconColor: 'text-rti-olive'
-		},
-		{
 			title: 'Rakentaminen',
 			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.',
 			icon: ['m2 13 10-10 10 10', 'M12 3v18', 'M4 21h16', 'm5 21 7-12 7 12'],
 			iconColor: 'text-rti-text-secondary'
+		},
+		{
+			title: 'Remontit',
+			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.',
+			icon: ['m3 10 9-7 9 7', 'M5 9v12h14V9', 'M9 21v-8h6v8'],
+			iconColor: 'text-rti-olive'
 		},
 		{
 			title: 'Korjaukset',
@@ -21,7 +21,7 @@
 			iconColor: 'text-rti-accent'
 		},
 		{
-			title: 'Terassit & pihatyöt',
+			title: 'Terassit ja ulkorakennukset',
 			description: 'Terassit, aidat ja piharakenteet.',
 			image: '/icons/services/terassit-pihatyot.svg'
 		}
@@ -40,15 +40,11 @@
 				id="services-heading"
 				class="max-w-xl text-3xl leading-tight font-bold text-balance sm:text-4xl"
 			>
-				Huolellista työtä, joka kestää.
+				Rakennuspalvelut vuodesta 2000
 			</h2>
 			<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
 			<p class="max-w-xl leading-relaxed text-rti-text-secondary">
-				Teen niin pienet kuin suuretkin rakennus- ja remonttityöt koteihin, mökeille ja yrityksille.
-			</p>
-			<p id="services-status" class="mt-4 max-w-xl text-sm leading-relaxed text-rti-text-secondary">
-				Kehitysversio: palvelujen nimet ja kaikki tekstit ovat luonnoksia ja odottavat Mikon
-				vahvistusta.
+				Teen kaikenkokoisia rakennus- ja remonttitöitä koteihin, möjeille sekä yrityksille.
 			</p>
 		</div>
 		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
