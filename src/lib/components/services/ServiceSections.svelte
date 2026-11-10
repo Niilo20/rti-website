@@ -51,7 +51,6 @@
 		<section
 			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-8"
 			aria-labelledby="service-{index + 1}-title"
-			aria-describedby="service-draft-note"
 		>
 			<div
 				class="content-width {'image' in service
