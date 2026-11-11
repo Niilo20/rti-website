@@ -43,7 +43,7 @@
 			{#each services as service (service.title)}
 				<li class="min-w-0">
 					<div
-						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
 					>
 						<img
 							src="/brand/rti-logo-symboli.svg"
