@@ -48,7 +48,7 @@
 						<img
 							src="/brand/rti-logo-symboli.svg"
 							alt=""
-							class="mb-5 size-9 shrink-0 object-contain"
+							class="mb-5 size-9 shrink-0 translate-x-0.5 object-contain"
 							aria-hidden="true"
 						/>
 						<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
