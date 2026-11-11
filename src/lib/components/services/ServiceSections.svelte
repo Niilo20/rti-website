@@ -6,7 +6,7 @@
 				'Uudisrakennukset, lisärakennukset ja muut rakennustyöt suunnittelusta toteutukseen.',
 			items: [
 				'Uudisrakennukset',
-				'Lisärakennukset (esim. varastot, autotallit)',
+				'Lisärakennukset esim. varastot, autotallit',
 				'Laajennukset ja muut rakennustyöt'
 			],
 			image: '/images/references/uuden-talon-rakennus/cover',
@@ -16,10 +16,10 @@
 		{
 			title: 'Remontit',
 			description:
-				'Kodin sisätilojen remontit, kuten keittiöt, kylpyhuoneet ja muut huoneistoremontit.',
+				'Kodin sisätilojen remontit, kuten keittiöt, saunat, kylpyhuoneet ja muut huoneistoremontit.',
 			items: [
 				'Sisäremontit ja pintatyöt',
-				'Keittiö- ja kylpyhuoneremontit',
+				'Keittiö-, kylpyhuone- ja saunaremontit',
 				'Tilamuutokset ja kunnostukset'
 			]
 		},
@@ -29,7 +29,7 @@
 			items: [
 				'Vahinkokorjaukset',
 				'Rakenteiden korjaukset ja kunnostukset',
-				'Pienet korjaus- ja huoltotyöt'
+				'Korjaus- ja huoltotyöt'
 			]
 		},
 		{
