@@ -1,29 +1,21 @@
 <script lang="ts">
 	// Owner-requested Stitch development copy; every category and claim awaits Mikko's approval.
-	// Icons share a 24-unit grid, 1.5-unit stroke and approximately 20-unit optical bounds.
 	const services = [
 		{
 			title: 'Rakentaminen',
-			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.',
-			icon: ['m2 13 10-10 10 10', 'M12 3v18', 'M4 21h16', 'm5 21 7-12 7 12'],
-			iconColor: 'text-rti-text-secondary'
+			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.'
 		},
 		{
 			title: 'Remontit',
-			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.',
-			icon: ['m3 10 9-7 9 7', 'M5 9v12h14V9', 'M9 21v-8h6v8'],
-			iconColor: 'text-rti-olive'
+			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.'
 		},
 		{
 			title: 'Korjaukset',
-			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.',
-			icon: ['m13 3 8 8-3 3-2-2L6 22l-3-3L13 9l-3-3Z'],
-			iconColor: 'text-rti-accent'
+			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.'
 		},
 		{
 			title: 'Terassit ja ulkorakennukset',
-			description: 'Terassit, aidat ja piharakenteet.',
-			image: '/icons/services/terassit-pihatyot.svg'
+			description: 'Terassit, aidat ja piharakenteet.'
 		}
 	] as const;
 </script>
@@ -51,32 +43,14 @@
 			{#each services as service (service.title)}
 				<li class="min-w-0">
 					<div
-						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-6 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
 					>
-						{#if 'image' in service}
-							<img
-								src={service.image}
-								alt=""
-								class="mb-5 size-14 shrink-0 object-contain"
-								aria-hidden="true"
-							/>
-						{:else}
-							<svg
-								class="mb-5 size-9 shrink-0 {service.iconColor}"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.5"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-								focusable="false"
-							>
-								{#each service.icon as path (path)}
-									<path d={path} />
-								{/each}
-							</svg>
-						{/if}
+						<img
+							src="/brand/rti-logo-symboli.svg"
+							alt=""
+							class="mb-5 size-9 shrink-0 translate-x-0.5 object-contain"
+							aria-hidden="true"
+						/>
 						<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
 							{service.title}
 						</h3>
