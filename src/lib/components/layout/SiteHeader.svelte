@@ -63,14 +63,6 @@
 	});
 </script>
 
-{#snippet wordmark()}
-	<span
-		class="text-[11px] leading-normal font-medium tracking-[0.12em] text-rti-surface-alt lg:text-[13px]"
-		>RAKENNUSTYÖ</span
-	>
-	<span class="text-[21px] leading-[1.2] font-bold tracking-[0.04em] lg:text-[25px]">IMMONEN</span>
-{/snippet}
-
 <a
 	class="fixed top-2 left-5 z-30 -translate-y-[160%] bg-rti-surface px-4 py-3 text-rti-text-primary focus:translate-y-0 focus:outline-rti-accent"
 	href="#main">Siirry sisältöön</a
@@ -84,12 +76,16 @@
 			class="content-width flex h-16 items-center justify-between sm:h-19 lg:grid lg:h-22 lg:grid-cols-[max-content_1fr_max-content] lg:gap-[clamp(20px,2vw,40px)] lg:transition-[height] lg:duration-180 lg:ease-[ease] lg:group-data-[compact=true]:h-16 lg:motion-reduce:transition-none"
 		>
 			<a
-				class="grid min-h-11 shrink-0 content-center font-sans whitespace-nowrap"
+				class="flex min-h-11 shrink-0 items-center"
 				bind:this={homeLink}
 				href={resolve('/')}
 				aria-label="Rakennustyö Immonen – etusivu"
 			>
-				{@render wordmark()}
+				<img
+					class="h-9 w-auto sm:h-10 lg:h-11"
+					src="/brand/rakennustyo-immonen-logo-teksti.svg"
+					alt=""
+				/>
 			</a>
 			<nav
 				class="desktop-nav hidden items-center gap-[clamp(16px,1.8vw,32px)] justify-self-center lg:flex"
@@ -170,12 +166,12 @@
 		class="content-width flex h-16 items-center justify-between border-b border-rti-border-subtle/15 sm:h-19"
 	>
 		<a
-			class="grid min-h-11 shrink-0 content-center font-sans whitespace-nowrap"
+			class="flex min-h-11 shrink-0 items-center"
 			href={resolve('/')}
 			aria-label="Rakennustyö Immonen – etusivu"
 			onclick={() => closeMenu()}
 		>
-			{@render wordmark()}
+			<img class="h-9 w-auto sm:h-10" src="/brand/rakennustyo-immonen-logo-teksti.svg" alt="" />
 		</a>
 		<button
 			class="grid size-11 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
