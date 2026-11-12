@@ -4,22 +4,22 @@
 	const services = [
 		{
 			title: 'Rakentaminen',
-		id: 'rakentaminen',
+			id: 'rakentaminen',
 			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.'
 		},
 		{
 			title: 'Remontit',
-		id: 'remontit',
+			id: 'remontit',
 			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.'
 		},
 		{
 			title: 'Korjaukset',
-		id: 'korjaukset',
+			id: 'korjaukset',
 			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.'
 		},
 		{
 			title: 'Terassit ja ulkorakennukset',
-		id: 'terassit-ja-ulkorakennukset',
+			id: 'terassit-ja-ulkorakennukset',
 			description: 'Terassit, aidat ja piharakenteet.'
 		}
 	] as const;
@@ -48,8 +48,8 @@
 			{#each services as service (service.title)}
 				<li class="min-w-0">
 					<a
-						href={`${resolve('/palvelut')}#${service.id}`}
-						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rti-accent"
+						href={resolve(`/palvelut#${service.id}`)}
+						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rti-accent motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
 					>
 						<img
 							src="/brand/rti-logo-symboli.svg"
