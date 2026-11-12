@@ -101,7 +101,7 @@
 						? 'lg:order-1 xl:mr-6'
 						: 'lg:order-2 xl:ml-6'}"
 				>
-					<picture class="block overflow-hidden rounded-lg bg-rti-background xl:shadow-md">
+					<picture class="block overflow-hidden rounded-lg bg-rti-background shadow-md/30">
 						<source type="image/avif" srcset="{service.image}.avif" />
 						<source type="image/webp" srcset="{service.image}.webp" />
 						<img
