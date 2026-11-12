@@ -3,8 +3,39 @@
 		class="references-hero relative isolate mx-auto grid w-full max-w-[2400px] bg-rti-dark text-rti-text-inverse"
 		aria-labelledby="page-title"
 	>
-		<!-- A dedicated project photograph is pending. Keep the approved hero proportions without substituting unrelated imagery. -->
-		<div class="col-start-1 row-start-1 aspect-[4/3] w-full sm:aspect-[32/11]"></div>
+		<picture class="col-start-1 row-start-1 block w-full min-w-0">
+			<source
+				media="(max-width: 39.999rem)"
+				type="image/avif"
+				srcset="/images/hero/referenssit-hero-mobile.avif"
+				width="600"
+				height="450"
+			/>
+			<source
+				media="(max-width: 39.999rem)"
+				type="image/webp"
+				srcset="/images/hero/referenssit-hero-mobile.webp"
+				width="600"
+				height="450"
+			/>
+			<source
+				media="(max-width: 39.999rem)"
+				type="image/jpeg"
+				srcset="/images/hero/referenssit-hero-mobile.jpg"
+				width="600"
+				height="450"
+			/>
+			<source type="image/avif" srcset="/images/hero/referenssit-hero-desktop.avif" />
+			<source type="image/webp" srcset="/images/hero/referenssit-hero-desktop.webp" />
+			<img
+				class="block h-auto w-full"
+				src="/images/hero/referenssit-hero-desktop.jpg"
+				alt=""
+				width="1600"
+				height="550"
+				fetchpriority="high"
+			/>
+		</picture>
 		<div
 			class="relative z-10 col-start-1 row-start-1 content-width flex items-center py-5 sm:py-6 lg:py-10"
 		>
