@@ -49,7 +49,7 @@
 				<li class="min-w-0">
 					<a
 						href={resolve(`/palvelut#${service.id}`)}
-						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rti-accent motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+						class="group flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rti-accent motion-safe:transition-[transform,box-shadow] motion-safe:duration-400 motion-safe:hover:-translate-y-0.5"
 					>
 						<img
 							src="/brand/rti-logo-symboli.svg"
@@ -64,7 +64,7 @@
 							{service.description}
 						</p>
 						<span
-							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent"
+							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent group-hover:translate-x-2 group-hover:text-sm group-hover:font-bold group-focus-visible:translate-x-2 group-focus-visible:font-bold motion-safe:transition-[font-weight,transform] motion-safe:duration-400"
 						>
 							LUE LISÄÄ <span class="text-base leading-none">→</span>
 						</span>
