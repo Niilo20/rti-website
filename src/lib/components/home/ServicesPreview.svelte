@@ -1,20 +1,25 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// Owner-requested Stitch development copy; every category and claim awaits Mikko's approval.
 	const services = [
 		{
 			title: 'Rakentaminen',
+		id: 'rakentaminen',
 			description: 'Uudisrakennukset, lisärakennukset ja rakennustyöt.'
 		},
 		{
 			title: 'Remontit',
+		id: 'remontit',
 			description: 'Keittiöt, kylpyhuoneet, sisätilat ja pintaremontit.'
 		},
 		{
 			title: 'Korjaukset',
+		id: 'korjaukset',
 			description: 'Vahinkokorjaukset, huollot ja pienet tai suuret korjaukset.'
 		},
 		{
 			title: 'Terassit ja ulkorakennukset',
+		id: 'terassit-ja-ulkorakennukset',
 			description: 'Terassit, aidat ja piharakenteet.'
 		}
 	] as const;
@@ -42,8 +47,9 @@
 		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
 			{#each services as service (service.title)}
 				<li class="min-w-0">
-					<div
-						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+					<a
+						href={`${resolve('/palvelut')}#${service.id}`}
+						class="flex h-full min-w-0 flex-col rounded-lg border border-rti-border-subtle/50 bg-rti-surface p-5 wrap-anywhere shadow-md hover:shadow-md/20 motion-safe:transition-[transform,box-shadow] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rti-accent"
 					>
 						<img
 							src="/brand/rti-logo-symboli.svg"
@@ -57,14 +63,12 @@
 						<p class="mt-2 leading-relaxed text-rti-text-secondary">
 							{service.description}
 						</p>
-						<!-- Visual placeholder only; replace with an accessible link when a real destination exists. -->
 						<span
 							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent"
-							aria-hidden="true"
 						>
 							LUE LISÄÄ <span class="text-base leading-none">→</span>
 						</span>
-					</div>
+					</a>
 				</li>
 			{/each}
 		</ul>
