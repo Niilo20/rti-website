@@ -9,8 +9,8 @@
 				'Lisärakennukset esim. varastot, autotallit',
 				'Laajennukset ja muut rakennustyöt'
 			],
-			image: '/images/references/uuden-talon-rakennus/cover',
-			alt: 'Vaalean talon puuverhoiltu julkisivu ja istutuksia sen edustalla.',
+			image: '/images/palvelut/rakentaminen',
+			alt: 'Vaalea puuverhoiltu talo metsäisessä pihassa, kukkaistutuksia etualalla.',
 			imageSide: 'right'
 		},
 		{
@@ -21,7 +21,10 @@
 				'Sisäremontit ja pintatyöt',
 				'Keittiö-, kylpyhuone- ja saunaremontit',
 				'Tilamuutokset ja kunnostukset'
-			]
+			],
+			image: '/images/palvelut/lattian-korjaus',
+			alt: 'Keskeneräisessä sisätilassa puulankkuja, katkaisusaha ja työvälineitä.',
+			imageSide: 'left'
 		},
 		{
 			title: 'Korjaukset',
@@ -30,20 +33,20 @@
 				'Vahinkokorjaukset',
 				'Rakenteiden korjaukset ja kunnostukset',
 				'Korjaus- ja huoltotyöt'
-			]
+			],
+			image: '/images/palvelut/korjaukset',
+			alt: 'Sisätilan lattialle pinottuja punaruskeita kattotiiliä.',
+			imageSide: 'right'
 		},
 		{
 			title: 'Terassit ja ulkorakennukset',
 			description: 'Terassit, aidat, piharakenteet ja ulkorakennukset.',
 			items: ['Terassit ja patiot', 'Aidat ja rakenteet', 'Ulkorakennukset'],
-			image: '/images/references/uuden-terassin-rakennus/cover',
+			image: '/images/palvelut/terassit-ja-ulkorakennukset',
 			alt: 'Talon vierustan puuterassi, puukaide ja rimoitettu näkösuoja.',
 			imageSide: 'left'
 		}
 	] as const;
-
-	const imageSizes =
-		'(min-width: 1496px) 720px, (min-width: 1024px) 52vw, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
 </script>
 
 <div>
@@ -53,16 +56,12 @@
 			aria-labelledby="service-{index + 1}-title"
 		>
 			<div
-				class="content-width {'image' in service
-					? 'grid items-start gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14'
-					: ''}"
+				class="content-width grid items-start gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14 {service.imageSide ===
+				'left'
+					? 'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
+					: 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'} xl:gap-20"
 			>
-				<div
-					class="min-w-0 {'image' in service ? '' : 'max-w-2xl'} {'imageSide' in service &&
-					service.imageSide === 'left'
-						? 'lg:order-2'
-						: 'lg:order-1'}"
-				>
+				<div class="min-w-0 {service.imageSide === 'left' ? 'lg:order-2' : 'lg:order-1'}">
 					<p class="font-serif text-xl leading-none text-rti-accent" aria-hidden="true">
 						{String(index + 1).padStart(2, '0')}
 					</p>
@@ -76,51 +75,46 @@
 					<p class="max-w-xl leading-relaxed text-rti-text-secondary sm:text-lg">
 						{service.description}
 					</p>
-					{#if 'items' in service}
-						<ul class="mt-4 space-y-2 text-rti-text-secondary">
-							{#each service.items as item (item)}
-								<li class="flex gap-3 leading-snug">
-									<svg
-										class="mt-0.5 size-5 shrink-0 text-rti-accent"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2.5"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										aria-hidden="true"
-										focusable="false"
-									>
-										<path d="m5 12 4 4L19 6" />
-									</svg>
-									<span>{item}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
+					<ul class="mt-4 space-y-2 text-rti-text-secondary">
+						{#each service.items as item (item)}
+							<li class="flex gap-3 leading-snug">
+								<svg
+									class="mt-0.5 size-5 shrink-0 text-rti-accent"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+									focusable="false"
+								>
+									<path d="m5 12 4 4L19 6" />
+								</svg>
+								<span>{item}</span>
+							</li>
+						{/each}
+					</ul>
 				</div>
-				{#if 'image' in service}
-					<figure class="min-w-0 {service.imageSide === 'left' ? 'lg:order-1' : 'lg:order-2'}">
-						<picture class="block overflow-hidden rounded-lg bg-rti-background">
-							<source
-								type="image/avif"
-								srcset="{service.image}/640.avif 640w, {service.image}/960.avif 960w"
-								sizes={imageSizes}
-							/>
-							<img
-								src="{service.image}/640.webp"
-								srcset="{service.image}/640.webp 640w, {service.image}/960.webp 960w"
-								sizes={imageSizes}
-								alt={service.alt}
-								width="960"
-								height="720"
-								loading="lazy"
-								decoding="async"
-								class="block aspect-video w-full object-cover"
-							/>
-						</picture>
-					</figure>
-				{/if}
+				<figure
+					class="min-w-0 {service.imageSide === 'left'
+						? 'lg:order-1 xl:mr-6'
+						: 'lg:order-2 xl:ml-6'}"
+				>
+					<picture class="block overflow-hidden rounded-lg bg-rti-background shadow-md/30">
+						<source type="image/avif" srcset="{service.image}.avif" />
+						<source type="image/webp" srcset="{service.image}.webp" />
+						<img
+							src="{service.image}.jpg"
+							alt={service.alt}
+							width="600"
+							height="300"
+							loading="lazy"
+							decoding="async"
+							class="block h-auto w-full"
+						/>
+					</picture>
+				</figure>
 			</div>
 		</section>
 	{/each}
