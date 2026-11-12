@@ -64,9 +64,23 @@
 							{service.description}
 						</p>
 						<span
-							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent group-hover:font-bold group-focus-visible:font-bold motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-in-out motion-safe:group-hover:transform-[translateX(8px)] motion-safe:group-focus-visible:transform-[translateX(8px)]"
+							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent group-hover:font-bold group-focus-visible:font-bold motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out motion-safe:group-hover:transform-[translateX(6px)] motion-safe:group-focus-visible:transform-[translateX(6px)]"
 						>
-							LUE LISÄÄ <span class="text-base leading-none">→</span>
+							LUE LISÄÄ
+							<svg
+								width="16"
+								height="16"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M18 8L22 12L18 16" />
+								<path d="M2 12h20" />
+							</svg>
 						</span>
 					</a>
 				</li>
