@@ -59,7 +59,7 @@
 				class="content-width grid items-start gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14 {service.imageSide ===
 				'left'
 					? 'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
-					: 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'}"
+					: 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'} xl:gap-16"
 			>
 				<div class="min-w-0 {service.imageSide === 'left' ? 'lg:order-2' : 'lg:order-1'}">
 					<p class="font-serif text-xl leading-none text-rti-accent" aria-hidden="true">
@@ -96,8 +96,10 @@
 						{/each}
 					</ul>
 				</div>
-				<figure class="min-w-0 {service.imageSide === 'left' ? 'lg:order-1' : 'lg:order-2'}">
-					<picture class="block overflow-hidden rounded-lg bg-rti-background">
+				<figure
+					class="min-w-0 xl:mx-2 {service.imageSide === 'left' ? 'lg:order-1' : 'lg:order-2'}"
+				>
+					<picture class="block overflow-hidden rounded-lg bg-rti-background xl:shadow-sm">
 						<source type="image/avif" srcset="{service.image}.avif" />
 						<source type="image/webp" srcset="{service.image}.webp" />
 						<img
