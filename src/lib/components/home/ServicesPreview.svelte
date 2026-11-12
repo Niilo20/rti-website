@@ -64,7 +64,7 @@
 							{service.description}
 						</p>
 						<span
-							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent group-hover:translate-x-2 group-hover:text-sm group-hover:font-bold group-focus-visible:translate-x-2 group-focus-visible:font-bold motion-safe:transition-[font-weight,transform] motion-safe:duration-400"
+							class="mt-auto flex items-center gap-2 pt-6 text-xs font-semibold tracking-wide text-rti-accent group-hover:font-bold group-focus-visible:font-bold motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-in-out motion-safe:group-hover:transform-[translateX(8px)] motion-safe:group-focus-visible:transform-[translateX(8px)]"
 						>
 							LUE LISÄÄ <span class="text-base leading-none">→</span>
 						</span>
