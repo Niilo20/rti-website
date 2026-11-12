@@ -111,3 +111,16 @@ The following six review-only PNGs are committed under `docs/design/references/`
 Screenshot dimensions are visual references, not fixed responsive breakpoints. There is no supplied 1920px screenshot; assess that width through responsive QA rather than manufacturing a mockup.
 
 The **actual website assets** are partially available: locally hosted Noto WOFF2 files exist under `static/fonts/`, while the approved final logo SVG and genuine photographs still need to be supplied under `static/brand/` and `static/images/`. Do not confuse reference screenshots with production images, and do not claim those website assets are already present. No TopHat manifests or workflow material is required.
+
+## Referenssit page — approved visual direction (12 November 2026)
+
+This section supersedes older tentative references-page gallery/project-index suggestions in `ROADMAP.md`. Use the latest owner-approved wide desktop concept **together with the actual Palvelut page screenshot**: the screenshot is the authority for the dark header, warm cream/sand alternating surfaces, restrained plum accents, genuine logo, Noto Serif/Noto Sans and section spacing. Image-generated placeholder text/branding/photos are not real project evidence.
+
+- Hero: same responsive system and readability gradient as Palvelut, but a project-oriented genuine reference image; desktop reference 1600 × 550, mobile 600 × 450. Separate hero assets from project gallery assets.
+- Desktop sections: one genuine project per full-width section; alternating `bg-rti-surface` and `bg-rti-surface-alt`, content-width container and consistent vertical rhythm.
+- **Fixed side arrangement**: smaller **thumbnail gallery on the LEFT**, project number/title/description/optional highlights/location on the RIGHT. Initial ratio around **one-third gallery / two-thirds information**, to be tuned visually in real browser QA. Do not alternate image/text placement.
+- Gallery: compact 2-column 4:3 thumbnail grid, restrained radius/shadow; any project can have a different number of images. Thumbnails launch a full-resolution lightbox using the matching `full-size/` image, contained/uncropped, scoped navigation to that project's images, close/keyboard/focus accessibility.
+- Mobile: responsive stacked arrangement and usable tap targets, with final order/breakpoints determined by accessible browser QA.
+- No required on-page index or separate project detail pages. No invented reference names, locations, descriptions or photographs.
+- Contact ending follows existing site design, with factual verified contact action.
+- Implementation/data details: `src/lib/utils/references.ts` and `static/images/references/<project-slug>/{thumbnails,full-size}/`. Do not use the deprecated proposed folder name `full/`. Services data moves without behavior change to `src/lib/utils/services.ts`.

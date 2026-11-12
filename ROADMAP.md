@@ -153,3 +153,41 @@ The homepage is a working visual baseline, **not final publication approval**. O
 6. Cross-page integration and manual QA.
 
 Each task should have a narrow branch/PR targeting `main`, with explicit owner approval before merging. Dependent tasks may wait for their predecessor; keep documentation and asset approval gaps visible. Avoid treating the roadmap itself as approval to implement all tasks in a single PR.
+
+## Phase 2E — Current owner-approved References implementation plan (2026-11-12)
+
+**This section supersedes conflicting earlier Phase 2B/2C gallery, ordering, and project-index suggestions.** The present Palvelut page is already implemented; its actual layout/content and the owner's latest decisions are authoritative, not the historical service ordering above.
+
+### Task 1 — Behavior-preserving Services data extraction
+
+- Move the existing `services` array from `src/lib/components/services/ServiceSections.svelte` into `src/lib/utils/services.ts` and import it into the component.
+- Preserve the **current** service names/order, IDs, copy, alt text, image bases, image-side behavior, styling, section colors, responsive layout and navigation without alterations. Do not reintroduce the obsolete Phase 2B service order.
+- Keep types close to their data; no new generic content infrastructure, CMS or backend.
+- Verify no visual or functional differences before proceeding to the References work. This is its own focused PR/approval.
+
+### Task 2 — References data model and image convention
+
+- Store typed reference records in `src/lib/utils/references.ts`. Each real project has a stable `id`/slug, title, factual description, optional location/highlights, and an ordered array of images.
+- Each image explicitly provides a `thumbnail` path, a `full` path (the **data property** name, not the folder name), and meaningful `alt` text. Do not infer image content from filenames or automatically scan folders.
+- One project directory per reference at `static/images/references/<project-slug>/`, containing **`thumbnails/` and `full-size/`**. Matching filenames (e.g. `01.webp` in both folders) identify the paired assets.
+- Baseline assets: thumbnails around 400 × 300 (4:3); lightbox images up to approximately 1920px wide, never upscaled. Prefer optimized WebP and confirm real file availability. Dimensions/quality are guidance, not requirements to distort originals.
+- Add only genuine Mikko-provided project photographs and confirmed claims; do not fill incomplete references with fabricated project facts or stock/AI imagery. No hard-coded requirement for four projects.
+
+### Task 3 — Referenssit route and visual implementation
+
+- Use the current Palvelut page and the owner's **2026-11-12 wide desktop References mockup** as visual direction, with the *real* palette/fonts/brand/navigation from the live Palvelut page taking priority over any incidental image-generation inaccuracies. Mockup is a review artifact, not runtime imagery.
+- Same dark header, warm cream/sand **alternating section backgrounds**, centered content width, font pair, section rhythm and restrained plum accents as Palvelut.
+- Dedicated References hero with the Palvelut hero's responsive behavior, left readability gradient, desktop 1600 × 550 and mobile 600 × 450 photo variants. Use `static/images/hero/references-hero-desktop.*` and `references-hero-mobile.*` only when approved real imagery exists. Keep the hero separate from project data.
+- Each reference gets one full-width section. **Never alternate the columns:** on desktop a compact **thumbnail grid on the LEFT**, project information on the RIGHT, starting near a 1/3 gallery : 2/3 copy layout as the current visual baseline (adjust after human browser QA). This left/right arrangement **supersedes** the earlier right-hand gallery and 1/3 copy : 2/3 gallery proposals.
+- Thumbnails remain visibly small in a responsive grid (initially 2 columns) with consistent approximately 4:3 crops, subtle corner radius and existing shadow treatment; a project may have any reasonable number of images.
+- On narrow viewports, stack project heading/description and gallery into an accessible reading order; choose exact breakpoint/order by real-device/browser QA, not blindly from the mockup.
+- Thumbnails open an **accessible lightbox** displaying the paired `full-size/` asset uncropped, with previous/next restricted to the selected project's photographs, Escape/close behavior, keyboard controls, focus management/return, useful labels and no unnecessary third-party dependency.
+- No individual reference detail pages, filter system, project CMS or mandatory on-page index/“Takaisin kohdeluetteloon” navigation. Reconsider only with explicit owner request if the project count warrants it.
+- End with a restrained contact CTA using only verified destinations/copy.
+
+### QA, dependencies and approval
+
+1. Services data-only refactor with independent verification and owner review.
+2. References records, asset pairs, route hero/sections and lightbox. Split into focused PRs if useful; do not fabricate missing client imagery or implement unapproved placeholders as factual work.
+3. Verify `pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check` for code changes; manual QA at 320/390/768/1024/1440/1920px plus intermediate widths, lightbox keyboard/focus/touch, image loading, and preservation of Palvelut.
+4. Owner reviews and explicitly approves each PR before merge. Keep existing `noindex`/launch restrictions until publication is separately approved.

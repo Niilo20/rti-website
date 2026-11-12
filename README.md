@@ -1,56 +1,42 @@
-# sv
+# Rakennustyö Immonen — Website
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit 5 / TypeScript / Tailwind CSS v4 website for Rakennustyö Immonen. The visual language is **Warm, Refined Craftsmanship**: warm cream/sand surfaces, dark olive header, subtle plum accents, and self-hosted Noto Serif / Noto Sans.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+## Local development
 
 ```sh
-# create a new project
-npx sv create my-app
+pnpm install
+pnpm dev
 ```
 
-To recreate this project with the same configuration:
+Validation for code changes:
 
 ```sh
-# recreate this project
-pnpm dlx sv@1.1.1 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" --install pnpm .
+pnpm check
+pnpm lint
+pnpm build
 ```
 
-## Adding features
+## Site and content structure
 
-Add features to your project with `sv add`:
+- `src/routes/` — dedicated pages including homepage, `/palvelut` and `/referenssit`.
+- `src/lib/components/` — page-specific and shared Svelte components.
+- `src/lib/utils/services.ts` — **planned** extraction of the existing Services data from `ServiceSections.svelte`; must preserve the currently published layout/content exactly.
+- `src/lib/utils/references.ts` — **planned** typed records for real completed projects, copy, optional highlights/location, and ordered image pairs.
+- `static/images/hero/` — dedicated page hero imagery.
+- `static/images/references/<project-slug>/thumbnails/` — **planned** small gallery images.
+- `static/images/references/<project-slug>/full-size/` — **planned** matching larger lightbox images.
 
-```sh
-npx sv add
-```
+The two image variants should use matching filenames per project (for example `01.webp`); each reference data record explicitly names its thumbnail and full-size paths and alt text. No automated image discovery, database or CMS is needed.
 
-For example, to add Tailwind CSS:
+The References design follows the Palvelut page's palette, responsive hero and alternating section backgrounds. Unlike Palvelut, each reference always has a **small thumbnail gallery on the left** and text on the right at desktop widths, with accessible project-scoped lightbox navigation.
 
-```sh
-npx sv add tailwindcss
-```
+**Implementation status:** The References route currently contains placeholder content. The data extraction, galleries and image folders above are approved **plans**, not completed features. Genuine owner/client photographs and factual descriptions are required before publishing references.
 
-## Developing
+## Project documentation
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+- [Roadmap](ROADMAP.md) — planned tasks, review/QA and up-to-date 12 Nov References decisions
+- [Design reference](docs/design/DESIGN.md) — brand tokens, typography and page layout contract
+- [Agent working agreement](AGENTS.md) — coding and human approval rules
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Changes use focused feature branches and pull requests to `main`, with owner review and approval before merge. Do not treat a passing build or a mockup as publication approval.
