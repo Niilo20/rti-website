@@ -97,7 +97,9 @@
 					</ul>
 				</div>
 				<figure
-					class="min-w-0 xl:mx-6 {service.imageSide === 'left' ? 'lg:order-1' : 'lg:order-2'}"
+					class="min-w-0 {service.imageSide === 'left'
+						? 'lg:order-1 xl:mr-6'
+						: 'lg:order-2 xl:ml-6'}"
 				>
 					<picture class="block overflow-hidden rounded-lg bg-rti-background xl:shadow-md">
 						<source type="image/avif" srcset="{service.image}.avif" />
