@@ -2,6 +2,7 @@
 	const services = [
 		{
 			title: 'Rakentaminen',
+			id: 'rakentaminen',
 			description:
 				'Uudisrakennukset, lisärakennukset ja muut rakennustyöt suunnittelusta toteutukseen.',
 			items: [
@@ -15,6 +16,7 @@
 		},
 		{
 			title: 'Remontit',
+			id: 'remontit',
 			description:
 				'Kodin sisätilojen remontit, kuten keittiöt, saunat, kylpyhuoneet ja muut huoneistoremontit.',
 			items: [
@@ -28,6 +30,7 @@
 		},
 		{
 			title: 'Korjaukset',
+			id: 'korjaukset',
 			description: 'Pienet ja suuremmat korjaustyöt sekä rakennusten kunnostukset tarpeen mukaan.',
 			items: [
 				'Vahinkokorjaukset',
@@ -40,6 +43,7 @@
 		},
 		{
 			title: 'Terassit ja ulkorakennukset',
+			id: 'terassit-ja-ulkorakennukset',
 			description: 'Terassit, aidat, piharakenteet ja ulkorakennukset.',
 			items: ['Terassit ja patiot', 'Aidat ja rakenteet', 'Ulkorakennukset'],
 			image: '/images/palvelut/terassit-ja-ulkorakennukset',
@@ -52,7 +56,10 @@
 <div>
 	{#each services as service, index (service.title)}
 		<section
-			class="{index % 2 === 0 ? 'bg-rti-surface' : 'bg-rti-surface-alt'} py-10 sm:py-12 lg:py-8"
+			id={service.id}
+			class="{index % 2 === 0
+				? 'bg-rti-surface'
+				: 'bg-rti-surface-alt'} scroll-mt-24 py-10 sm:py-12 lg:py-8"
 			aria-labelledby="service-{index + 1}-title"
 		>
 			<div
