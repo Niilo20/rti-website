@@ -175,7 +175,7 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 
 ### Task 3 — Referenssit route and visual implementation
 
-- Use the current Palvelut page and the owner's **2026-11-12 wide desktop References mockup** as visual direction, with the *real* palette/fonts/brand/navigation from the live Palvelut page taking priority over any incidental image-generation inaccuracies. Mockup is a review artifact, not runtime imagery.
+- Use the current Palvelut page and the owner's **2026-11-12 wide desktop References mockup** as visual direction, with the _real_ palette/fonts/brand/navigation from the live Palvelut page taking priority over any incidental image-generation inaccuracies. Mockup is a review artifact, not runtime imagery.
 - Same dark header, warm cream/sand **alternating section backgrounds**, centered content width, font pair, section rhythm and restrained plum accents as Palvelut.
 - Dedicated References hero with the Palvelut hero's responsive behavior, left readability gradient, desktop 1600 × 550 and mobile 600 × 450 photo variants. Use `static/images/hero/references-hero-desktop.*` and `references-hero-mobile.*` only when approved real imagery exists. Keep the hero separate from project data.
 - Each reference gets one full-width section. **Never alternate the columns:** on desktop a compact **thumbnail grid on the LEFT**, project information on the RIGHT, starting near a 1/3 gallery : 2/3 copy layout as the current visual baseline (adjust after human browser QA). This left/right arrangement **supersedes** the earlier right-hand gallery and 1/3 copy : 2/3 gallery proposals.
