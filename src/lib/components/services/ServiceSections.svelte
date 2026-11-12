@@ -56,9 +56,18 @@
 			aria-labelledby="service-{index + 1}-title"
 		>
 			<div
-				class="content-width grid items-start gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-14"
+				class="content-width grid items-start gap-7 sm:gap-9 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:items-center lg:gap-14 {service.imageSide ===
+				'left'
+					? 'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'
+					: 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'} xl:gap-0"
 			>
-				<div class="min-w-0 {service.imageSide === 'left' ? 'lg:order-2' : 'lg:order-1'}">
+				<div
+					class="relative z-10 min-w-0 {index % 2 === 0
+						? 'xl:bg-rti-surface'
+						: 'xl:bg-rti-surface-alt'} {service.imageSide === 'left'
+						? 'lg:order-2 xl:-ml-8 xl:rounded-l-lg xl:pl-10'
+						: 'lg:order-1 xl:-mr-8 xl:rounded-r-lg xl:pr-10'} xl:py-6"
+				>
 					<p class="font-serif text-xl leading-none text-rti-accent" aria-hidden="true">
 						{String(index + 1).padStart(2, '0')}
 					</p>
