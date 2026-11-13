@@ -21,7 +21,7 @@
 				type="button"
 				onclick={(event) => onOpen(reference, start + slot, event.currentTarget)}
 				aria-label="Avaa kuva {start + slot + 1}/{reference.images.length}: {image.alt}"
-				class="block min-w-0 cursor-zoom-in rounded-lg hover:opacity-85 focus-visible:outline-rti-accent"
+				class="block min-w-0 cursor-pointer rounded-lg hover:opacity-85 focus-visible:outline-rti-accent"
 			>
 				<img
 					src={image.thumbnail}
@@ -30,9 +30,12 @@
 					height="300"
 					loading="lazy"
 					decoding="async"
-					class="block aspect-[4/3] w-full rounded-lg bg-rti-background object-cover shadow-md/30"
+					class="block aspect-[4/3] w-full rounded-lg bg-rti-background object-cover shadow-sm/30"
 				/>
 			</button>
+		{/each}
+		{#each [0, 1, 2, 3].slice(visibleImages.length) as slot (slot)}
+			<div class="aspect-[4/3]" aria-hidden="true"></div>
 		{/each}
 	</div>
 	{#if reference.images.length > 4}
@@ -42,7 +45,7 @@
 				onclick={() => (start = Math.max(0, start - 2))}
 				disabled={start === 0}
 				aria-label="Edelliset kohteen kuvat"
-				class="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-rti-accent text-rti-accent hover:bg-rti-accent/10 focus-visible:outline-rti-accent disabled:cursor-not-allowed disabled:opacity-40"
+				class="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-transparent text-rti-accent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-rti-accent enabled:hover:border-rti-accent disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
 			>
 				<svg
 					aria-hidden="true"
@@ -63,7 +66,7 @@
 				onclick={() => (start = Math.min(lastStart, start + 2))}
 				disabled={start === lastStart}
 				aria-label="Seuraavat kohteen kuvat"
-				class="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-rti-accent text-rti-accent hover:bg-rti-accent/10 focus-visible:outline-rti-accent disabled:cursor-not-allowed disabled:opacity-40"
+				class="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-transparent text-rti-accent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-rti-accent enabled:hover:border-rti-accent disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
 			>
 				<svg
 					aria-hidden="true"
