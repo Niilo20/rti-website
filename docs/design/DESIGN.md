@@ -123,4 +123,7 @@ This section supersedes older tentative references-page gallery/project-index su
 - Mobile: responsive stacked arrangement and usable tap targets, with final order/breakpoints determined by accessible browser QA.
 - No required on-page index or separate project detail pages. No invented reference names, locations, descriptions or photographs.
 - Contact ending follows existing site design, with factual verified contact action.
-- Implementation/data details: `src/lib/utils/references.ts` and `static/images/references/<project-slug>/{thumbnails,full-size}/`. Do not use the deprecated proposed folder name `full/`. Services data moves without behavior change to `src/lib/utils/services.ts`.
+- Implementation/data details: `src/lib/utils/references.ts` and `static/images/references/gallery/<project-slug>/{thumbnail,full-size}/`. Do not use the deprecated proposed folder name `full/`. Services data moves without behavior change to `src/lib/utils/services.ts`.
+
+
+**13 November 2026 asset organization update:** Keep the new project galleries beneath `references/gallery/`, apart from existing homepage reference images and older project folders at `references/` root. Do not move those older assets as part of the gallery/lightbox feature; a subsequent separate cleanup must preserve every existing homepage image URL.
