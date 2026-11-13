@@ -35,10 +35,10 @@
 		const fallback = reference
 			? document
 					.getElementById(reference.id)
-					?.querySelector<HTMLButtonElement>('button[aria-label^="Avaa kuva"]')
+					?.querySelector<HTMLButtonElement>('button[aria-label^="Avaa kuva"][tabindex="0"]')
 			: null;
 		reference = null;
-		if (origin?.isConnected) origin.focus();
+		if (origin?.isConnected && origin.tabIndex >= 0 && !origin.closest('[inert]')) origin.focus();
 		else fallback?.focus();
 		origin = null;
 	}
@@ -50,6 +50,22 @@
 
 	function handleKeydown(event: KeyboardEvent) {
 		if (!reference) return;
+		if (event.key === 'Tab') {
+			// Native dialog traversal can include the dialog and document body between controls.
+			const controls = Array.from(
+				dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
+			);
+			event.preventDefault();
+			if (controls.length === 0) return;
+			const current = controls.indexOf(document.activeElement as HTMLButtonElement);
+			const next = event.shiftKey
+				? current <= 0
+					? controls.length - 1
+					: current - 1
+				: (current + 1) % controls.length;
+			controls[next].focus();
+			return;
+		}
 		if (event.key === 'ArrowLeft' && imageIndex > 0) {
 			event.preventDefault();
 			imageIndex -= 1;
