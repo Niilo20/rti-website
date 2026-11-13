@@ -186,10 +186,10 @@ Favor specific, actionable findings over process ceremony.
 ## Current data and reference-image conventions (owner decision, 2026-11-12)
 
 - Keep simple page content arrays/types under `src/lib/utils/`: `services.ts` and `references.ts`. The first task extracts the existing Services array **without changing anything visible or interactive**.
-- For a real reference project, store images in `static/images/references/gallery/<project-slug>/thumbnails/` and `static/images/references/gallery/<project-slug>/full-size/`. Use explicit paired paths and meaningful alt text in the typed reference data, not automatic folder scanning.
+- For a real reference project, store images in `static/images/references/gallery/<project-slug>/thumbnail/` and `static/images/references/gallery/<project-slug>/full-size/`. Use explicit paired paths and meaningful alt text in the typed reference data, not automatic folder scanning.
 - `full-size/` is the **folder name**; a TypeScript `full` property may point to a file there.
 - Referenssit uses the same warm palette/spacing/hero treatment as Palvelut, but places a **small thumbnail gallery on the left** and project text on the right on desktop, without alternating positions. Start around 1/3 gallery and 2/3 text; adjust only through owner visual review. Thumbnail click opens a project-scoped, accessible lightbox.
 - No invented projects/photos/copy and no automatic implementation of older roadmap proposals for a project index or separate detail pages. See the dated Phase 2E section of `ROADMAP.md` and References section of `docs/design/DESIGN.md`.
 
 
-**Gallery folder clarification (13 November 2026):** Existing homepage reference assets remain in their current locations under `static/images/references/`; new project thumbnail/full-size pairs belong in the `gallery/` subfolder. Do not reorganize old homepage reference files in Issue #32. Confirm actual asset presence and matching pairs before adding references to the data array.
+**Gallery folder clarification (13 November 2026):** Existing homepage reference assets remain in their current locations under `static/images/references/`; new project `thumbnail/`/`full-size/` pairs belong in the `gallery/` subfolder. Do not reorganize old homepage reference files in Issue #32. Confirm actual asset presence and matching pairs before adding references to the data array.
