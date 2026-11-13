@@ -169,7 +169,7 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 
 - Store typed reference records in `src/lib/utils/references.ts`. Each real project has a stable `id`/slug, title, factual description, optional location/highlights, and an ordered array of images.
 - Each image explicitly provides a `thumbnail` path, a `full` path (the **data property** name, not the folder name), and meaningful `alt` text. Do not infer image content from filenames or automatically scan folders.
-- One project directory per reference at **`static/images/references/gallery/<project-slug>/`**, containing **`thumbnails/` and `full-size/`**. The `gallery/` level separates full project galleries from existing homepage reference images and other legacy assets directly under `static/images/references/`. Matching filenames (e.g. `01.webp` in both folders) identify the paired assets.
+- One project directory per reference at **`static/images/references/gallery/<project-slug>/`**, containing **`thumbnail/` and `full-size/`**. The `gallery/` level separates full project galleries from existing homepage reference images and other legacy assets directly under `static/images/references/`. Matching filenames (e.g. `01.webp` in both folders) identify the paired assets.
 - Baseline assets: thumbnails around 400 × 300 (4:3); lightbox images up to approximately 1920px wide, never upscaled. Prefer optimized WebP and confirm real file availability. Dimensions/quality are guidance, not requirements to distort originals.
 - Add only genuine Mikko-provided project photographs and confirmed claims; do not fill incomplete references with fabricated project facts or stock/AI imagery. No hard-coded requirement for four projects.
 
@@ -187,9 +187,9 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 
 ### Reference gallery asset import (owner update, 2026-11-13)
 
-- The owner prepared 11 project folders using the separate WookleDoo batch utility and placed them locally under `static/images/references/gallery/`. Availability on `main` must be confirmed before implementation; do not assume a local screenshot means the assets are committed.
+- The owner prepared 11 project galleries using the separate WookleDoo batch utility. Assets are delivered in PR #52: 118 WebP files forming 59 matching `thumbnail/` + `full-size/` pairs. Confirm PR #52 is merged into `main` before implementation. The singular `thumbnail/` is the actual exporter output and the approved convention for this project.
 - Do not automatically relocate or rename the pre-existing homepage reference images or sibling folders. Their paths may already be used by the homepage. Consider a separate, behavior-preserving homepage asset cleanup **after** the gallery works, with all imports/paths updated together.
-- Inspect the exact real filenames and nested `thumbnails/`/`full-size/` pairs before populating `references.ts`. Project titles/descriptions/locations still require factual confirmation; filenames are not authority for claims.
+- Inspect the exact real filenames and nested `thumbnail/`/`full-size/` pairs before populating `references.ts`. Project titles/descriptions/locations still require factual confirmation; filenames are not authority for claims.
 
 ### QA, dependencies and approval
 
