@@ -21,17 +21,17 @@ pnpm build
 
 - `src/routes/` — dedicated pages including homepage, `/palvelut` and `/referenssit`.
 - `src/lib/components/` — page-specific and shared Svelte components.
-- `src/lib/utils/services.ts` — **planned** extraction of the existing Services data from `ServiceSections.svelte`; must preserve the currently published layout/content exactly.
-- `src/lib/utils/references.ts` — **planned** typed records for real completed projects, copy, optional highlights/location, and ordered image pairs.
+- `src/lib/utils/services.ts` — existing extracted Services data; preserve the currently approved Palvelut content and behavior.
+- `src/lib/utils/references.ts` — existing typed structure for for real completed projects, copy, optional highlights/location, and ordered image pairs.
 - `static/images/hero/` — dedicated page hero imagery.
-- `static/images/references/<project-slug>/thumbnails/` — **planned** small gallery images.
-- `static/images/references/<project-slug>/full-size/` — **planned** matching larger lightbox images.
+- `static/images/references/gallery/<project-slug>/thumbnails/` — small gallery images (owner-prepared asset set; verify committed paths).
+- `static/images/references/gallery/<project-slug>/full-size/` — matching larger lightbox images (owner-prepared asset set; verify committed paths).
 
 The two image variants should use matching filenames per project (for example `01.webp`); each reference data record explicitly names its thumbnail and full-size paths and alt text. No automated image discovery, database or CMS is needed.
 
 The References design follows the Palvelut page's palette, responsive hero and alternating section backgrounds. Unlike Palvelut, each reference always has a **small thumbnail gallery on the left** and text on the right at desktop widths, with accessible project-scoped lightbox navigation.
 
-**Implementation status:** The References route currently contains placeholder content. The data extraction, galleries and image folders above are approved **plans**, not completed features. Genuine owner/client photographs and factual descriptions are required before publishing references.
+**Implementation status:** The References hero and typed data scaffolding have been implemented, but the references array remains to be populated and lightbox interactions are pending. The owner has prepared gallery assets locally; verify they are committed before using paths. Genuine owner/client photographs and factual descriptions are required before publishing references.
 
 ## Project documentation
 
@@ -40,3 +40,5 @@ The References design follows the Palvelut page's palette, responsive hero and a
 - [Agent working agreement](AGENTS.md) — coding and human approval rules
 
 Changes use focused feature branches and pull requests to `main`, with owner review and approval before merge. Do not treat a passing build or a mockup as publication approval.
+
+The `references/gallery/` directory intentionally separates new galleries from earlier homepage reference images. Any future homepage asset reorganization should be scoped to a separate PR with existing paths preserved or carefully migrated.
