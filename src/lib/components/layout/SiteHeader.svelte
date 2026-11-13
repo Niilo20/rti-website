@@ -4,12 +4,12 @@
 	import { page } from '$app/state';
 	import { contactPhone } from '#lib/contact.ts';
 
-	type NavItem = { label: string; href?: '/' | '/palvelut' | '/referenssit' };
+	type NavItem = { label: string; href?: '/' | '/palvelut' | '/referenssit' | '/mikko' };
 	const items: NavItem[] = [
 		{ label: 'ETUSIVU', href: '/' },
 		{ label: 'PALVELUT', href: '/palvelut' },
 		{ label: 'REFERENSSIT', href: '/referenssit' },
-		{ label: 'MIKKO' },
+		{ label: 'MIKKO', href: '/mikko' },
 		{ label: 'YHTEYS' }
 	];
 	type NavHref = NavItem['href'];

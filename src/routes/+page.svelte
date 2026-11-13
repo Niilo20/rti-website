@@ -2,7 +2,6 @@
 	import Hero from '#lib/components/home/Hero.svelte';
 	import ServicesPreview from '#lib/components/home/ServicesPreview.svelte';
 	import ReferencesPreview from '#lib/components/home/ReferencesPreview.svelte';
-	import AboutPreview from '#lib/components/home/AboutPreview.svelte';
 </script>
 
 <svelte:head>
@@ -19,5 +18,4 @@
 	<Hero />
 	<ServicesPreview />
 	<ReferencesPreview />
-	<AboutPreview />
 </main>
