@@ -6,14 +6,14 @@
 
 <main id="main" tabindex="-1" class="bg-rti-background">
 	<section class="content-width py-12 sm:py-16 lg:py-20" aria-labelledby="mikko-heading">
-		<div class="mx-auto max-w-[47.5rem]">
+		<div class="max-w-3xl">
 			<p class="mb-4 text-sm leading-relaxed text-rti-text-secondary">
 				Väliaikainen esittelyteksti – odottaa Mikon hyväksyntää.
 			</p>
 			<h1 id="mikko-heading" class="font-serif text-3xl leading-tight font-bold sm:text-4xl">
 				Rakentamista vuosikymmenten kokemuksella
 			</h1>
-			<div class="mt-6 space-y-5 text-base leading-relaxed text-rti-text-secondary sm:text-lg">
+			<div class="mt-6 space-y-6 text-base leading-relaxed text-rti-text-secondary sm:text-lg">
 				<p>
 					Mikko Immonen aloitti rakennusalalla jo 1980-luvulla. Vuosien varrella kokemusta on
 					kertynyt monenlaisista rakennus- ja remonttitöistä, ja vuonna 2000 Mikko ryhtyi
