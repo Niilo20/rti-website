@@ -43,7 +43,7 @@
 	>
 		<div
 			class="flex w-[calc(100%-3rem)] transition-transform duration-200 ease-in-out motion-reduce:transition-none"
-			style:transform={`translateX(calc(1.5rem - ${activeWindow * 50}% - ${activeWindow * 0.375}rem))`}
+			style:transform={`translateX(calc(1.5rem - ${activeWindow * 50}% - ${activeWindow * 0.125}rem))`}
 			ontransitionend={(event) => {
 				if (event.target === event.currentTarget && event.propertyName === 'transform') {
 					frontWindow = activeWindow;
@@ -55,7 +55,7 @@
 			{#each windows as windowStart, windowIndex (windowStart)}
 				{@const images = reference.images.slice(windowStart, windowStart + 4)}
 				<div
-					class="relative mr-[calc(-50%+0.375rem)] grid w-full shrink-0 grid-cols-2 gap-3 transition-opacity duration-200 ease-in-out motion-reduce:transition-none sm:gap-4"
+					class="relative mr-[calc(-50%+0.125rem)] grid w-full shrink-0 grid-cols-2 gap-3 transition-opacity duration-200 ease-in-out motion-reduce:transition-none sm:gap-4"
 					class:z-20={windowIndex === frontWindow}
 					class:z-10={windowIndex !== frontWindow && Math.abs(windowIndex - frontWindow) === 1}
 					class:opacity-0={fadeFront && windowIndex === frontWindow}
@@ -157,10 +157,10 @@
 	}
 
 	.gallery-viewport.fade-left {
-		--fade-left: 12px;
+		--fade-left: 16px;
 	}
 
 	.gallery-viewport.fade-right {
-		--fade-right: 12px;
+		--fade-right: 16px;
 	}
 </style>
