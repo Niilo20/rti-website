@@ -1,5 +1,8 @@
 <script lang="ts">
+	import ReferenceLightbox from '#lib/components/references/ReferenceLightbox.svelte';
 	import { references } from '#lib/utils/references.ts';
+
+	let lightbox: ReferenceLightbox;
 </script>
 
 {#if references.length === 0}
@@ -49,20 +52,33 @@
 						</ul>
 					{/if}
 				</div>
-				<div class="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:order-1" aria-label="Kohteen kuvat">
-					{#each reference.images as image (image.thumbnail)}
-						<img
-							src={image.thumbnail}
-							alt={image.alt}
-							width="400"
-							height="300"
-							loading="lazy"
-							decoding="async"
-							class="block aspect-[4/3] w-full rounded-lg bg-rti-background object-cover shadow-md/30"
-						/>
+				<div
+					class="grid min-w-0 grid-cols-2 content-start gap-3 sm:gap-4 lg:order-1"
+					role="group"
+					aria-label="Kohteen kuvat: {reference.title}"
+				>
+					{#each reference.images as image, imageIndex (image.thumbnail)}
+						<button
+							type="button"
+							onclick={(event) => lightbox.openGallery(reference, imageIndex, event.currentTarget)}
+							aria-label="Avaa kuva {imageIndex + 1}/{reference.images.length}: {image.alt}"
+							class="block min-w-0 cursor-zoom-in rounded-lg hover:opacity-85 focus-visible:outline-rti-accent"
+						>
+							<img
+								src={image.thumbnail}
+								alt={image.alt}
+								width="400"
+								height="300"
+								loading="lazy"
+								decoding="async"
+								class="block aspect-[4/3] w-full rounded-lg bg-rti-background object-cover shadow-md/30"
+							/>
+						</button>
 					{/each}
 				</div>
 			</div>
 		</section>
 	{/each}
 {/if}
+
+<ReferenceLightbox bind:this={lightbox} />
