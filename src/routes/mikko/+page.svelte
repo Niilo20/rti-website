@@ -6,7 +6,7 @@
 
 <main id="main" tabindex="-1" class="bg-rti-background">
 	<section
-		class="content-width py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20"
+		class="content-width py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
 		aria-labelledby="mikko-heading"
 	>
 		<div class="max-w-3xl">
