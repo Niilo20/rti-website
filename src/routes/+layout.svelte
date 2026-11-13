@@ -7,6 +7,10 @@
 	let { children }: LayoutProps = $props();
 </script>
 
-<SiteHeader />
-{@render children()}
-<SiteFooter />
+<div class="flex min-h-dvh flex-col">
+	<SiteHeader />
+	<div class="flex-1">
+		{@render children()}
+	</div>
+	<SiteFooter />
+</div>
