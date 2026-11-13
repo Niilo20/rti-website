@@ -1,8 +1,20 @@
+Unable to open session log file "/home/vesku/.cache/starship/session_2521028545674144.log": Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }!
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { contactPhone } from '#lib/contact.ts';
 
-	const pages = ['ETUSIVU', 'PALVELUT', 'REFERENSSIT', 'MIKKO', 'YHTEYS'];
+	const pages = [
+		{ label: 'ETUSIVU', href: '/' },
+		{ label: 'PALVELUT', href: '/palvelut' },
+		{ label: 'REFERENSSIT', href: '/referenssit' },
+		{ label: 'MIKKO', href: '/mikko' },
+		{ label: 'YHTEYS', href: '/yhteys' }
+	] as const;
+
+	function isCurrent(href: (typeof pages)[number]['href']) {
+		return page.url.pathname === resolve(href);
+	}
 </script>
 
 <footer class="bg-rti-dark text-rti-text-inverse">
@@ -26,22 +38,16 @@
 				</div>
 				<nav class="min-w-0 wrap-anywhere" aria-label="Alatunnisteen navigaatio">
 					<ul class="grid gap-1">
-						{#each pages as page, i (page)}
+						{#each pages as item (item.href)}
 							<li>
 								<a
-									class="inline-flex min-h-11 items-center text-sm font-semibold tracking-wide aria-disabled:cursor-default aria-disabled:text-rti-border-subtle aria-[current=page]:underline aria-[current=page]:decoration-rti-border-subtle aria-[current=page]:underline-offset-8"
-									href={i === 0 ? resolve('/') : '#'}
-									aria-current={i === 0 ? 'page' : undefined}
-									aria-disabled={i !== 0 ? 'true' : undefined}
-									aria-describedby={i !== 0 ? 'footer-navigation-note' : undefined}
-									onclick={i !== 0 ? (event) => event.preventDefault() : undefined}>{page}</a
+									class="inline-flex min-h-11 items-center text-sm font-semibold tracking-wide aria-[current=page]:underline aria-[current=page]:decoration-rti-border-subtle aria-[current=page]:underline-offset-8"
+									href={resolve(item.href)}
+									aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a
 								>
 							</li>
 						{/each}
 					</ul>
-					<p id="footer-navigation-note" class="mt-3 text-sm leading-relaxed text-rti-surface-alt">
-						Muut sivut ovat valmisteilla.
-					</p>
 				</nav>
 				<div class="min-w-0 wrap-anywhere">
 					<h2 class="font-sans text-sm font-semibold tracking-wide">YHTEYSTIEDOT</h2>
