@@ -1,4 +1,3 @@
-Unable to open session log file "/home/vesku/.cache/starship/session_2407412172140841.log": Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }!
 <script lang="ts">
 	import ContactSection from '#lib/components/yhteys/ContactSection.svelte';
 </script>

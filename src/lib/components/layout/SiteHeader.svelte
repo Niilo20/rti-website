@@ -1,4 +1,3 @@
-Unable to open session log file "/home/vesku/.cache/starship/session_7215183562595523.log": Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }!
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';

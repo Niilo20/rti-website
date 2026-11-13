@@ -1,4 +1,3 @@
-Unable to open session log file "/home/vesku/.cache/starship/session_2521028545674144.log": Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }!
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';

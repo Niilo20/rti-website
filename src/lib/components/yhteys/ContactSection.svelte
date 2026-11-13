@@ -1,4 +1,3 @@
-Unable to open session log file "/home/vesku/.cache/starship/session_3106512551177822.log": Os { code: 30, kind: ReadOnlyFilesystem, message: "Read-only file system" }!
 <section
 	class="content-width bg-rti-background py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
 	aria-labelledby="contact-heading"
