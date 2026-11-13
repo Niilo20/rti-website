@@ -88,7 +88,7 @@
 	{#if reference}
 		<div class="flex min-h-full items-center justify-center">
 			<div
-				class="flex w-fit max-w-full flex-col gap-2 rounded-lg bg-neutral-800 p-2.5 shadow-2xl sm:gap-3 sm:p-3"
+				class="lightbox-panel flex w-fit max-w-full flex-col gap-2 rounded-lg p-2.5 shadow-2xl sm:gap-3 sm:p-3"
 			>
 				<div class="flex items-center justify-between gap-2">
 					<p class="min-w-0 truncate text-sm text-neutral-200">{reference.title}</p>
@@ -177,3 +177,9 @@
 		</div>
 	{/if}
 </dialog>
+
+<style>
+	.lightbox-panel {
+		background-color: #2b2927;
+	}
+</style>
