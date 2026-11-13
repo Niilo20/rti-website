@@ -36,7 +36,11 @@
 </script>
 
 <div class="min-w-0 lg:order-1" role="group" aria-label="Kohteen kuvat: {reference.title}">
-	<div class="overflow-hidden">
+	<div
+		class="gallery-viewport overflow-hidden"
+		class:fade-left={start > 0}
+		class:fade-right={start < lastStart}
+	>
 		<div
 			class="flex w-[calc(100%-3rem)] transition-transform duration-200 ease-in-out motion-reduce:transition-none"
 			style:transform={`translateX(calc(1.5rem - ${activeWindow * 50}% - ${activeWindow * 0.375}rem))`}
@@ -134,3 +138,29 @@
 		</div>
 	{/if}
 </div>
+
+<style>
+	.gallery-viewport {
+		--fade-left: 0px;
+		--fade-right: 0px;
+	}
+
+	.gallery-viewport.fade-left,
+	.gallery-viewport.fade-right {
+		mask-image: linear-gradient(
+			to right,
+			transparent 0,
+			black var(--fade-left),
+			black calc(100% - var(--fade-right)),
+			transparent 100%
+		);
+	}
+
+	.gallery-viewport.fade-left {
+		--fade-left: 12px;
+	}
+
+	.gallery-viewport.fade-right {
+		--fade-right: 12px;
+	}
+</style>
