@@ -67,32 +67,47 @@
 	onpointerdown={(event) => (backdropPointerDown = event.target === dialog)}
 	onclick={handleBackdropClick}
 	aria-label={reference ? `${reference.title}, kuvagalleria` : 'Kuvagalleria'}
-	class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-3 text-rti-text-inverse backdrop:bg-rti-dark/75 sm:p-6"
+	class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-3 text-neutral-100 backdrop:bg-black/75 sm:p-6"
 >
 	{#if reference}
 		<div class="flex min-h-full items-center justify-center">
 			<div
-				class="flex w-full max-w-6xl flex-col gap-4 rounded-lg bg-rti-dark p-3 shadow-2xl sm:p-5"
+				class="flex w-fit max-w-full flex-col gap-2 rounded-lg bg-neutral-800 p-2.5 shadow-2xl sm:gap-3 sm:p-3"
 			>
-				<div class="flex items-center justify-between gap-4">
-					<p class="min-w-0 truncate text-sm sm:text-base">{reference.title}</p>
+				<div class="flex items-center justify-between gap-2">
+					<p class="min-w-0 truncate text-sm text-neutral-200">{reference.title}</p>
 					<button
 						bind:this={closeButton}
 						type="button"
 						onclick={closeGallery}
 						aria-label="Sulje kuvagalleria"
-						class="min-h-11 shrink-0 rounded-md border border-rti-text-inverse/60 px-4 py-2 font-semibold hover:bg-rti-text-inverse/15"
+						class="group flex size-11 shrink-0 items-center justify-center rounded-md border border-transparent transition-colors duration-200 ease-in-out hover:border-neutral-100/50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 motion-reduce:transition-none"
 					>
-						Sulje ×
+						<svg
+							aria-hidden="true"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							class="motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out motion-safe:group-hover:scale-120"
+						>
+							<path d="M18 6 6 18M6 6l12 12" />
+						</svg>
 					</button>
 				</div>
-				<figure class="flex min-h-0 flex-col items-center gap-3">
+				<figure class="flex min-h-0 max-w-full flex-col items-center gap-2">
 					<img
 						src={reference.images[imageIndex].full}
 						alt={reference.images[imageIndex].alt}
-						class="block max-h-[calc(100dvh-15rem)] max-w-full object-contain"
+						class="block h-auto max-h-[calc(100dvh-12rem)] max-w-full object-contain sm:max-h-[calc(100dvh-14rem)]"
 					/>
-					<figcaption class="text-center text-sm leading-relaxed" aria-live="polite">
+					<figcaption
+						class="text-center text-sm leading-relaxed text-neutral-200"
+						aria-live="polite"
+					>
 						{imageIndex + 1} / {reference.images.length} · {reference.images[imageIndex].alt}
 					</figcaption>
 				</figure>
@@ -102,18 +117,44 @@
 						onclick={() => (imageIndex -= 1)}
 						disabled={imageIndex === 0}
 						aria-label="Edellinen kuva"
-						class="min-h-11 min-w-11 rounded-md border border-rti-text-inverse/60 px-4 py-2 font-semibold hover:bg-rti-text-inverse/15 disabled:cursor-not-allowed disabled:opacity-40"
+						class="group flex size-11 items-center justify-center rounded-md border border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 enabled:hover:border-neutral-100/50 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
 					>
-						← Edellinen
+						<svg
+							aria-hidden="true"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out motion-safe:group-enabled:group-hover:scale-120"
+						>
+							<path d="m15 18-6-6 6-6" />
+						</svg>
 					</button>
 					<button
 						type="button"
 						onclick={() => (imageIndex += 1)}
 						disabled={imageIndex === reference.images.length - 1}
 						aria-label="Seuraava kuva"
-						class="min-h-11 min-w-11 rounded-md border border-rti-text-inverse/60 px-4 py-2 font-semibold hover:bg-rti-text-inverse/15 disabled:cursor-not-allowed disabled:opacity-40"
+						class="group flex size-11 items-center justify-center rounded-md border border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 enabled:hover:border-neutral-100/50 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
 					>
-						Seuraava →
+						<svg
+							aria-hidden="true"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out motion-safe:group-enabled:group-hover:scale-120"
+						>
+							<path d="m9 18 6-6-6-6" />
+						</svg>
 					</button>
 				</div>
 			</div>
