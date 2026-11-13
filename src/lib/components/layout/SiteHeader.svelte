@@ -4,13 +4,16 @@
 	import { page } from '$app/state';
 	import { contactPhone } from '#lib/contact.ts';
 
-	type NavItem = { label: string; href?: '/' | '/palvelut' | '/referenssit' | '/mikko' };
+	type NavItem = {
+		label: string;
+		href: '/' | '/palvelut' | '/referenssit' | '/mikko' | '/yhteys';
+	};
 	const items: NavItem[] = [
 		{ label: 'ETUSIVU', href: '/' },
 		{ label: 'PALVELUT', href: '/palvelut' },
 		{ label: 'REFERENSSIT', href: '/referenssit' },
 		{ label: 'MIKKO', href: '/mikko' },
-		{ label: 'YHTEYS' }
+		{ label: 'YHTEYS', href: '/yhteys' }
 	];
 	type NavHref = NavItem['href'];
 	let compact = $state(false);
@@ -94,15 +97,10 @@
 				{#each items as item (item.label)}
 					{#if item.href}
 						<a
-							class="relative py-4 text-sm leading-normal font-semibold tracking-[0.1em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle"
+							class="relative py-4 text-sm leading-normal font-semibold tracking-[0.1em]"
 							class:current-page={isCurrent(item.href)}
 							href={resolve(item.href)}
 							aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a
-						>
-					{:else}
-						<span
-							class="py-4 text-sm leading-normal font-semibold tracking-[0.1em] text-rti-border-subtle"
-							aria-disabled="true">{item.label}</span
 						>
 					{/if}
 				{/each}
@@ -197,16 +195,11 @@
 		{#each items as item (item.label)}
 			{#if item.href}
 				<a
-					class="relative block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] aria-disabled:cursor-default aria-disabled:text-rti-border-subtle sm:py-6 sm:text-[28px]"
+					class="relative block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] sm:py-6 sm:text-[28px]"
 					class:current-page={isCurrent(item.href)}
 					href={resolve(item.href)}
 					aria-current={isCurrent(item.href) ? 'page' : undefined}
 					onclick={() => closeMenu(false)}>{item.label}</a
-				>
-			{:else}
-				<span
-					class="block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] text-rti-border-subtle sm:py-6 sm:text-[28px]"
-					aria-disabled="true">{item.label}</span
 				>
 			{/if}
 		{/each}
