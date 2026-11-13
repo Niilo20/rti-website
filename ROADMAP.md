@@ -169,7 +169,7 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 
 - Store typed reference records in `src/lib/utils/references.ts`. Each real project has a stable `id`/slug, title, factual description, optional location/highlights, and an ordered array of images.
 - Each image explicitly provides a `thumbnail` path, a `full` path (the **data property** name, not the folder name), and meaningful `alt` text. Do not infer image content from filenames or automatically scan folders.
-- One project directory per reference at `static/images/references/<project-slug>/`, containing **`thumbnails/` and `full-size/`**. Matching filenames (e.g. `01.webp` in both folders) identify the paired assets.
+- One project directory per reference at **`static/images/references/gallery/<project-slug>/`**, containing **`thumbnails/` and `full-size/`**. The `gallery/` level separates full project galleries from existing homepage reference images and other legacy assets directly under `static/images/references/`. Matching filenames (e.g. `01.webp` in both folders) identify the paired assets.
 - Baseline assets: thumbnails around 400 × 300 (4:3); lightbox images up to approximately 1920px wide, never upscaled. Prefer optimized WebP and confirm real file availability. Dimensions/quality are guidance, not requirements to distort originals.
 - Add only genuine Mikko-provided project photographs and confirmed claims; do not fill incomplete references with fabricated project facts or stock/AI imagery. No hard-coded requirement for four projects.
 
@@ -184,6 +184,12 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 - Thumbnails open an **accessible lightbox** displaying the paired `full-size/` asset uncropped, with previous/next restricted to the selected project's photographs, Escape/close behavior, keyboard controls, focus management/return, useful labels and no unnecessary third-party dependency.
 - No individual reference detail pages, filter system, project CMS or mandatory on-page index/“Takaisin kohdeluetteloon” navigation. Reconsider only with explicit owner request if the project count warrants it.
 - End with a restrained contact CTA using only verified destinations/copy.
+
+### Reference gallery asset import (owner update, 2026-11-13)
+
+- The owner prepared 11 project folders using the separate WookleDoo batch utility and placed them locally under `static/images/references/gallery/`. Availability on `main` must be confirmed before implementation; do not assume a local screenshot means the assets are committed.
+- Do not automatically relocate or rename the pre-existing homepage reference images or sibling folders. Their paths may already be used by the homepage. Consider a separate, behavior-preserving homepage asset cleanup **after** the gallery works, with all imports/paths updated together.
+- Inspect the exact real filenames and nested `thumbnails/`/`full-size/` pairs before populating `references.ts`. Project titles/descriptions/locations still require factual confirmation; filenames are not authority for claims.
 
 ### QA, dependencies and approval
 
