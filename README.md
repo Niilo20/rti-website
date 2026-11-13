@@ -24,14 +24,14 @@ pnpm build
 - `src/lib/utils/services.ts` — existing extracted Services data; preserve the currently approved Palvelut content and behavior.
 - `src/lib/utils/references.ts` — existing typed structure for for real completed projects, copy, optional highlights/location, and ordered image pairs.
 - `static/images/hero/` — dedicated page hero imagery.
-- `static/images/references/gallery/<project-slug>/thumbnails/` — small gallery images (owner-prepared asset set; verify committed paths).
+- `static/images/references/gallery/<project-slug>/thumbnail/` — small gallery images (owner-prepared asset set; see asset PR #52).
 - `static/images/references/gallery/<project-slug>/full-size/` — matching larger lightbox images (owner-prepared asset set; verify committed paths).
 
 The two image variants should use matching filenames per project (for example `01.webp`); each reference data record explicitly names its thumbnail and full-size paths and alt text. No automated image discovery, database or CMS is needed.
 
 The References design follows the Palvelut page's palette, responsive hero and alternating section backgrounds. Unlike Palvelut, each reference always has a **small thumbnail gallery on the left** and text on the right at desktop widths, with accessible project-scoped lightbox navigation.
 
-**Implementation status:** The References hero and typed data scaffolding have been implemented, but the references array remains to be populated and lightbox interactions are pending. The owner has prepared gallery assets locally; verify they are committed before using paths. Genuine owner/client photographs and factual descriptions are required before publishing references.
+**Implementation status:** The References hero and typed data scaffolding have been implemented, but the references array remains to be populated and lightbox interactions are pending. Gallery assets are delivered in PR #52; verify they are merged before using paths. Genuine owner/client photographs and factual descriptions are required before publishing references.
 
 ## Project documentation
 
