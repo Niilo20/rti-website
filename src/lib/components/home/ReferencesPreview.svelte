@@ -7,7 +7,9 @@
 		class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20"
 		aria-labelledby="services-heading"
 	>
-		<div class="content-width grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+		<div
+			class="content-width grid items-center gap-8 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14 xl:gap-20"
+		>
 			<div class="min-w-0">
 				<h2 id="services-heading" class="text-3xl leading-tight font-bold sm:text-4xl">
 					Rakennuspalvelut vuodesta 2000
