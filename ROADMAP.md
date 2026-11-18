@@ -1,7 +1,7 @@
 # RTI Website — Development Roadmap
 
-**Status:** Homepage baseline implemented; Phase 2 multipage work planned (not publication approval)  
-**Current scope:** Homepage (`/`) plus approved Phase 2 plans for `/palvelut` and `/referenssit`  
+**Status:** Multipage development underway; `/`, `/palvelut`, `/referenssit`, `/mikko`, and `/yhteys` have implementation baselines. Client-requested refinements and launch checks remain open; this is not publication approval.  
+**Current scope:** Existing site routes plus the 2026-11-18 client updates in Phase 2F, including a planned `/saavutettavuusseloste` page, favicon integration, and site-wide SEO review.  
 **Development method:** Codex implementation → pull request → human code review and manual QA → approval and merge
 
 ## Purpose
@@ -197,3 +197,67 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 2. References records, asset pairs, route hero/sections and lightbox. Split into focused PRs if useful; do not fabricate missing client imagery or implement unapproved placeholders as factual work.
 3. Verify `pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check` for code changes; manual QA at 320/390/768/1024/1440/1920px plus intermediate widths, lightbox keyboard/focus/touch, image loading, and preservation of Palvelut.
 4. Owner reviews and explicitly approves each PR before merge. Keep existing `noindex`/launch restrictions until publication is separately approved.
+
+## Phase 2F — Client-requested refinements and pre-launch checks (2026-11-18)
+
+**Status:** Planned following the 18 November 2026 meeting with Mikko; no implementation or publication approved by this roadmap edit.
+
+**Decision precedence:** This section supersedes earlier homepage *four reference previews* and *services introduction + cards* layouts, as well as the References page's *one section per individual project* arrangement. Earlier phase descriptions remain above as implementation history, not instructions to restore superseded layouts. Keep existing approved brand, component boundaries, responsive behavior, image handling, and accessibility unless a task below explicitly changes them. The dedicated `/palvelut` page is **not** being redesigned by these homepage decisions.
+
+### Task 1 — Homepage: simplify Palvelut and redesign Referenssit
+
+- **Home Palvelut:** Show only the existing four service cards; remove the visible introductory text block from this homepage section. Keep the four current services, card content, link targets, icons, hover/focus states, and responsive behavior. Maintain a meaningful semantic label/heading for assistive technology without adding an unapproved visible introduction.
+- **Home Referenssit:** Remove the existing four reference cards. Replace them with a single genuine, owner-selected project photograph and an image/text **split layout** in the same visual language as the editorial sections on `/palvelut`. Stack accessibly on smaller screens; settle exact image side/ratio, spacing, and crop through owner visual QA rather than assuming an old mockup is authoritative.
+- Move the **existing homepage Palvelut introductory copy** into the new Referenssit split section rather than duplicating or inventing copy. Review the heading/eyebrow semantics in their new context with the owner before approving final presentation.
+- Include a clear button/link labeled **“Tutustu referensseihin”** pointing to `/referenssit`. Ensure keyboard focus visibility and useful mobile touch size.
+- Use real approved assets; do not generate substitute photos or alter unrelated homepage sections.
+
+**Acceptance:** The homepage Palvelut section displays only four cards; Referenssit displays one approved photograph, the relocated introduction, and one working CTA. Review at mobile, tablet, desktop, and intermediate widths; preserve keyboard use, reading order, image integrity and site design tokens.
+
+### Task 2 — Referenssit: regroup photographs into four named sections
+
+Replace the current individual-project section headings/grouping with **exactly four category sections**, in this order:
+
+1. **Rakentaminen**
+2. **Remontit ja korjaukset**
+3. **Terassit ja ulkorakennukset**
+4. **Saunat**
+
+- The **owner** will manually select/reassign the photos, rename/organize the folders, and commit the final assets. **Dingu must not move, rename, generate, or regenerate photographs.** Wait for the owner's updated assets and use their actual folder names, not guessed slugs.
+- Retain the established root **`static/images/references/gallery/`** with matching **`thumbnail/`** and **`full-size/`** image pairs inside the owner-supplied category folders. Update `src/lib/utils/references.ts` (or the simplest existing data representation) to match the actual category structure and file paths. Do not infer facts or alt text from filenames alone.
+- Keep the existing References page's overall visual structure and functioning thumbnail navigation, lightbox, group-scoped previous/next behavior, focus management, keyboard controls and responsive layout. Change only what is necessary to reflect the four categories and their images; do not add filters, new detail routes or a new gallery system.
+- Existing project-specific names and provisional descriptions are not approved new category descriptions. Reuse confirmed copy only; seek owner approval before presenting new factual text.
+
+**Acceptance:** All four headings display in order, each group contains exactly its owner-selected matching image pairs, no broken image paths remain, and each gallery/lightbox works with keyboard, touch, and mobile layouts.
+
+### Task 3 — Saavutettavuusseloste page
+
+- Add a dedicated Finnish accessibility-statement page at **`/saavutettavuusseloste`**, linked from the **footer**, not the primary site navigation.
+- Base the statement on an **actual accessibility review**. Describe assessed accessibility status, any known shortcomings, the available feedback contact method, and the preparation/update details accurately. Do not claim full WCAG compliance or legal certification without evidence.
+- Check whether a statutory accessibility-statement duty applies before making any legal-obligation claim; a voluntary factual statement is acceptable. Use only verified RTI contact details.
+
+**Acceptance:** The page is readable, accessible, linked from the shared footer, and accurately reflects the recorded audit and real feedback channel. Review wording with the owner before publication.
+
+### Task 4 — Favicon: integrate owner-created SVG and PNG
+
+- The owner will supply **`favicon.svg`** and **`favicon-96x96.png`** (96 × 96). These two files are the approved initial set; **do not** add `.ico`, Apple touch, or PWA variants without a demonstrated need or owner request.
+- Place the supplied assets in `static/` and wire both in the shared document head (e.g. `src/app.html`). Use the PNG fallback and SVG primary icon without conflicting or duplicate favicon declarations.
+- Check legibility, spacing, and contrast in the browser tab at **16 × 16** and **32 × 32** rendered sizes, including a browser that uses the PNG fallback. Do not redesign the approved logo artwork.
+
+**Acceptance:** Both assets load correctly site-wide; favicon displays clearly at common browser tab sizes; no missing-path or duplicate-head issues.
+
+### Task 5 — Site-wide SEO review before launch
+
+- Audit **all existing routes** for unique, relevant Finnish page titles and meta descriptions; meaningful semantic headings, crawlable text, useful image alternatives, and internal navigation/linking.
+- Review canonical URLs, sitemap and robots/indexing behavior, Open Graph/social preview metadata, structured business data **only where verified facts and production URL/assets are available**, and any remaining provisional content/contact details.
+- The project currently uses development **`noindex`**. **Do not remove it or publish/index the site** as part of the review; lifting the restriction requires separate explicit owner launch approval.
+- Record findings, distinguish already-satisfied items from gaps, and implement fixes in appropriately scoped follow-up PRs. Coordinate with accessibility/performance checks without assuming one automated test proves SEO quality.
+
+**Acceptance:** A recorded route-by-route SEO check identifies and resolves launch-blocking issues (or keeps them explicitly open); no invented metadata or premature indexing.
+
+### Delivery and dependencies
+
+1. Track the homepage redesign, References category regrouping, accessibility statement, favicon integration and SEO review as **separate focused tasks/PRs** where practical. Do not implement everything in one sweep.
+2. The References regrouping depends on the owner finishing and committing the **manual photo/folder organization**; homepage imagery and favicon integration depend on supplied approved assets. Accessibility statement content depends on actual audit findings and verified contact details.
+3. Run relevant checks (`pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check`) for code changes. Perform and report real responsive/manual accessibility QA rather than claiming browser checks that were not performed.
+4. Keep existing `noindex` and all pre-launch safeguards. Require **WOLFY human review and explicit approval** before merging any implementation PR; this roadmap update alone does not authorize publication.
