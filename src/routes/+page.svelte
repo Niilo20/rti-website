@@ -21,5 +21,5 @@
 	<ServicesPreview />
 	<ReferencesPreview />
 	<TestimonialsPreview />
-	<ContactInvitation alternate />
+	<ContactInvitation />
 </main>
