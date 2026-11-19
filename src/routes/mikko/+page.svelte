@@ -27,7 +27,7 @@
 			>
 				<p>Olen työskennellyt rakennusalalla 1980-luvulta lähtien ja yrittäjänä vuodesta 2000.</p>
 				<p>
-					Työt ja projektit ovat vaihdelleet vuosien mittaan, antaen laajan ja monipuolisen
+					Työt ja projektit ovat vaihdelleet vuosien mittaan antaen laajan ja monipuolisen
 					kokemuksen rakentamisesta ja remonteista.
 				</p>
 			</div>
