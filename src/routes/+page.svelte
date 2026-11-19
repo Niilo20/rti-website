@@ -3,6 +3,7 @@
 	import ServicesPreview from '#lib/components/home/ServicesPreview.svelte';
 	import ReferencesPreview from '#lib/components/home/ReferencesPreview.svelte';
 	import TestimonialsPreview from '#lib/components/home/TestimonialsPreview.svelte';
+	import ServicesContact from '#lib/components/services/ServicesContact.svelte';
 </script>
 
 <svelte:head>
@@ -20,4 +21,5 @@
 	<ServicesPreview />
 	<ReferencesPreview />
 	<TestimonialsPreview />
+	<ServicesContact />
 </main>
