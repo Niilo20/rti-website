@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { contactPhone } from '#lib/contact.ts';
+
 	let { alternate = false }: { alternate?: boolean } = $props();
 </script>
 
@@ -21,6 +23,29 @@
 			<p class="mx-auto max-w-xl leading-relaxed text-rti-text-secondary">
 				Ota yhteyttä, kun haluat kertoa suunnitteilla olevasta työstäsi.
 			</p>
+			{#if contactPhone.verified}
+				<a
+					href={`tel:${contactPhone.number}`}
+					class="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-rti-accent px-6 py-3.5 text-sm leading-[1.4] font-semibold tracking-[0.04em] text-rti-text-inverse hover:bg-rti-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-accent active:bg-rti-accent-active"
+				>
+					<svg
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path
+							d="m5 3 4 1 1 5-3 2a15 15 0 0 0 6 6l2-3 5 1 1 4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"
+						/>
+					</svg>
+					Soita Mikolle
+				</a>
+			{/if}
 			<p class="mt-4 text-sm leading-relaxed text-rti-text-secondary">
 				Yhteystiedot lisätään, kun ne on vahvistettu.
 			</p>
