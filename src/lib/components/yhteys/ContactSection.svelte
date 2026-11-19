@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { contactPhone } from '#lib/contact.ts';
+	import { contactEmail, contactPhone } from '#lib/contact.ts';
 </script>
 
 <section
@@ -32,7 +32,13 @@
 				</a>
 			</p>
 			<p class="mt-2 text-sm sm:text-base">
-				Sähköpostiosoite lisätään, kun julkaistava osoite on vahvistettu.
+				Sähköposti:
+				<a
+					href={`mailto:${contactEmail.address}`}
+					class="underline decoration-rti-border-subtle underline-offset-4 hover:text-rti-text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-accent"
+				>
+					{contactEmail.address}
+				</a>
 			</p>
 		</div>
 	</div>

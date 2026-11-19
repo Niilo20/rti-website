@@ -7,7 +7,7 @@
 	<title>Ota yhteyttä – Rakennustyö Immonen</title>
 	<meta
 		name="description"
-		content="Yhteystiedot ovat valmisteilla. Mikko Immonen, Rakennustyö Immonen."
+		content="Ota yhteyttä Mikko Immosen puhelimitse tai sähköpostitse. Rakennustyö Immonen."
 	/>
 </svelte:head>
 
