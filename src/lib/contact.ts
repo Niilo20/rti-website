@@ -1,6 +1,6 @@
-// TEMPORARY OWNER-SUPPLIED NUMBER: replace with Mikko's verified number before production.
-// Shared by the header, hero and footer to keep the development number centralized.
+// Project-owner verified business telephone number, shared across site components.
 export const contactPhone = {
-	number: '+358401231234',
-	display: '040 123 1234'
+	number: '+358405534769',
+	display: '040 553 4769',
+	verified: true
 } as const;

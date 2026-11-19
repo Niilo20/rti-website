@@ -50,10 +50,17 @@
 				</nav>
 				<div class="min-w-0 wrap-anywhere">
 					<h2 class="font-sans text-sm font-semibold tracking-wide">YHTEYSTIEDOT</h2>
-					<p class="mt-4 leading-relaxed">Puhelin: {contactPhone.display}</p>
+					<p class="mt-4 leading-relaxed">
+						Puhelin:
+						<a
+							href={`tel:${contactPhone.number}`}
+							class="underline decoration-rti-border-subtle/50 underline-offset-4 hover:text-rti-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-surface"
+						>
+							{contactPhone.display}
+						</a>
+					</p>
 					<p class="mt-3 max-w-prose text-sm leading-relaxed text-rti-surface-alt">
-						Väliaikainen kehitysnumero. Vahvistettu puhelinnumero ja muut julkaistavat yhteystiedot
-						puuttuvat.
+						Muut julkaistavat yhteystiedot lisätään, kun ne on vahvistettu.
 					</p>
 				</div>
 			</div>
