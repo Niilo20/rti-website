@@ -5,7 +5,8 @@
 	import { navigation } from '#lib/utils/navigation.ts';
 
 	function isCurrent(href: (typeof navigation)[number]['href']) {
-		return page.url.pathname === resolve(href);
+		// Route IDs stay consistent when resolve() emits relative links during prerendering.
+		return page.route.id === href;
 	}
 </script>
 
