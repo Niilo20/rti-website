@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ServicesIntroduction from '#lib/components/services/ServicesIntroduction.svelte';
 	import ServiceSections from '#lib/components/services/ServiceSections.svelte';
-	import ServicesContact from '#lib/components/services/ServicesContact.svelte';
+	import ContactInvitation from '#lib/components/shared/ContactInvitation.svelte';
 </script>
 
 <svelte:head>
@@ -16,5 +16,5 @@
 <main id="main" tabindex="-1">
 	<ServicesIntroduction />
 	<ServiceSections />
-	<ServicesContact />
+	<ContactInvitation />
 </main>
