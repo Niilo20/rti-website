@@ -11,27 +11,18 @@
 
 	let start = $state(0);
 	let isSliding = $state(false);
-	let frontWindow = $state(0);
-	let fadeFront = $state(false);
-	// Adjacent four-image windows overlap one column; the outside column peeks past the inset.
-	let lastStart = $derived(Math.max(0, reference.images.length - 4));
-	let windows = $derived.by(() => {
-		const positions = [0];
-		for (let position = 2; position < lastStart; position += 2) positions.push(position);
-		if (lastStart > 0) positions.push(lastStart);
-		return positions;
-	});
-	let activeWindow = $derived(windows.indexOf(start));
+	// Each column contains two unique images. Keep a final empty cell for odd image counts.
+	let lastStart = $derived(Math.max(0, Math.ceil(reference.images.length / 2) - 2) * 2);
 
 	function navigate(direction: -1 | 1) {
-		const nextWindow = Math.min(windows.length - 1, Math.max(0, activeWindow + direction));
-		if (nextWindow === activeWindow) return;
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		frontWindow = activeWindow;
-		isSliding = !reducedMotion;
-		fadeFront = !reducedMotion && Math.abs(windows[nextWindow] - start) === 1;
-		start = windows[nextWindow];
-		if (reducedMotion) frontWindow = nextWindow;
+		start = Math.min(lastStart, Math.max(0, start + direction * 2));
+	}
+
+	function handleTransition(event: TransitionEvent) {
+		if (event.target === event.currentTarget && event.propertyName === 'transform') {
+			// Follow the actual CSS lifecycle, including rapid reversals and motion preference changes.
+			isSliding = event.type === 'transitionrun';
+		}
 	}
 </script>
 
@@ -42,50 +33,33 @@
 		class:fade-right={start < lastStart}
 	>
 		<div
-			class="flex w-[calc(100%-3rem)] transition-transform duration-200 ease-in-out motion-reduce:transition-none"
-			style:transform={`translateX(calc(1.5rem - ${activeWindow * 50}% - ${activeWindow * 0.125}rem))`}
-			ontransitionend={(event) => {
-				if (event.target === event.currentTarget && event.propertyName === 'transform') {
-					frontWindow = activeWindow;
-					isSliding = false;
-					fadeFront = false;
-				}
-			}}
+			class="grid w-[calc(100%-3rem)] auto-cols-[calc((100%-var(--gallery-gap))/2)] grid-flow-col grid-rows-2 gap-(--gallery-gap) transition-transform duration-200 ease-in-out motion-reduce:transition-none"
+			style:transform={`translateX(calc(1.5rem - ${start / 2} * (50% + var(--gallery-gap) / 2)))`}
+			ontransitionrun={handleTransition}
+			ontransitionend={handleTransition}
+			ontransitioncancel={handleTransition}
 		>
-			{#each windows as windowStart, windowIndex (windowStart)}
-				{@const images = reference.images.slice(windowStart, windowStart + 4)}
-				<div
-					class="relative mr-[calc(-50%+0.125rem)] grid w-full shrink-0 grid-cols-2 gap-3 transition-opacity duration-200 ease-in-out motion-reduce:transition-none sm:gap-4"
-					class:z-20={windowIndex === frontWindow}
-					class:z-10={windowIndex !== frontWindow && Math.abs(windowIndex - frontWindow) === 1}
-					class:opacity-0={fadeFront && windowIndex === frontWindow}
-					class:pointer-events-none={windowStart !== start || isSliding}
-					inert={windowStart !== start || isSliding}
-					aria-hidden={windowStart !== start || isSliding}
+			{#each reference.images as image, index (image.thumbnail)}
+				{@const interactive = index >= start && index < start + 4 && !isSliding}
+				<button
+					type="button"
+					tabindex={interactive ? 0 : -1}
+					inert={!interactive}
+					aria-hidden={!interactive}
+					onclick={(event) => onOpen(reference, index, event.currentTarget)}
+					aria-label="Avaa kuva {index + 1}/{reference.images.length}: {image.alt}"
+					class="block min-w-0 cursor-pointer rounded-lg hover:opacity-85 focus-visible:outline-rti-accent"
 				>
-					{#each images as image, slot (image.thumbnail)}
-						<button
-							type="button"
-							tabindex={windowStart === start && !isSliding ? 0 : -1}
-							onclick={(event) => onOpen(reference, windowStart + slot, event.currentTarget)}
-							aria-label="Avaa kuva {windowStart + slot + 1}/{reference.images.length}: {image.alt}"
-							class="block min-w-0 cursor-pointer rounded-lg hover:opacity-85 focus-visible:outline-rti-accent"
-						>
-							<img
-								src={image.thumbnail}
-								alt={image.alt}
-								width="400"
-								height="300"
-								loading="lazy"
-								decoding="async"
-								class="block aspect-[4/3] w-full rounded-lg bg-rti-background object-cover shadow-sm/30"
-							/>
-						</button>
-					{/each}
-					{#each [0, 1, 2, 3].slice(images.length) as slot (slot)}
-						<div class="aspect-[4/3]" aria-hidden="true"></div>
-					{/each}
-				</div>
+					<img
+						src={image.thumbnail}
+						alt={image.alt}
+						width="400"
+						height="300"
+						loading="lazy"
+						decoding="async"
+						class="block aspect-[4/3] w-full rounded-lg bg-rti-background object-cover shadow-sm/30"
+					/>
+				</button>
 			{/each}
 		</div>
 	</div>
@@ -141,8 +115,15 @@
 
 <style>
 	.gallery-viewport {
+		--gallery-gap: 0.75rem;
 		--fade-left: 0px;
 		--fade-right: 0px;
+	}
+
+	@media (min-width: 40rem) {
+		.gallery-viewport {
+			--gallery-gap: 1rem;
+		}
 	}
 
 	.gallery-viewport.fade-left,
