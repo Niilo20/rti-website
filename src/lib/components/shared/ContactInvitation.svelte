@@ -3,7 +3,7 @@
 </script>
 
 <section
-	class="bg-linear-to-br from-rti-accent-hover to-rti-accent py-12 sm:py-16 lg:py-14"
+	class="contact-invitation-gradient bg-linear-to-br py-12 sm:py-16 lg:py-14"
 	aria-labelledby="contact-invitation"
 >
 	<div class="content-width">
@@ -45,3 +45,9 @@
 		</div>
 	</div>
 </section>
+
+<style>
+	.contact-invitation-gradient {
+		background-image: linear-gradient(to bottom right, #57464c, #6a5058);
+	}
+</style>
