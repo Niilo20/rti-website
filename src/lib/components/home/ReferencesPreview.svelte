@@ -4,11 +4,11 @@
 
 <div class="bg-rti-surface-alt">
 	<section
-		class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20"
+		class="mx-auto max-w-[2400px] py-10 sm:py-12 lg:py-8"
 		aria-labelledby="references-heading"
 	>
 		<div
-			class="content-width grid items-center gap-8 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14 xl:gap-20"
+			class="content-width grid items-start gap-8 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14 xl:gap-20"
 		>
 			<div class="min-w-0">
 				<p class="font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent">

@@ -25,7 +25,7 @@
 	] as const;
 </script>
 
-<section class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20" aria-labelledby="services-heading">
+<section class="mx-auto max-w-[2400px] py-10 sm:py-12 lg:py-8" aria-labelledby="services-heading">
 	<div class="content-width">
 		<div class="mb-8 text-center">
 			<p class="font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent">PALVELUT</p>
