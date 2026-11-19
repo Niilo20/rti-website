@@ -22,16 +22,13 @@
 				Pitkä kokemus rakentamisesta
 			</h1>
 			<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
-			<p class="mb-6 text-sm leading-relaxed text-rti-text-secondary">
-				Esittelyteksti odottaa Mikon hyväksyntää.
-			</p>
 			<div
 				class="max-w-[65ch] space-y-5 text-base leading-relaxed text-rti-text-secondary sm:text-lg"
 			>
-				<p>Rakennusalalla olen työskennellyt 1980-luvulta lähtien ja yrittäjänä vuodesta 2000.</p>
+				<p>Olen työskennellyt rakennusalalla 1980-luvulta lähtien ja yrittäjänä vuodesta 2000.</p>
 				<p>
-					Vuosien varrella työt ja projektit ovat olleet monipuolisia. Niiden kautta olen saanut
-					laajan kokemuksen erilaisista rakennus- ja remonttitöistä.
+					Työt ja projektit ovat vaihdelleet vuosien mittaan, antaen laajan ja monipuolisen
+					kokemuksen rakentamisesta ja remonteista.
 				</p>
 			</div>
 		</div>
