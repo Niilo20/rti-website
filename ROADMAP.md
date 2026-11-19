@@ -275,7 +275,7 @@ Replace the current individual-project section headings/grouping with **exactly 
 
 - Above the four homepage service cards, display a small uppercase **"PALVELUT"** eyebrow styled like the existing **"SEURAAVA ASKEL"** label on the dedicated Palvelut page. Keep the accessible section heading; do not restore the removed long services introduction.
 - Add the existing **"SEURAAVA ASKEL — Keskustellaan tarpeestasi"** contact-invitation section **after the testimonial section and before the footer** on the homepage, reusing the dedicated Palvelut page's design/markup where sensible.
-- Include a **"Soita Mikolle"** button styled using the site's existing CTA system. Use a real \`tel:\` link **only after Mikko's phone number has been verified**; the current development phone number is provisional and must not be presented as confirmed contact information.
+- Include a **"Soita Mikolle"** button styled using the site's existing CTA system. Use a real `tel:` link **only after Mikko's phone number has been verified**; the current development phone number is provisional and must not be presented as confirmed contact information.
 - Preserve the existing dedicated Palvelut page and avoid an unnecessary generic page-section abstraction.
 
 **Acceptance:** The services eyebrow provides a clear visual label without the old introduction; the homepage invitation follows the two demo testimonials and offers the approved contact action once real contact data is available. No placeholder phone number is silently treated as verified.
