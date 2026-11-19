@@ -11,7 +11,9 @@
 			class="content-width grid items-center gap-8 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14 xl:gap-20"
 		>
 			<div class="min-w-0">
-				<p class="font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent">REFERENSSIT</p>
+				<p class="font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent">
+					TEHTYJÄ TÖITÄ
+				</p>
 				<h2 id="references-heading" class="mt-2 text-3xl leading-tight font-bold sm:text-4xl">
 					Rakennuspalvelut vuodesta 2000
 				</h2>
