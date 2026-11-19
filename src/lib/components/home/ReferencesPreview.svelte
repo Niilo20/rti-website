@@ -3,10 +3,7 @@
 </script>
 
 <div class="bg-rti-surface-alt">
-	<section
-		class="mx-auto max-w-[2400px] py-10 sm:py-12 lg:py-8"
-		aria-labelledby="references-heading"
-	>
+	<section class="mx-auto max-w-[2400px] py-10 sm:py-12" aria-labelledby="references-heading">
 		<div
 			class="content-width grid items-start gap-8 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14 xl:gap-20"
 		>
