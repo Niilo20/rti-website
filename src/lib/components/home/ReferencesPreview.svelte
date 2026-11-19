@@ -5,13 +5,14 @@
 <div class="bg-rti-surface-alt">
 	<section
 		class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20"
-		aria-labelledby="services-heading"
+		aria-labelledby="references-heading"
 	>
 		<div
 			class="content-width grid items-center gap-8 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14 xl:gap-20"
 		>
 			<div class="min-w-0">
-				<h2 id="services-heading" class="text-3xl leading-tight font-bold sm:text-4xl">
+				<p class="font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent">REFERENSSIT</p>
+				<h2 id="references-heading" class="mt-2 text-3xl leading-tight font-bold sm:text-4xl">
 					Rakennuspalvelut vuodesta 2000
 				</h2>
 				<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
