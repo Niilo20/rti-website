@@ -25,26 +25,19 @@
 	] as const;
 </script>
 
-<section
-	class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20"
-	aria-labelledby="services-heading"
-	aria-describedby="services-status"
->
-	<div class="content-width grid gap-8 sm:gap-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
-		<div class="min-w-0">
-			<p class="mb-3 text-xs font-bold tracking-[0.2em] text-rti-accent">PALVELUT</p>
+<section class="mx-auto max-w-[2400px] py-10 sm:py-12" aria-labelledby="services-heading">
+	<div class="content-width">
+		<div class="mb-8 text-center">
+			<p class="font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent">PALVELUT</p>
 			<h2
 				id="services-heading"
-				class="max-w-xl text-3xl leading-tight font-bold text-balance sm:text-4xl"
+				class="mt-2 text-3xl leading-tight font-bold text-balance sm:text-4xl"
 			>
-				Rakennuspalvelut vuodesta 2000
+				Rakentamista ja remontointia
 			</h2>
-			<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
-			<p class="max-w-xl leading-relaxed text-rti-text-secondary">
-				Teen kaikenkokoisia rakennus- ja remonttitöitä koteihin, mökeille sekä yrityksille.
-			</p>
+			<div class="mx-auto my-4 h-0.5 w-10 bg-rti-accent" aria-hidden="true"></div>
 		</div>
-		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:gap-4 2xl:grid-cols-4">
+		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
 			{#each services as service (service.title)}
 				<li class="min-w-0">
 					<a
