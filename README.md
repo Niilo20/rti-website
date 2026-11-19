@@ -24,6 +24,7 @@ pnpm build
 - `src/lib/utils/services.ts` — existing extracted Services data; preserve the currently approved Palvelut content and behavior.
 - `src/lib/utils/references.ts` — existing typed structure for for real completed projects, copy, optional highlights/location, and ordered image pairs.
 - `static/images/hero/` — dedicated page hero imagery.
+- `static/fonts/` — bundled Noto fonts and original OFL notices; see the [font provenance and distribution record](static/fonts/README.md), including the remaining conversion-input uncertainty tracked by #79.
 - `static/images/references/gallery/<project-slug>/thumbnail/` — small gallery images (owner-prepared asset set; see asset PR #52).
 - `static/images/references/gallery/<project-slug>/full-size/` — matching larger lightbox images (owner-prepared asset set; verify committed paths).
 
