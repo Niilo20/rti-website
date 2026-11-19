@@ -2,16 +2,9 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { contactEmail, contactPhone } from '#lib/contact.ts';
+	import { navigation } from '#lib/utils/navigation.ts';
 
-	const pages = [
-		{ label: 'ETUSIVU', href: '/' },
-		{ label: 'PALVELUT', href: '/palvelut' },
-		{ label: 'REFERENSSIT', href: '/referenssit' },
-		{ label: 'MIKKO', href: '/mikko' },
-		{ label: 'YHTEYS', href: '/yhteys' }
-	] as const;
-
-	function isCurrent(href: (typeof pages)[number]['href']) {
+	function isCurrent(href: (typeof navigation)[number]['href']) {
 		return page.url.pathname === resolve(href);
 	}
 </script>
@@ -22,22 +15,20 @@
 			<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
 				<div class="min-w-0 wrap-anywhere">
 					<a
-						class="inline-grid min-h-11 content-center font-sans"
+						class="inline-flex min-h-11 items-center"
 						href={resolve('/')}
 						aria-label="Rakennustyö Immonen – etusivu"
 					>
-						<span
-							class="text-[11px] leading-normal font-medium tracking-[0.12em] text-rti-surface-alt lg:text-[13px]"
-							>RAKENNUSTYÖ</span
-						>
-						<span class="text-[21px] leading-[1.2] font-bold tracking-[0.04em] lg:text-[25px]"
-							>IMMONEN</span
-						>
+						<img
+							class="h-9 w-auto sm:h-10 lg:h-11"
+							src="/brand/rakennustyo-immonen-logo-teksti.svg"
+							alt=""
+						/>
 					</a>
 				</div>
 				<nav class="min-w-0 wrap-anywhere" aria-label="Alatunnisteen navigaatio">
 					<ul class="grid gap-1">
-						{#each pages as item (item.href)}
+						{#each navigation as item (item.href)}
 							<li>
 								<a
 									class="inline-flex min-h-11 items-center text-sm font-semibold tracking-wide aria-[current=page]:underline aria-[current=page]:decoration-rti-border-subtle aria-[current=page]:underline-offset-8"

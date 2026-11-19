@@ -3,19 +3,9 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { contactPhone } from '#lib/contact.ts';
+	import { navigation } from '#lib/utils/navigation.ts';
 
-	type NavItem = {
-		label: string;
-		href: '/' | '/palvelut' | '/referenssit' | '/mikko' | '/yhteys';
-	};
-	const items: NavItem[] = [
-		{ label: 'ETUSIVU', href: '/' },
-		{ label: 'PALVELUT', href: '/palvelut' },
-		{ label: 'REFERENSSIT', href: '/referenssit' },
-		{ label: 'MIKKO', href: '/mikko' },
-		{ label: 'YHTEYS', href: '/yhteys' }
-	];
-	type NavHref = NavItem['href'];
+	type NavHref = (typeof navigation)[number]['href'];
 	let compact = $state(false);
 	let menuOpen = $state(false);
 	let menu: HTMLDialogElement;
@@ -94,7 +84,7 @@
 				class="desktop-nav hidden items-center gap-[clamp(16px,1.8vw,32px)] justify-self-center lg:flex"
 				aria-label="Päänavigaatio"
 			>
-				{#each items as item (item.label)}
+				{#each navigation as item (item.label)}
 					{#if item.href}
 						<a
 							class="relative py-4 text-sm leading-normal font-semibold tracking-[0.1em]"
@@ -188,7 +178,7 @@
 		class="px-6 pt-8 pb-12 sm:m-auto sm:max-w-140 sm:px-8 sm:pt-[clamp(48px,14vh,180px)] sm:pb-16"
 		aria-label="Mobiilin päänavigaatio"
 	>
-		{#each items as item (item.label)}
+		{#each navigation as item (item.label)}
 			{#if item.href}
 				<a
 					class="relative block border-b border-rti-border-subtle/12 py-5 text-xl leading-[1.4] font-semibold tracking-[0.04em] sm:py-6 sm:text-[28px]"
