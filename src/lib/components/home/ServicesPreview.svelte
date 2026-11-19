@@ -25,9 +25,17 @@
 	] as const;
 </script>
 
-<section class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20" aria-labelledby="services-heading">
+<section
+	class="mx-auto max-w-[2400px] py-12 sm:py-16 lg:py-20"
+	aria-labelledby="home-services-heading"
+>
 	<div class="content-width">
-		<h2 id="services-heading" class="sr-only">Palvelut</h2>
+		<h2
+			id="home-services-heading"
+			class="mb-6 font-sans text-sm font-semibold tracking-[0.14em] text-rti-accent"
+		>
+			PALVELUT
+		</h2>
 		<ul class="grid gap-5 self-start sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
 			{#each services as service (service.title)}
 				<li class="min-w-0">
