@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { contactPhone } from '#lib/contact.ts';
+</script>
+
 <section
 	class="content-width bg-rti-background py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
 	aria-labelledby="contact-heading"
@@ -19,7 +23,16 @@
 			<p class="font-semibold text-rti-text-primary">Mikko Immonen</p>
 			<p>Rakennustyö Immonen</p>
 			<p class="pt-2 text-sm sm:text-base">
-				Puhelin- ja sähköpostitiedot lisätään, kun julkaistavat yhteystiedot on vahvistettu.
+				Puhelin:
+				<a
+					href={`tel:${contactPhone.number}`}
+					class="underline decoration-rti-border-subtle underline-offset-4 hover:text-rti-text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-accent"
+				>
+					{contactPhone.display}
+				</a>
+			</p>
+			<p class="mt-2 text-sm sm:text-base">
+				Sähköpostiosoite lisätään, kun julkaistava osoite on vahvistettu.
 			</p>
 		</div>
 	</div>

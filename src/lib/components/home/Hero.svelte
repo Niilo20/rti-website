@@ -60,7 +60,6 @@
 				<a
 					class="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-rti-accent px-6 py-3.5 text-sm leading-[1.4] font-semibold tracking-[0.04em] hover:bg-rti-accent-hover active:bg-rti-accent-active sm:mt-8 sm:min-h-13 sm:px-7 lg:mt-9 lg:min-h-12"
 					href={`tel:${contactPhone.number}`}
-					aria-describedby="temporary-contact"
 				>
 					<svg
 						width="20"
@@ -78,9 +77,6 @@
 					>
 					SOITA MIKOLLE
 				</a>
-				<span id="temporary-contact" class="sr-only"
-					>Väliaikainen puhelinnumero. Vaihdettava ennen julkaisua.</span
-				>
 			</div>
 		</div>
 	</section>

@@ -46,9 +46,6 @@
 					Soita Mikolle
 				</a>
 			{/if}
-			<p class="mt-4 text-sm leading-relaxed text-rti-text-secondary">
-				Yhteystiedot lisätään, kun ne on vahvistettu.
-			</p>
 		</div>
 	</div>
 </section>

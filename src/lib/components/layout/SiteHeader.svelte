@@ -109,7 +109,6 @@
 				class="hidden min-h-12 items-center justify-center gap-3 rounded-md border border-rti-border-subtle px-4.5 py-2.5 text-sm leading-normal font-semibold tracking-[0.04em] whitespace-nowrap hover:bg-rti-olive active:bg-rti-accent-active lg:inline-flex"
 				href={`tel:${contactPhone.number}`}
 				aria-label={`Soita Mikolle: ${contactPhone.display}`}
-				aria-describedby="header-temporary-contact"
 			>
 				<svg
 					class="shrink-0 text-rti-surface-alt"
@@ -128,9 +127,6 @@
 				>
 				{contactPhone.display}
 			</a>
-			<span id="header-temporary-contact" class="sr-only"
-				>Väliaikainen puhelinnumero. Vaihdettava ennen julkaisua.</span
-			>
 			<button
 				class="grid size-11 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
 				bind:this={menuButton}
