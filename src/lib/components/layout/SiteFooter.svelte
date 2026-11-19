@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { contactPhone } from '#lib/contact.ts';
+	import { contactEmail, contactPhone } from '#lib/contact.ts';
 
 	const pages = [
 		{ label: 'ETUSIVU', href: '/' },
@@ -59,8 +59,14 @@
 							{contactPhone.display}
 						</a>
 					</p>
-					<p class="mt-3 max-w-prose text-sm leading-relaxed text-rti-surface-alt">
-						Muut julkaistavat yhteystiedot lisätään, kun ne on vahvistettu.
+					<p class="mt-3 max-w-prose text-sm leading-relaxed">
+						Sähköposti:
+						<a
+							href={`mailto:${contactEmail.address}`}
+							class="underline decoration-rti-border-subtle/50 underline-offset-4 hover:text-rti-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-surface"
+						>
+							{contactEmail.address}
+						</a>
 					</p>
 				</div>
 			</div>

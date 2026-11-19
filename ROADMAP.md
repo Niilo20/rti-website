@@ -202,7 +202,7 @@ Each task should have a narrow branch/PR targeting `main`, with explicit owner a
 
 **Status:** Planned following the 18 November 2026 meeting with Mikko; no implementation or publication approved by this roadmap edit.
 
-**Decision precedence:** This section supersedes earlier homepage *four reference previews* and *services introduction + cards* layouts, as well as the References page's *one section per individual project* arrangement. Earlier phase descriptions remain above as implementation history, not instructions to restore superseded layouts. Keep existing approved brand, component boundaries, responsive behavior, image handling, and accessibility unless a task below explicitly changes them. The dedicated `/palvelut` page is **not** being redesigned by these homepage decisions.
+**Decision precedence:** This section supersedes earlier homepage _four reference previews_ and _services introduction + cards_ layouts, as well as the References page's _one section per individual project_ arrangement. Earlier phase descriptions remain above as implementation history, not instructions to restore superseded layouts. Keep existing approved brand, component boundaries, responsive behavior, image handling, and accessibility unless a task below explicitly changes them. The dedicated `/palvelut` page is **not** being redesigned by these homepage decisions.
 
 ### Task 1 — Homepage: simplify Palvelut and redesign Referenssit
 
