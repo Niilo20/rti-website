@@ -41,7 +41,7 @@ The fixed sticky header background spans the full viewport width, including ultr
 - Hero, section and service headings: **Noto Serif**, generally 700.
 - Tailwind: `font-sans` and `font-serif`; the CSS theme maps these to the approved families with fallbacks.
 - Use Finnish diacritics correctly (ä, ö, å), appropriate line height and responsive line breaks.
-- **Noto font files are bundled and loaded locally** from `static/fonts/`: variable Noto Sans regular/italic and Noto Serif regular. The `@font-face` definitions are in `src/routes/layout.css`. Validate their appearance in browser QA. **License notices:** add the original corresponding Google Fonts `OFL.txt` files to the repository before public distribution; they are not yet included.
+- **Noto font files are bundled and loaded locally** from `static/fonts/`: variable Noto Sans regular/italic and Noto Serif regular. The `@font-face` definitions are in `src/routes/layout.css`. Validate their appearance in browser QA. **License notices:** original corresponding Google Fonts notices are included at `static/fonts/NotoSans/OFL.txt` and `static/fonts/NotoSerif/OFL.txt` and ship with the static build. See the [font provenance record](../../static/fonts/README.md) for pinned sources, checksums and the remaining uncertainty about the original local conversion inputs; owner confirmation is still needed before closing CROSS-02.
 - Use the approved full-name logo SVG; **do not render the brand mark as ordinary heading text**.
 
 ## Homepage visual direction
