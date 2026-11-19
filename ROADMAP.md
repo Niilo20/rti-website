@@ -255,9 +255,34 @@ Replace the current individual-project section headings/grouping with **exactly 
 
 **Acceptance:** A recorded route-by-route SEO check identifies and resolves launch-blocking issues (or keeps them explicitly open); no invented metadata or premature indexing.
 
+### Task 6 — Homepage: anonymous testimonial concept (owner proposal, 2026-11-19)
+
+**Purpose:** Give Mikko a concrete visual prototype of a trust-building testimonials section without exposing any customer's identity. Mikko has **not yet approved real testimonials or any quotation for publication**. The owner's plan is to show him the design with **two clearly labeled example quotations**, then ask him to obtain authentic approved feedback if he likes the idea.
+
+- Place the section **immediately after the homepage Referenssit section** and **before the homepage "SEURAAVA ASKEL — Keskustellaan tarpeestasi" contact CTA**. Intended homepage flow: Hero → Palvelut → Referenssit → Asiakkaiden kokemuksia → contact CTA → Footer.
+- Use a restrained, responsive presentation consistent with the established warm RTI palette and typography; two simple, readable testimonial cards or quotations are sufficient. No carousel, star ratings, stock portraits, invented customer identities, CMS, backend or extra dependency.
+- Suggested section label: **ASIAKKAIDEN KOKEMUKSIA**; suggested heading: **Mitä asiakkaat kertovat**. Final copy and design remain subject to owner/Mikko approval.
+- Show **exactly two development-only example quotations** for prototype review, such as:
+  1. "Työ valmistui sovitussa aikataulussa, ja yhteydenpito sujui hyvin koko remontin ajan."
+  2. "Työn etenemisestä oli helppo sopia, ja lopputulos vastasi odotuksia."
+- Both quotations are **fictional examples, not actual customer feedback**. Display a **prominent visible notice** near the testimonials (for example **"Esimerkkipalautteita – eivät oikeita asiakasarvioita"**) and label example status clearly; do not imply verified customers, publish unattributed invented praise as authentic, or add source/type labels that pretend to be factual.
+- Respect Mikko's privacy requirement: **no names, initials, photographs, precise locations, addresses or other identifying information**. Even later, don't pair quotations with identifiable project details without reviewing indirect identifiability. Collect genuine feedback, explicit publication permission, and final wording approval before any public launch; keep private evidence out of the repository.
+- Keep the demonstration within the current development/noindex safeguards; **real customer quotations must replace the examples or the testimonial section must be removed/hidden before publication**. A reviewer should never confuse placeholder text for authentic social proof.
+
+**Acceptance:** Two legible, visibly marked example testimonials appear after Referenssit and before the contact invitation, with responsive/mobile/keyboard/zoom checks. Owner can show the mockup to Mikko; the section is not approved for public release until real consented feedback replaces the examples.
+
+### Task 7 — Homepage: Palvelut eyebrow and contact invitation (owner direction, 2026-11-19)
+
+- Above the four homepage service cards, display a small uppercase **"PALVELUT"** eyebrow styled like the existing **"SEURAAVA ASKEL"** label on the dedicated Palvelut page. Keep the accessible section heading; do not restore the removed long services introduction.
+- Add the existing **"SEURAAVA ASKEL — Keskustellaan tarpeestasi"** contact-invitation section **after the testimonial section and before the footer** on the homepage, reusing the dedicated Palvelut page's design/markup where sensible.
+- Include a **"Soita Mikolle"** button styled using the site's existing CTA system. Use a real \`tel:\` link **only after Mikko's phone number has been verified**; the current development phone number is provisional and must not be presented as confirmed contact information.
+- Preserve the existing dedicated Palvelut page and avoid an unnecessary generic page-section abstraction.
+
+**Acceptance:** The services eyebrow provides a clear visual label without the old introduction; the homepage invitation follows the two demo testimonials and offers the approved contact action once real contact data is available. No placeholder phone number is silently treated as verified.
+
 ### Delivery and dependencies
 
-1. Track the homepage redesign, References category regrouping, accessibility statement, favicon integration and SEO review as **separate focused tasks/PRs** where practical. Do not implement everything in one sweep.
+1. Track the homepage redesign, References category regrouping, accessibility statement, favicon integration, SEO review, anonymous testimonials prototype, and homepage contact invitation as **separate focused tasks/PRs** where practical. Do not implement everything in one sweep.
 2. The References regrouping depends on the owner finishing and committing the **manual photo/folder organization**; homepage imagery and favicon integration depend on supplied approved assets. Accessibility statement content depends on actual audit findings and verified contact details.
 3. Run relevant checks (`pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check`) for code changes. Perform and report real responsive/manual accessibility QA rather than claiming browser checks that were not performed.
 4. Keep existing `noindex` and all pre-launch safeguards. Require **WOLFY human review and explicit approval** before merging any implementation PR; this roadmap update alone does not authorize publication.
