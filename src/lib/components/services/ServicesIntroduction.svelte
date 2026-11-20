@@ -65,7 +65,8 @@
 		position: absolute;
 		inset: 0;
 		z-index: 0;
-		background: linear-gradient(90deg, rgb(0 0 0 / 68%), rgb(0 0 0 / 40%) 70%, rgb(0 0 0 / 25%));
+		/* Carry the darkening across narrow-screen copy before revealing the photo at the right. */
+		background: linear-gradient(90deg, rgb(0 0 0 / 68%), rgb(0 0 0 / 58%) 85%, rgb(0 0 0 / 25%));
 	}
 	@media (min-width: 64rem) {
 		.services-hero::before {
