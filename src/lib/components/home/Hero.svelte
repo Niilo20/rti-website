@@ -88,8 +88,8 @@
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		/* Neutral darkening with a small increase behind mobile/tablet text. */
-		background: linear-gradient(to bottom, rgb(0 0 0 / 40%), rgb(0 0 0 / 45%) 45%);
+		/* Keep the upper photo light while protecting the lower mobile/tablet copy. */
+		background: linear-gradient(to bottom, rgb(0 0 0 / 40%), rgb(0 0 0 / 49%) 45%);
 	}
 	@media (min-width: 64rem) {
 		.hero::before {
