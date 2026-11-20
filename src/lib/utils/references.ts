@@ -195,7 +195,7 @@ export const references: readonly Reference[] = [
 			{
 				thumbnail: '/images/references/gallery/remontit-ja-korjaukset/thumbnail/22.webp',
 				full: '/images/references/gallery/remontit-ja-korjaukset/full-size/22.webp',
-				alt: 'Tummapohjainen suorakulmainen syvennys levytetyssä lattiassa, vieressä putkia'
+				alt: 'Takkaa varten valettu perustus keskeneräisessä lattiassa.'
 			},
 			{
 				thumbnail: '/images/references/gallery/remontit-ja-korjaukset/thumbnail/23.webp',
