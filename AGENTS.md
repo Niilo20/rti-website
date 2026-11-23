@@ -2,6 +2,24 @@
 
 This is the **repository-level working agreement for Codex**. Keep it practical and lightweight. Read `ROADMAP.md` before implementing a sprint chunk.
 
+## GitHub issue-driven tasks
+
+GitHub Issues are the primary source of implementation task requirements.
+
+When the owner assigns an issue by number, such as "Implement Issue #92":
+
+1. Interpret the number as an issue in this repository (`VesaMalaska/rti-website`), unless another repository is explicitly specified.
+2. Read the actual GitHub issue, including its requirements, acceptance criteria and relevant references, before implementing.
+3. Read `ROADMAP.md`, `AGENTS.md` and other relevant project documentation for context and constraints.
+4. Implement only the assigned issue. If requirements are ambiguous or conflict with approved decisions, ask for clarification rather than guessing.
+5. Follow the established branch, verification, PR and human approval workflow.
+
+If the issue cannot be retrieved, report that limitation. Do not invent its requirements.
+
+A short instruction such as **"Implement Issue #92"** is sufficient to initiate a task. The owner does not need to repeat the issue description in the prompt.
+
+Never merge a PR without explicit **WOLFY APPROVAL**.
+
 ## Goal and current scope
 
 Build high-quality, accessible, responsive, search-friendly pages for **Rakennustyö Immonen**, using the client-approved design and real business content.
