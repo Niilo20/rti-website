@@ -3,6 +3,7 @@
 	import type { Reference } from '#lib/utils/references.ts';
 
 	let dialog: HTMLDialogElement;
+	let panel: HTMLDivElement | undefined = $state();
 	let closeButton: HTMLButtonElement | undefined = $state();
 	let reference: Reference | null = $state(null);
 	let imageIndex = $state(0);
@@ -31,6 +32,7 @@
 	}
 
 	function handleClose() {
+		backdropPointerDown = false;
 		document.body.style.overflow = previousBodyOverflow;
 		const fallback = reference
 			? document
@@ -43,8 +45,12 @@
 		origin = null;
 	}
 
+	function isOutsidePanel(target: EventTarget | null) {
+		return target instanceof Node && !!panel && !panel.contains(target);
+	}
+
 	function handleBackdropClick(event: MouseEvent) {
-		if (backdropPointerDown && event.target === dialog) closeGallery();
+		if (backdropPointerDown && isOutsidePanel(event.target)) closeGallery();
 		backdropPointerDown = false;
 	}
 
@@ -80,7 +86,12 @@
 	bind:this={dialog}
 	onclose={handleClose}
 	onkeydown={handleKeydown}
-	onpointerdown={(event) => (backdropPointerDown = event.target === dialog)}
+	onpointerdown={(event) => (backdropPointerDown = isOutsidePanel(event.target))}
+	onpointerup={(event) => {
+		// A cross-panel drag can retarget the click to the shared layout wrapper.
+		backdropPointerDown = backdropPointerDown && isOutsidePanel(event.target);
+	}}
+	onpointercancel={() => (backdropPointerDown = false)}
 	onclick={handleBackdropClick}
 	aria-label={reference ? `${reference.title}, kuvagalleria` : 'Kuvagalleria'}
 	class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-transparent p-3 text-neutral-100 backdrop:bg-black/75 sm:p-6"
@@ -88,6 +99,7 @@
 	{#if reference}
 		<div class="flex min-h-full items-center justify-center">
 			<div
+				bind:this={panel}
 				class="lightbox-panel flex w-fit max-w-full flex-col gap-2 rounded-lg p-2.5 shadow-2xl sm:gap-3 sm:p-3"
 			>
 				<div class="flex items-center justify-between gap-2">
