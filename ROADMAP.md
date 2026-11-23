@@ -286,3 +286,41 @@ Replace the current individual-project section headings/grouping with **exactly 
 2. The References regrouping depends on the owner finishing and committing the **manual photo/folder organization**; homepage imagery and favicon integration depend on supplied approved assets. Accessibility statement content depends on actual audit findings and verified contact details.
 3. Run relevant checks (`pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check`) for code changes. Perform and report real responsive/manual accessibility QA rather than claiming browser checks that were not performed.
 4. Keep existing `noindex` and all pre-launch safeguards. Require **WOLFY human review and explicit approval** before merging any implementation PR; this roadmap update alone does not authorize publication.
+
+
+## Phase 2G — Pre-launch audit remediation and release gates (2026-11-19)
+
+**Authority:** Site-wide audit in `docs/audits/2026-11-19-sitewide-seo-accessibility.md` (Issue #75, merged PR #76). This phase operationalizes its findings; it does **not** replace earlier approved design/content decisions, certify WCAG compliance, or authorize publication. The latest implemented code and client decisions take precedence over historical phase descriptions.
+
+**Baseline:** All five implemented pages prerender and build successfully. SEO and accessibility audits were static/source/asset reviews with local HTTP checks; real browser, assistive-technology, zoom, and Core Web Vitals measurements remain outstanding. Do not turn untested risks into asserted defects.
+
+### 2G.1 — Publication blockers and client decisions (P0)
+
+- **CROSS-01 / SEO-01 — Content and permissions (Mikko + Wolfy):** Obtain final approval for service/area descriptions, references, contact and other provisional copy, photos and publication rights. Replace fictional homepage testimonials with genuine permission-approved anonymous feedback **or remove the section**. Do not publish fabricated quotes even when visibly labeled as examples. Correct remaining unfinished notices and route descriptions only against approved facts.
+- **CROSS-02 — Font licensing:** Locate the authentic license notices corresponding to the Noto font files under `static/fonts/`, include the required notices in the distributable project, and verify matching provenance. Do not invent a license or replace fonts as a workaround.
+
+**Gate:** Both blockers resolved and evidence recorded before public launch; owner/client validation is not a Dingu-only coding task.
+
+### 2G.2 — Confirmed accessibility/data issues (P1)
+
+- **A11Y-01 — Current route state:** Fix header, mobile navigation and footer `aria-current`/current-link styling in prerendered HTML while preserving correct hydrated navigation, back/forward and `resolve()` destinations. Verify on all five routes.
+- **A11Y-02 — Gallery image alternatives:** Compare all **59** full-size/thumbnail pairs to the actual descriptions in `src/lib/utils/references.ts`; correct confirmed mismatches only. The audit noted `rakentaminen/04.webp` and `saunat/05.webp`. Validate lightbox captions and thumbnail button labels; do not change images or invent project facts.
+- **A11Y-03/04/05 — Real rendered accessibility QA:** Owner/tester executes keyboard, screen-reader, responsive/zoom, focus/contrast, touch-target, reduced-motion, mobile dialog, carousel and lightbox checks on representative browsers/devices. Include first/last/odd-numbered gallery cases, focus restoration and suspected dialog backdrop interaction. Run automated axe/Lighthouse scans if available but do not treat a clean automated scan as certification. Only create defect fixes for reproduced failures.
+
+**Gate:** Record test environment, results and remaining limitations; do not claim full WCAG 2.2 AA compliance without sufficient evidence.
+
+### 2G.3 — Search visibility and hosting preparation (P1–P2)
+
+- **SEO-02 / SEO-01 — Domain and metadata:** Wolfy confirms final HTTPS domain, preferred hostname and canonical path policy. Verify host redirects, alias URLs and actual 404 behavior; then implement accurate self-referencing canonicals and update unfinished route metadata based on Mikko-approved copy. Preserve development `noindex`.
+- **SEO-03 / SEO-04 — Sitemap and social metadata:** Once origin, canonical URLs and approved image are known, add a small sitemap and robots.txt sitemap pointer, plus relevant Open Graph metadata/social preview. Do not list unimplemented routes or invent marketing imagery. Evaluate whether X/Twitter cards are useful.
+- **SEO-05 — Optional structured business data:** Only after Mikko verifies publishable identity, area, contact and other relevant fields, decide whether minimal LocalBusiness JSON-LD is worthwhile. No invented address, opening hours, rankings or review schema.
+- **SEO-06 — Performance measurement:** Measure real initial page loads, fonts, layout stability, image delivery, LCP/INP/CLS where possible. Consider subsetting heavy Noto assets only if evidence supports it, retaining Finnish characters and license requirements.
+
+### 2G.4 — Accessibility statement and launch verification (P2)
+
+- **CROSS-03 — Accessibility statement:** First establish whether statutory obligations apply and what standard/statement is appropriate. Finish the actual rendered accessibility assessment. Then prepare a factual Finnish `/saavutettavuusseloste` with assessor/method/date, known limitations, approved feedback contact and a footer link. Do not assert full compliance or statutory duty from assumptions.
+- **Release gate:** Obtain final client copy/photo and customer-feedback permission, resolve font notices and critical usability problems, approve production domain and metadata, check all five routes and responsive states, and review the accessibility statement decision. **Keep `noindex` until a separate, explicit WOLFY publication approval**; remove it only in a separately scoped launch PR, then verify generated HTML and response headers before any indexing/sitemap submission.
+
+### Implementation and issue discipline
+
+Use one focused GitHub issue/PR for each confirmed fix or bounded preparation task; combine overlapping SEO and accessibility work without duplicate tickets. Client approvals and manual/browser testing must be tracked as such—not assigned to an agent as if they were code changes. Dependencies are real: domain before canonical/sitemap, approved content before final metadata, tested accessibility before an honest statement, and measurements before font optimization. Dingu must not silently implement later tasks or change `noindex`. Every implementation PR requires WOLFY human QA and explicit merge approval.
