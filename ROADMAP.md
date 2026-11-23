@@ -287,7 +287,6 @@ Replace the current individual-project section headings/grouping with **exactly 
 3. Run relevant checks (`pnpm check`, `pnpm lint`, `pnpm build`, `git diff --check`) for code changes. Perform and report real responsive/manual accessibility QA rather than claiming browser checks that were not performed.
 4. Keep existing `noindex` and all pre-launch safeguards. Require **WOLFY human review and explicit approval** before merging any implementation PR; this roadmap update alone does not authorize publication.
 
-
 ## Phase 2G — Pre-launch audit remediation and release gates (2026-11-19)
 
 **Authority:** Site-wide audit in `docs/audits/2026-11-19-sitewide-seo-accessibility.md` (Issue #75, merged PR #76). This phase operationalizes its findings; it does **not** replace earlier approved design/content decisions, certify WCAG compliance, or authorize publication. The latest implemented code and client decisions take precedence over historical phase descriptions.

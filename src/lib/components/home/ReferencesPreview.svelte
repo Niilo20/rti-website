@@ -20,7 +20,7 @@
 				</p>
 				<a
 					href={resolve('/referenssit')}
-					class="mt-7 inline-flex min-h-12 items-center justify-center rounded-sm bg-rti-accent px-6 py-3.5 text-center text-sm leading-[1.4] font-semibold tracking-[0.04em] text-rti-text-inverse hover:bg-rti-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-accent active:bg-rti-accent-active"
+					class="mt-7 inline-flex min-h-12 max-w-full items-center justify-center rounded-sm bg-rti-accent px-6 py-3.5 text-center text-sm leading-[1.4] font-semibold tracking-[0.04em] text-rti-text-inverse hover:bg-rti-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rti-accent active:bg-rti-accent-active"
 				>
 					Tutustu referensseihin
 				</a>
