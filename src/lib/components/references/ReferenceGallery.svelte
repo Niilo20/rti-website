@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import type { Reference } from '#lib/utils/references.ts';
 
 	let {
@@ -11,11 +12,19 @@
 
 	let start = $state(0);
 	let isSliding = $state(false);
+	let previousButton: HTMLButtonElement | undefined = $state();
+	let nextButton: HTMLButtonElement | undefined = $state();
 	// Each column contains two unique images. Keep a final empty cell for odd image counts.
 	let lastStart = $derived(Math.max(0, Math.ceil(reference.images.length / 2) - 2) * 2);
 
-	function navigate(direction: -1 | 1) {
+	async function navigate(direction: -1 | 1, trigger: HTMLButtonElement) {
+		const hadFocus = document.activeElement === trigger;
 		start = Math.min(lastStart, Math.max(0, start + direction * 2));
+		await tick();
+		// A disabled paging button loses focus. Keep keyboard users on an enabled control.
+		if (hadFocus && trigger.disabled) {
+			(direction === 1 ? previousButton : nextButton)?.focus({ preventScroll: true });
+		}
 	}
 
 	function handleTransition(event: TransitionEvent) {
@@ -48,7 +57,7 @@
 					aria-hidden={!interactive}
 					onclick={(event) => onOpen(reference, index, event.currentTarget)}
 					aria-label="Avaa kuva {index + 1}/{reference.images.length}: {image.alt}"
-					class="block min-w-0 cursor-pointer rounded-lg hover:opacity-85 focus-visible:outline-rti-accent"
+					class="block min-w-0 cursor-pointer rounded-lg hover:opacity-85 focus-visible:-outline-offset-3 focus-visible:outline-rti-accent"
 				>
 					<img
 						src={image.thumbnail}
@@ -66,8 +75,9 @@
 	{#if reference.images.length > 4}
 		<div class="mt-3 flex justify-between gap-4 sm:mt-4">
 			<button
+				bind:this={previousButton}
 				type="button"
-				onclick={() => navigate(-1)}
+				onclick={(event) => navigate(-1, event.currentTarget)}
 				disabled={start === 0}
 				aria-label="Edelliset kohteen kuvat"
 				class="group flex min-h-11 min-w-11 items-center justify-center rounded-md border border-transparent text-rti-accent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-rti-accent enabled:hover:border-rti-accent disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
@@ -88,8 +98,9 @@
 				</svg>
 			</button>
 			<button
+				bind:this={nextButton}
 				type="button"
-				onclick={() => navigate(1)}
+				onclick={(event) => navigate(1, event.currentTarget)}
 				disabled={start === lastStart}
 				aria-label="Seuraavat kohteen kuvat"
 				class="group flex min-h-11 min-w-11 items-center justify-center rounded-md border border-transparent text-rti-accent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-rti-accent enabled:hover:border-rti-accent disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
