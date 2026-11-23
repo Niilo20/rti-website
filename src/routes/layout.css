@@ -67,6 +67,8 @@
 @layer base {
 	body {
 		margin: 0;
+		/* Keep long Finnish words and addresses readable when text is enlarged. */
+		overflow-wrap: anywhere;
 	}
 	a,
 	button {

@@ -50,7 +50,7 @@
 							class="mb-5 size-9 shrink-0 translate-x-0.5 object-contain"
 							aria-hidden="true"
 						/>
-						<h3 class="text-xl leading-snug font-bold wrap-break-word 2xl:text-[1.375rem]">
+						<h3 class="text-xl leading-snug font-bold 2xl:text-[1.375rem]">
 							{service.title}
 						</h3>
 						<p class="mt-2 leading-relaxed text-rti-text-secondary">

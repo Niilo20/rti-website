@@ -45,7 +45,7 @@
 		>
 			<div class="w-full lg:max-w-165">
 				<h1
-					class="max-w-[20ch] text-[clamp(27px,7.7vw,40px)] leading-[1.2] font-bold tracking-tight wrap-break-word sm:max-w-[23ch] sm:text-[clamp(40px,5.5vw,60px)] lg:max-w-[15ch] lg:text-[clamp(52px,4.5vw,68px)] lg:leading-[1.12]"
+					class="max-w-[20ch] text-[clamp(27px,7.7vw,40px)] leading-[1.2] font-bold tracking-tight sm:max-w-[23ch] sm:text-[clamp(40px,5.5vw,60px)] lg:max-w-[15ch] lg:text-[clamp(52px,4.5vw,68px)] lg:leading-[1.12]"
 					id="hero-heading"
 				>
 					Rakennetaan parempaa arkiympäristöä

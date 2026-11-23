@@ -47,7 +47,7 @@
 								>
 									<path d="m5 12 4 4L19 6" />
 								</svg>
-								<span>{item}</span>
+								<span class="min-w-0">{item}</span>
 							</li>
 						{/each}
 					</ul>

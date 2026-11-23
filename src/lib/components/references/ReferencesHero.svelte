@@ -1,6 +1,6 @@
 <div class="bg-rti-hero-frame">
 	<section
-		class="references-hero relative isolate mx-auto grid w-full max-w-[2400px] bg-rti-dark text-rti-text-inverse"
+		class="references-hero relative isolate mx-auto grid w-full max-w-[2400px] grid-cols-[minmax(0,1fr)] bg-rti-dark text-rti-text-inverse"
 		aria-labelledby="page-title"
 	>
 		<picture class="col-start-1 row-start-1 block w-full min-w-0">
@@ -37,9 +37,9 @@
 			/>
 		</picture>
 		<div
-			class="relative z-10 col-start-1 row-start-1 content-width flex items-center py-5 sm:py-6 lg:py-10"
+			class="relative z-10 col-start-1 row-start-1 content-width flex min-w-0 items-center py-5 sm:py-6 lg:py-10"
 		>
-			<div class="w-full lg:max-w-165">
+			<div class="w-full min-w-0 lg:max-w-165">
 				<p class="text-xs font-semibold tracking-[0.14em] sm:text-sm">REFERENSSIT</p>
 				<h1
 					id="page-title"

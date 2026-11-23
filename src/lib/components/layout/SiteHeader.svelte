@@ -70,13 +70,13 @@
 			class="content-width flex h-16 items-center justify-between sm:h-19 lg:grid lg:h-22 lg:grid-cols-[max-content_1fr_max-content] lg:gap-[clamp(20px,2vw,40px)] lg:transition-[height] lg:duration-180 lg:ease-[ease] lg:group-data-[compact=true]:h-16 lg:motion-reduce:transition-none"
 		>
 			<a
-				class="flex min-h-11 shrink-0 items-center"
+				class="flex min-h-11 min-w-0 items-center"
 				bind:this={homeLink}
 				href={resolve('/')}
 				aria-label="Rakennustyö Immonen – etusivu"
 			>
 				<img
-					class="h-9 w-auto sm:h-10 lg:h-11"
+					class="h-9 w-auto object-contain sm:h-10 lg:h-11"
 					src="/brand/rakennustyo-immonen-logo-teksti.svg"
 					alt=""
 				/>
@@ -119,7 +119,7 @@
 				{contactPhone.display}
 			</a>
 			<button
-				class="grid size-11 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
+				class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
 				bind:this={menuButton}
 				aria-label="Avaa valikko"
 				aria-expanded={menuOpen}
@@ -151,15 +151,19 @@
 		class="content-width flex h-16 items-center justify-between border-b border-rti-border-subtle/15 sm:h-19"
 	>
 		<a
-			class="flex min-h-11 shrink-0 items-center"
+			class="flex min-h-11 min-w-0 items-center"
 			href={resolve('/')}
 			aria-label="Rakennustyö Immonen – etusivu"
 			onclick={() => closeMenu()}
 		>
-			<img class="h-9 w-auto sm:h-10" src="/brand/rakennustyo-immonen-logo-teksti.svg" alt="" />
+			<img
+				class="h-9 w-auto object-contain sm:h-10"
+				src="/brand/rakennustyo-immonen-logo-teksti.svg"
+				alt=""
+			/>
 		</a>
 		<button
-			class="grid size-11 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
+			class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xs text-inherit hover:bg-rti-olive lg:hidden"
 			aria-label="Sulje valikko"
 			bind:this={closeButton}
 			onclick={() => closeMenu()}
