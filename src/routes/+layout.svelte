@@ -1,11 +1,17 @@
 <script lang="ts">
 	import './layout.css';
+	import { page } from '$app/state';
+	import { productionOrigin } from '#lib/site.ts';
 	import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/layout/SiteFooter.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 </script>
+
+<svelte:head>
+	<link rel="canonical" href={`${productionOrigin}${page.url.pathname}`} />
+</svelte:head>
 
 <div class="flex min-h-dvh flex-col">
 	<SiteHeader />
