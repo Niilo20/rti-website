@@ -7,9 +7,15 @@
 	aria-labelledby="contact-heading"
 >
 	<div class="max-w-3xl">
+		<p
+			class="mb-4 text-xs leading-relaxed font-semibold tracking-[0.14em] text-rti-accent sm:text-sm"
+		>
+			YHTEYSTIEDOT
+		</p>
 		<h1 id="contact-heading" class="font-serif text-3xl leading-tight font-bold sm:text-4xl">
 			Ota yhteyttä
 		</h1>
+		<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
 		<p class="mt-6 text-base leading-relaxed text-rti-text-secondary sm:text-lg">
 			Onko sinulla rakennus- tai remonttiprojekti mielessä? Ota yhteyttä, niin jutellaan lisää.
 		</p>
