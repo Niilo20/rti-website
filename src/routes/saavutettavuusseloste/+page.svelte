@@ -9,7 +9,7 @@
 
 <PageMetadata
 	title="Saavutettavuusseloste – Rakennustyö Immonen"
-	description="Tietoa Rakennustyö Immosen verkkosivuston saavutettavuuden tavoitteista, tehdyistä testeistä, arvioinnin rajoista ja ehdotetusta palautekanavasta."
+	description="Tietoa Rakennustyö Immosen verkkosivuston saavutettavuudesta, sen arvioinnista ja rajoituksista sekä palautteen antamisesta."
 />
 
 <main id="main" tabindex="-1">
