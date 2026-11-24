@@ -65,7 +65,7 @@
 			<p
 				class="mt-10 border-t border-rti-border-subtle/25 pt-6 text-sm leading-relaxed text-rti-surface-alt"
 			>
-				Rakennustyö Immonen · Sivusto on valmisteilla.
+				Rakennustyö Immonen · Y-tunnus 1618341-1 · Sivusto on valmisteilla.
 			</p>
 			<a
 				class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
