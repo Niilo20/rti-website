@@ -13,7 +13,9 @@
 		<p class="mt-6 text-base leading-relaxed text-rti-text-secondary sm:text-lg">
 			Onko sinulla rakennus- tai remonttiprojekti mielessä? Ota yhteyttä, niin jutellaan lisää.
 		</p>
-		<p class="mt-3 text-sm leading-relaxed text-rti-text-secondary/85 sm:text-base">
+		<p
+			class="mt-3 border-l-[3px] border-rti-accent py-1 pl-4 text-sm leading-relaxed text-rti-text-secondary/85"
+		>
 			Jos en ehdi vastata puheluun, voit jättää viestin tai laittaa sähköpostia. Palaan asiaan
 			mahdollisimman pian.
 		</p>
