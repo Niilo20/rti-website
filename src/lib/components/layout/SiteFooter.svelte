@@ -67,6 +67,13 @@
 			>
 				Rakennustyö Immonen · Sivusto on valmisteilla.
 			</p>
+			<a
+				class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+				href={resolve('/saavutettavuusseloste')}
+				aria-current={page.route.id === '/saavutettavuusseloste' ? 'page' : undefined}
+			>
+				Saavutettavuusseloste
+			</a>
 		</div>
 	</div>
 </footer>
