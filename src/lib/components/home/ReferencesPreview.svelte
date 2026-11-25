@@ -16,7 +16,8 @@
 				</h2>
 				<div class="my-5 h-0.5 w-10 bg-rti-accent sm:my-6" aria-hidden="true"></div>
 				<p class="max-w-xl leading-relaxed text-rti-text-secondary">
-					Teen kaikenkokoisia rakennus- ja remonttitöitä koteihin, mökeille sekä yrityksille.
+					Vuosien varrelle on mahtunut monenlaisia rakennus- ja remonttitöitä. Referenssit-sivulta
+					löydät poimintoja toteuttamistani kohteista.
 				</p>
 				<a
 					href={resolve('/referenssit')}

@@ -54,8 +54,11 @@
 					class="mt-4.5 mb-4 h-0.75 w-12 bg-rti-accent sm:my-6 sm:w-16 lg:h-1 lg:w-14"
 					aria-hidden="true"
 				></div>
-				<p class="max-w-[56ch] text-sm leading-[1.65] sm:text-lg lg:max-w-[55ch] lg:text-xl">
-					Rakennustyöt ja remontit Kymenlaaksossa
+				<p
+					class="max-w-[56ch] text-sm leading-[1.65] text-shadow-sm/70 sm:text-lg lg:max-w-[55ch] lg:text-xl"
+				>
+					Teen kaikenkokoisia rakennus- ja remonttitöitä koteihin, mökeille sekä yrityksille
+					Kymenlaakson alueella.
 				</p>
 				<a
 					class="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-sm bg-rti-accent px-6 py-3.5 text-sm leading-[1.4] font-semibold tracking-[0.04em] hover:bg-rti-accent-hover active:bg-rti-accent-active sm:mt-8 sm:min-h-13 sm:px-7 lg:mt-9 lg:min-h-12"

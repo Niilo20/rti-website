@@ -51,7 +51,9 @@
 					class="mt-4 mb-4 h-0.75 w-12 bg-rti-accent sm:my-5 sm:w-16 lg:h-1 lg:w-14"
 					aria-hidden="true"
 				></div>
-				<p class="max-w-[35ch] text-sm leading-[1.65] sm:max-w-[55ch] sm:text-lg lg:text-xl">
+				<p
+					class="max-w-[35ch] text-sm leading-[1.65] text-shadow-sm/70 sm:max-w-[55ch] sm:text-lg lg:text-xl"
+				>
 					Rakentamista, remontteja ja korjauksia sekä terasseja ja ulkorakennuksia.
 				</p>
 			</div>

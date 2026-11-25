@@ -32,7 +32,7 @@
 						{#each navigation as item (item.href)}
 							<li>
 								<a
-									class="inline-flex min-h-11 items-center text-sm font-semibold tracking-wide aria-[current=page]:underline aria-[current=page]:decoration-rti-border-subtle aria-[current=page]:underline-offset-8"
+									class="inline-flex min-h-10 items-center text-sm font-semibold tracking-wide aria-[current=page]:underline aria-[current=page]:decoration-rti-border-subtle aria-[current=page]:underline-offset-8"
 									href={resolve(item.href)}
 									aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a
 								>
@@ -65,7 +65,7 @@
 			<p
 				class="mt-10 border-t border-rti-border-subtle/25 pt-6 text-sm leading-relaxed text-rti-surface-alt"
 			>
-				Rakennustyö Immonen · Y-tunnus 1618341-1 · Sivusto on valmisteilla.
+				&copy; {new Date().getFullYear()} Rakennustyö Immonen · Y-tunnus 1618341-1
 			</p>
 			<a
 				class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
