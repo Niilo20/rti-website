@@ -18,7 +18,7 @@ export const references: readonly Reference[] = [
 	{
 		id: 'rakentaminen',
 		title: 'Rakentaminen',
-		description: 'Rakentamiseen liittyviä kuvia.',
+		description: 'Uudisrakennuksia ja muita rakennustöitä vuosien varrelta.',
 		images: [
 			{
 				thumbnail: '/images/references/gallery/rakentaminen/thumbnail/01.webp',
@@ -85,7 +85,7 @@ export const references: readonly Reference[] = [
 	{
 		id: 'remontit-ja-korjaukset',
 		title: 'Remontit ja korjaukset',
-		description: 'Remontteihin ja korjauksiin liittyviä kuvia.',
+		description: 'Kuvia erilaisista remonteista ja korjaustöistä työn eri vaiheissa.',
 		images: [
 			{
 				thumbnail: '/images/references/gallery/remontit-ja-korjaukset/thumbnail/01.webp',
@@ -227,7 +227,7 @@ export const references: readonly Reference[] = [
 	{
 		id: 'terassit-ja-ulkorakennukset',
 		title: 'Terassit ja ulkorakennukset',
-		description: 'Terasseihin ja ulkorakennuksiin liittyviä kuvia.',
+		description: 'Terasseja ja piharakennuksia erilaisiin tarpeisiin ja ympäristöihin.',
 		images: [
 			{
 				thumbnail: '/images/references/gallery/terassit-ja-ulkorakennukset/thumbnail/01.webp',
@@ -284,7 +284,7 @@ export const references: readonly Reference[] = [
 	{
 		id: 'saunat',
 		title: 'Saunat',
-		description: 'Saunoihin ja niiden rakenteisiin liittyviä kuvia.',
+		description: 'Saunarakentamista perustuksista lauteisiin ja viimeistelyyn.',
 		images: [
 			{
 				thumbnail: '/images/references/gallery/saunat/thumbnail/01.webp',
