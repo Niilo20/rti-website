@@ -45,7 +45,7 @@
 					id="page-title"
 					class="mt-1 font-serif text-[clamp(28px,7.7vw,40px)] leading-[1.2] font-bold tracking-tight sm:mt-2 sm:text-[clamp(40px,5.5vw,56px)] lg:text-[clamp(48px,4vw,60px)] lg:leading-[1.12]"
 				>
-					Referenssit
+					Työn jälkiä vuosien varrelta
 				</h1>
 				<div
 					class="mt-4 mb-4 h-0.75 w-12 bg-rti-accent sm:my-5 sm:w-16 lg:h-1 lg:w-14"
