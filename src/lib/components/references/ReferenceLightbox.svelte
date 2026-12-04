@@ -126,18 +126,12 @@
 						</svg>
 					</button>
 				</div>
-				<figure class="flex min-h-0 max-w-full flex-col items-center gap-2">
+				<figure class="flex min-h-0 max-w-full flex-col items-center">
 					<img
 						src={reference.images[imageIndex].full}
 						alt={reference.images[imageIndex].alt}
-						class="block h-auto max-h-[calc(100dvh-12rem)] max-w-full object-contain sm:max-h-[calc(100dvh-14rem)]"
+						class="block h-auto max-h-[calc(100dvh-10rem)] max-w-full object-contain sm:max-h-[calc(100dvh-12rem)]"
 					/>
-					<figcaption
-						class="text-center text-sm leading-relaxed text-neutral-200"
-						aria-live="polite"
-					>
-						{imageIndex + 1} / {reference.images.length} · {reference.images[imageIndex].alt}
-					</figcaption>
 				</figure>
 				<div class="flex justify-between gap-4">
 					<button
