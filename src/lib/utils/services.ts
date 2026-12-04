@@ -13,7 +13,7 @@ export const services = [
 		title: 'Rakentaminen',
 		id: 'rakentaminen',
 		description:
-			'Uudisrakennukset, lisärakennukset ja muut rakennustyöt suunnittelusta toteutukseen.',
+			'Uudisrakennukset, lisärakennukset ja muut rakennustyöt.',
 		items: [
 			'Uudisrakennukset',
 			'Lisärakennukset esim. varastot, autotallit',

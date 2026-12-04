@@ -3,7 +3,6 @@
 	import Hero from '#lib/components/home/Hero.svelte';
 	import ServicesPreview from '#lib/components/home/ServicesPreview.svelte';
 	import ReferencesPreview from '#lib/components/home/ReferencesPreview.svelte';
-	import TestimonialsPreview from '#lib/components/home/TestimonialsPreview.svelte';
 	import ContactInvitation from '#lib/components/shared/ContactInvitation.svelte';
 </script>
 
@@ -21,6 +20,5 @@
 	<Hero />
 	<ServicesPreview />
 	<ReferencesPreview />
-	<TestimonialsPreview />
 	<ContactInvitation />
 </main>

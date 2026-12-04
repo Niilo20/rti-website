@@ -126,26 +126,20 @@
 						</svg>
 					</button>
 				</div>
-				<figure class="flex min-h-0 max-w-full flex-col items-center gap-2">
+				<figure class="flex min-h-0 max-w-full flex-col items-center">
 					<img
 						src={reference.images[imageIndex].full}
 						alt={reference.images[imageIndex].alt}
-						class="block h-auto max-h-[calc(100dvh-12rem)] max-w-full object-contain sm:max-h-[calc(100dvh-14rem)]"
+						class="block h-auto max-h-[calc(100dvh-10rem)] max-w-full object-contain sm:max-h-[calc(100dvh-12rem)]"
 					/>
-					<figcaption
-						class="text-center text-sm leading-relaxed text-neutral-200"
-						aria-live="polite"
-					>
-						{imageIndex + 1} / {reference.images.length} · {reference.images[imageIndex].alt}
-					</figcaption>
 				</figure>
-				<div class="flex justify-between gap-4">
+				<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
 					<button
 						type="button"
 						onclick={() => (imageIndex -= 1)}
 						disabled={imageIndex === 0}
 						aria-label="Edellinen kuva"
-						class="group flex size-11 items-center justify-center rounded-md border border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 enabled:hover:border-neutral-100/50 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+						class="group flex size-11 items-center justify-center justify-self-start rounded-md border border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 enabled:hover:border-neutral-100/50 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
 					>
 						<svg
 							aria-hidden="true"
@@ -162,12 +156,15 @@
 							<path d="m15 18-6-6 6-6" />
 						</svg>
 					</button>
+					<p class="text-center text-sm text-neutral-200" aria-live="polite" aria-atomic="true">
+						{imageIndex + 1} / {reference.images.length}
+					</p>
 					<button
 						type="button"
 						onclick={() => (imageIndex += 1)}
 						disabled={imageIndex === reference.images.length - 1}
 						aria-label="Seuraava kuva"
-						class="group flex size-11 items-center justify-center rounded-md border border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 enabled:hover:border-neutral-100/50 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
+						class="group flex size-11 items-center justify-center justify-self-end rounded-md border border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neutral-100 enabled:hover:border-neutral-100/50 disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none"
 					>
 						<svg
 							aria-hidden="true"
