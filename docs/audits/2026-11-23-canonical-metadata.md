@@ -1,6 +1,6 @@
 # Canonical and route metadata review — 23 November 2026
 
-Related: [Issue #83](https://github.com/VesaMalaska/rti-website/issues/83).
+Related: [Issue #83](https://github.com/Niilo20/rti-website/issues/83).
 Baseline: `origin/main` at `8d8bf13`.
 
 ## Confirmed URL decision and implementation

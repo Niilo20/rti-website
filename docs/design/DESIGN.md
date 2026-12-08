@@ -57,7 +57,7 @@ Homepage section order:
 5. About Mikko — genuine content and approved photograph
 6. Footer
 
-**Services editorial direction (owner-approved 2 November 2026, [Issue #23](https://github.com/VesaMalaska/rti-website/issues/23)):** Restore the Stitch composition's subtle plum PALVELUT eyebrow, prominent Noto Serif heading, short supporting text and restrained plum rule. Use quiet light-surface cards with subtle borders, construction-related line icons and deliberate spacing. Reuse the existing palette; no new tokens, shadows or motion are needed. The latest follow-up authorizes non-interactive visual action placeholders. This supersedes the 31 October instruction to always keep the introduction above the four cards on wide screens.
+**Services editorial direction (owner-approved 2 November 2026, [Issue #23](https://github.com/Niilo20/rti-website/issues/23)):** Restore the Stitch composition's subtle plum PALVELUT eyebrow, prominent Noto Serif heading, short supporting text and restrained plum rule. Use quiet light-surface cards with subtle borders, construction-related line icons and deliberate spacing. Reuse the existing palette; no new tokens, shadows or motion are needed. The latest follow-up authorizes non-interactive visual action placeholders. This supersedes the 31 October instruction to always keep the introduction above the four cards on wide screens.
 
 The four-stage responsive composition uses the existing centered 1360px content cap and gutters:
 

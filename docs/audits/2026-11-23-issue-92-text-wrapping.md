@@ -1,6 +1,6 @@
 # Issue #92 — enlarged text wrapping
 
-Related: [Issue #92](https://github.com/VesaMalaska/rti-website/issues/92),
+Related: [Issue #92](https://github.com/Niilo20/rti-website/issues/92),
 [QA82-02](2026-11-21-issue-82-rendered-accessibility.md#qa82-02--fail--medium--enlarged-text-overflows-on-every-route).
 Baseline: `deb09c3` on `main`. Verification date: 23 November 2026.
 

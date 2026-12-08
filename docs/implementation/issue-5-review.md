@@ -1,6 +1,6 @@
 # Issue #5 — responsive refinement review
 
-Related issue: [Homepage 4/5](https://github.com/VesaMalaska/rti-website/issues/5).
+Related issue: [Homepage 4/5](https://github.com/Niilo20/rti-website/issues/5).
 
 Branch: `refactor/homepage-responsive-refinement`, based on fetched `origin/main`
 at `b94070a` (including the approved header/hero refinements and four genuine

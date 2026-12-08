@@ -1,6 +1,6 @@
 # Issue #4 — homepage sections and footer review
 
-Related issue: [Homepage 3/5](https://github.com/VesaMalaska/rti-website/issues/4).
+Related issue: [Homepage 3/5](https://github.com/Niilo20/rti-website/issues/4).
 
 ## Delivered for review
 

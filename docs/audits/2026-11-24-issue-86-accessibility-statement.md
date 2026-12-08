@@ -1,7 +1,7 @@
 # Issue #86 — voluntary accessibility information
 
 Prepared 24 November 2026 on `feat/issue-86-accessibility-statement`, from
-`origin/main` at `cf67c77`. Related: [Issue #86](https://github.com/VesaMalaska/rti-website/issues/86).
+`origin/main` at `cf67c77`. Related: [Issue #86](https://github.com/Niilo20/rti-website/issues/86).
 
 ## Scope and editorial basis
 
@@ -89,7 +89,7 @@ Cloudflare setting or publication change is part of this PR.
 
 ## Review revision — 24 November
 
-[Latest WOLFY feedback](https://github.com/VesaMalaska/rti-website/pull/104#issuecomment-7124174380)
+[Latest WOLFY feedback](https://github.com/Niilo20/rti-website/pull/104#issuecomment-7124174380)
 reports **manual QA approved for the implementation**, but explicitly withholds
 merge approval pending the public wording revision. This is owner-reported
 acceptance, not additional independent testing by Dingu.

@@ -1,6 +1,6 @@
 # Issue #6 — homepage technical quality review
 
-Related issue: [Homepage 5/5](https://github.com/VesaMalaska/rti-website/issues/6).
+Related issue: [Homepage 5/5](https://github.com/Niilo20/rti-website/issues/6).
 Base: fetched `origin/main` at `d0331f0`, including PR #21. Branch:
 `audit/homepage-accessibility-seo-performance`. Homepage only; no redesign or launch.
 

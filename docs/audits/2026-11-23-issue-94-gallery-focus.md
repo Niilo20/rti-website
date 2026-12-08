@@ -1,6 +1,6 @@
 # Issue #94 — gallery focus visibility
 
-Related: [Issue #94](https://github.com/VesaMalaska/rti-website/issues/94),
+Related: [Issue #94](https://github.com/Niilo20/rti-website/issues/94),
 [QA82-04/05](2026-11-21-issue-82-rendered-accessibility.md#qa82-04--fail--low--gallery-endpoint-loses-visible-focus).
 Baseline: `023276d` on `main`. Verification date: 23 November 2026.
 

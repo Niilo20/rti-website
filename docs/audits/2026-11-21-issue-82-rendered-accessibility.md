@@ -1,6 +1,6 @@
 # RTI rendered accessibility and interaction QA — 21 November 2026
 
-Related: [Issue #82](https://github.com/VesaMalaska/rti-website/issues/82),
+Related: [Issue #82](https://github.com/Niilo20/rti-website/issues/82),
 [previous audit](2026-11-19-sitewide-seo-accessibility.md).
 Baseline: freshly fetched `origin/main`, **`44a494bc31496fca3d53217a0cb73d78abb49dfc`**,
 including merged #80/#81 fixes (PRs #89/#90). Branch:
@@ -26,7 +26,7 @@ native browser zoom checks remain open. This report does **not** establish WCAG
   no package installation or project dependency change was necessary.
 - Read `AGENTS.md`, `ROADMAP.md`, design reference and the previous audit. Phase 2G
   is absent from this main revision: read its proposed text in the still-open
-  [PR #77](https://github.com/VesaMalaska/rti-website/pull/77), without merging it.
+  [PR #77](https://github.com/Niilo20/rti-website/pull/77), without merging it.
 - One-off test scripts, JSON measurements and screenshots are in local
   `/tmp/rti82*`; they are temporary working evidence, not repository test infrastructure.
   Reproduction steps and material measurements are recorded below so this report
@@ -124,7 +124,7 @@ manual pixel analysis below found defects that axe did not report.
 ### QA82-01 — FAIL · medium · lightbox backdrop
 
 `/referenssit`, `ReferenceLightbox.svelte`.
-[Follow-up #91](https://github.com/VesaMalaska/rti-website/issues/91).
+[Follow-up #91](https://github.com/Niilo20/rti-website/issues/91).
 
 **Reproduce:** Chromium, 390 × 900: open Rakentaminen image 1/12; click **(195,137)**
 above the panel (panel top ≈275). At 1440 × 900 click **(65,450)** to its left
@@ -141,7 +141,7 @@ sizes/points, inside clicks, drag-out, Escape/Close and trigger-focus restoratio
 ### QA82-02 — FAIL · medium · enlarged text overflows on every route
 
 Headings, Palvelut hero and Yhteys email.
-[Follow-up #92](https://github.com/VesaMalaska/rti-website/issues/92).
+[Follow-up #92](https://github.com/Niilo20/rti-website/issues/92).
 
 **Reproduce:** Chromium, 390 × 844; after fonts load, snapshot then double computed
 font sizes of body descendants, keeping root size, layout dimensions and viewport
@@ -170,7 +170,7 @@ and real browser zoom, preserving normal design.
 ### QA82-03 — FAIL · medium · narrow hero contrast
 
 Primarily `/palvelut`; homepage subtitle at 320px.
-[Follow-up #93](https://github.com/VesaMalaska/rti-website/issues/93).
+[Follow-up #93](https://github.com/Niilo20/rti-website/issues/93).
 
 **Reproduce:** Chromium, device scale 1, height 900, page at scroll top; inspect the
 following text positions. Foreground is **rgb(246,239,230)** in each case.
@@ -200,7 +200,7 @@ intermediate widths and human readability review on real displays.
 ### QA82-04 — FAIL · low · gallery endpoint loses visible focus
 
 `/referenssit`, `ReferenceGallery.svelte`.
-[Follow-up #94](https://github.com/VesaMalaska/rti-website/issues/94).
+[Follow-up #94](https://github.com/Niilo20/rti-website/issues/94).
 
 **Reproduce:** Chromium, 390 × 900 or 1440 × 900; keyboard-focus Rakentaminen's
 “Seuraavat kohteen kuvat”; press Enter four times, allowing each slide to finish.
@@ -242,10 +242,10 @@ offscreen thumbnails excluded. **Verify:** every gallery edge/page and narrow wi
   focus visibility across all target sizes; dialer/mail handoff without completing
   a call/message. Review image descriptions factually; matching UI strings do not
   independently establish accuracy of every #81 alternative.
-- Address [#91](https://github.com/VesaMalaska/rti-website/issues/91),
-  [#92](https://github.com/VesaMalaska/rti-website/issues/92),
-  [#93](https://github.com/VesaMalaska/rti-website/issues/93) and
-  [#94](https://github.com/VesaMalaska/rti-website/issues/94) in focused follow-ups;
+- Address [#91](https://github.com/Niilo20/rti-website/issues/91),
+  [#92](https://github.com/Niilo20/rti-website/issues/92),
+  [#93](https://github.com/Niilo20/rti-website/issues/93) and
+  [#94](https://github.com/Niilo20/rti-website/issues/94) in focused follow-ups;
   rerun their reproduction steps. Keep remaining #82 checks open until performed.
 - Node **v26.13.1**, pnpm **11.22.0**: `pnpm check` **PASS (0 errors/0 warnings)**,
   `pnpm lint` **PASS**, `pnpm build` **PASS**; build emitted only the existing
