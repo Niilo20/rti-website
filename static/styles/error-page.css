@@ -1,0 +1,136 @@
+/* Both error documents use these styles, including the standalone static page. */
+.error-page {
+	display: flex;
+	min-height: 100dvh;
+	flex-direction: column;
+	margin: 0;
+	background: var(--rti-background);
+	color: var(--rti-text-primary);
+	font-family: var(--rti-font-sans);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.error-header,
+.error-footer {
+	background: var(--rti-dark);
+	color: var(--rti-text-inverse);
+}
+
+.error-header-inner {
+	display: flex;
+	min-height: 4rem;
+	width: min(100% - 40px, 1360px);
+	align-items: center;
+	margin-inline: auto;
+}
+
+.error-logo {
+	display: inline-flex;
+	min-height: 2.75rem;
+	max-width: 100%;
+	align-items: center;
+}
+
+.error-logo img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 2.25rem;
+	object-fit: contain;
+}
+
+.error-logo:focus-visible,
+.error-home:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+.error-content {
+	display: grid;
+	flex: 1;
+	place-items: center;
+	padding: clamp(2.5rem, 8vh, 5rem) 1.25rem;
+	text-align: center;
+}
+
+.error-content > div {
+	width: min(100%, 45rem);
+}
+
+.error-status {
+	margin: 0;
+	color: var(--rti-accent);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+}
+
+.error-content h1 {
+	margin: 0.5rem 0 0;
+	font-family: var(--rti-font-serif);
+	font-size: clamp(1.875rem, 4vw, 3.25rem);
+	font-weight: 700;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.error-description {
+	margin: 1rem 0 0;
+	color: var(--rti-text-secondary);
+	line-height: 1.625;
+}
+
+.error-home {
+	box-sizing: border-box;
+	display: inline-flex;
+	min-height: 3rem;
+	align-items: center;
+	justify-content: center;
+	margin-top: 1.75rem;
+	padding: 0.875rem 1.5rem;
+	border-radius: 0.25rem;
+	background: var(--rti-dark);
+	color: var(--rti-text-inverse);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.error-home:hover {
+	background: var(--rti-olive);
+}
+
+.error-home:focus-visible {
+	outline-color: var(--rti-accent);
+}
+
+.error-footer {
+	padding: 1.25rem;
+	font-size: 0.875rem;
+	text-align: center;
+}
+
+@media (min-width: 40rem) {
+	.error-header-inner {
+		min-height: 4.75rem;
+		width: min(100% - 64px, 1360px);
+	}
+
+	.error-logo img {
+		height: 2.5rem;
+	}
+}
+
+@media (min-width: 64rem) {
+	.error-header-inner {
+		min-height: 5.5rem;
+		width: min(100% - 128px, 1360px);
+	}
+
+	.error-logo img {
+		height: 2.75rem;
+	}
+}

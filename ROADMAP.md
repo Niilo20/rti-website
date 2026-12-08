@@ -8,9 +8,9 @@
 
 ## Release preparation and owner gates
 
-- The repository uses strict SvelteKit static output and a Workers Static Assets configuration for `build/`. The [deployment and rollback runbook](README.md#cloudflare-workers-static-assets) covers the build settings, preview protection, handover and post-deployment checks. Production deployment, repository transfer and enabling indexing each require separate explicit WOLFY approval.
-- [#78](https://github.com/VesaMalaska/rti-website/issues/78) tracks Mikko and Wolfy's final sign-off on copy, service area, business/contact details and photo publication rights. [PR #110](https://github.com/VesaMalaska/rti-website/pull/110) removed the fictional testimonials. The bundled OFL notices and recovered font provenance are recorded in [#79](https://github.com/VesaMalaska/rti-website/issues/79) and the [font record](static/fonts/README.md).
-- [#83](https://github.com/VesaMalaska/rti-website/issues/83) and [#84](https://github.com/VesaMalaska/rti-website/issues/84) retain hosted HTTPS, redirect, canonical, 404, sitemap, robots and social preview verification. The existing sitemap retains five URLs. [#86](https://github.com/VesaMalaska/rti-website/issues/86) retains final editorial and feedback-channel sign-off and the accessibility statement indexing decision.
+- Cloudflare Workers Static Assets is the selected production host for the strict SvelteKit static build. [#111](https://github.com/VesaMalaska/rti-website/issues/111) adds the branded 404 pages and corrects the References meta description. The [deployment and rollback runbook](README.md#cloudflare-workers-static-assets) covers the build settings, preview protection, handover and hosted checks. Production deployment, repository transfer and enabling indexing each require separate explicit WOLFY approval.
+- Wolfy confirmed business ID `1618341-1` on 8 December 2026. [PR #110](https://github.com/VesaMalaska/rti-website/pull/110) removed the example testimonials. Font provenance and license verification are complete in [#79](https://github.com/VesaMalaska/rti-website/issues/79), and the [font record](static/fonts/README.md) documents the bundled OFL notices. [#78](https://github.com/VesaMalaska/rti-website/issues/78) still tracks Mikko and Wolfy's final approval of copy, service area, contact details and photo publication rights.
+- [#83](https://github.com/VesaMalaska/rti-website/issues/83) and [#84](https://github.com/VesaMalaska/rti-website/issues/84) retain hosted HTTPS, redirect, canonical, 404, sitemap, robots and social preview verification. The accessibility statement stays out of the five-entry sitemap pending the final indexing decision in [#86](https://github.com/VesaMalaska/rti-website/issues/86), which also retains final wording and feedback-channel approval.
 - [#33](https://github.com/VesaMalaska/rti-website/issues/33) tracks final Palvelut and Referenssit integration QA. [#85](https://github.com/VesaMalaska/rti-website/issues/85) tracks performance measurement. Record owner browser/device, keyboard and contact-action QA before public release.
 
 ## Purpose
@@ -304,10 +304,10 @@ Replace the current individual-project section headings/grouping with **exactly 
 
 ### 2G.1 — Publication blockers and client decisions (P0)
 
-- **CROSS-01 / SEO-01 — Content and permissions (Mikko + Wolfy):** Obtain final approval for service/area descriptions, references, contact and other provisional copy, photos and publication rights. Replace fictional homepage testimonials with genuine permission-approved anonymous feedback **or remove the section**. Do not publish fabricated quotes even when visibly labeled as examples. Correct remaining unfinished notices and route descriptions only against approved facts.
-- **CROSS-02 — Font licensing:** Locate the authentic license notices corresponding to the Noto font files under `static/fonts/`, include the required notices in the distributable project, and verify matching provenance. Do not invent a license or replace fonts as a workaround.
+- **CROSS-01 / SEO-01 — Content and permissions (Mikko + Wolfy):** Obtain final approval for service/area descriptions, references, contact and other provisional copy, photos and publication rights. The example testimonials have been removed and the business ID has been confirmed. Correct remaining unfinished notices and route descriptions only against approved facts.
+- **CROSS-02 — Font licensing (complete):** The corresponding original OFL notices ship with the static build, and the recovered source package established provenance for the bundled Noto fonts. See the [font record](static/fonts/README.md).
 
-**Gate:** Both blockers resolved and evidence recorded before public launch; owner/client validation is not a Dingu-only coding task.
+**Gate:** Record the remaining owner and client approvals before public launch.
 
 ### 2G.2 — Confirmed accessibility/data issues (P1)
 
@@ -328,7 +328,7 @@ Replace the current individual-project section headings/grouping with **exactly 
 ### 2G.4 — Accessibility statement and launch verification (P2)
 
 - **CROSS-03 — Accessibility statement:** First establish whether statutory obligations apply and what standard/statement is appropriate. Finish the actual rendered accessibility assessment. Then prepare a factual Finnish `/saavutettavuusseloste` with assessor/method/date, known limitations, approved feedback contact and a footer link. Do not assert full compliance or statutory duty from assumptions.
-- **Release gate:** Obtain final client copy/photo and customer-feedback permission, resolve font notices and critical usability problems, approve production domain and metadata, check all five routes and responsive states, and review the accessibility statement decision. **Keep `noindex` until a separate, explicit WOLFY publication approval**; remove it only in a separately scoped launch PR, then verify generated HTML and response headers before any indexing/sitemap submission.
+- **Release gate:** Obtain final client copy and photo permission, resolve any critical usability problems, verify the approved production domain and metadata on the host, check all six routes and responsive states, and review the accessibility statement decision. **Keep `noindex` until a separate, explicit WOLFY publication approval**. Remove it only in a separately scoped launch PR, then verify generated HTML and response headers before any indexing or sitemap submission.
 
 ### Implementation and issue discipline
 
