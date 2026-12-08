@@ -1,8 +1,17 @@
 # RTI Website — Development Roadmap
 
-**Status:** Multipage development underway; `/`, `/palvelut`, `/referenssit`, `/mikko`, and `/yhteys` have implementation baselines. Client-requested refinements and launch checks remain open; this is not publication approval.  
-**Current scope:** Existing site routes plus the 2026-11-18 client updates in Phase 2F, including a planned `/saavutettavuusseloste` page, favicon integration, and site-wide SEO review.  
+**Status:** Six pages are implemented and prerendered, including `/saavutettavuusseloste`. The December refinements are merged and the example testimonials have been removed. All six pages retain `noindex`.
+
+**Current scope:** Cloudflare Workers Static Assets release preparation in [#111](https://github.com/VesaMalaska/rti-website/issues/111). See the current release gates below.
+
 **Development method:** Codex implementation → pull request → human code review and manual QA → approval and merge
+
+## Release preparation and owner gates
+
+- The repository uses strict SvelteKit static output and a Workers Static Assets configuration for `build/`. The [deployment and rollback runbook](README.md#cloudflare-workers-static-assets) covers the build settings, preview protection, handover and post-deployment checks. Production deployment, repository transfer and enabling indexing each require separate explicit WOLFY approval.
+- [#78](https://github.com/VesaMalaska/rti-website/issues/78) tracks Mikko and Wolfy's final sign-off on copy, service area, business/contact details and photo publication rights. [PR #110](https://github.com/VesaMalaska/rti-website/pull/110) removed the fictional testimonials. The bundled OFL notices and recovered font provenance are recorded in [#79](https://github.com/VesaMalaska/rti-website/issues/79) and the [font record](static/fonts/README.md).
+- [#83](https://github.com/VesaMalaska/rti-website/issues/83) and [#84](https://github.com/VesaMalaska/rti-website/issues/84) retain hosted HTTPS, redirect, canonical, 404, sitemap, robots and social preview verification. The existing sitemap retains five URLs. [#86](https://github.com/VesaMalaska/rti-website/issues/86) retains final editorial and feedback-channel sign-off and the accessibility statement indexing decision.
+- [#33](https://github.com/VesaMalaska/rti-website/issues/33) tracks final Palvelut and Referenssit integration QA. [#85](https://github.com/VesaMalaska/rti-website/issues/85) tracks performance measurement. Record owner browser/device, keyboard and contact-action QA before public release.
 
 ## Purpose
 
@@ -10,7 +19,7 @@ Build the Rakennustyö Immonen homepage as the reference implementation for the 
 
 **Hopping Wolf principle:** AI removes repetitive technical burden so we can concentrate on the real problem, user experience and thoughtful craftsmanship. Working code is the starting point, not the definition of a finished product.
 
-The original homepage sprint plan is retained below as a historical baseline. Phase 2 is defined after it. No TopHat orchestration, mandatory TDD, Vitest or Playwright is required.
+The original sprint plans and pre-launch audit are retained below as historical context. The current release gates above supersede earlier implementation status. No TopHat orchestration, mandatory TDD, Vitest or Playwright is required.
 
 ## Design authority and prerequisites
 
