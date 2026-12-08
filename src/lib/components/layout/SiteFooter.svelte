@@ -5,8 +5,7 @@
 	import { navigation } from '#lib/utils/navigation.ts';
 
 	function isCurrent(href: (typeof navigation)[number]['href']) {
-		// Route IDs stay consistent when resolve() emits relative links during prerendering.
-		return page.route.id === href;
+		return !page.error && page.route.id === href;
 	}
 </script>
 
@@ -70,7 +69,9 @@
 			<a
 				class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
 				href={resolve('/saavutettavuusseloste')}
-				aria-current={page.route.id === '/saavutettavuusseloste' ? 'page' : undefined}
+				aria-current={!page.error && page.route.id === '/saavutettavuusseloste'
+					? 'page'
+					: undefined}
 			>
 				Saavutettavuusseloste
 			</a>

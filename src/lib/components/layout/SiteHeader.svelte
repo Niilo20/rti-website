@@ -25,8 +25,7 @@
 	}
 
 	function isCurrent(href: NavHref) {
-		// Route IDs stay consistent when resolve() emits relative links during prerendering.
-		return href !== undefined && page.route.id === href;
+		return !page.error && href !== undefined && page.route.id === href;
 	}
 
 	$effect(() => {

@@ -10,7 +10,7 @@
 
 <PageMetadata
 	title="Referenssit – Rakennustyö Immonen"
-	description="Rakennustyö Immosen kohdekuvat ja tarkemmat tiedot odottavat vahvistusta."
+	description="Tutustu Rakennustyö Immosen toteuttamiin rakennus- ja remonttikohteisiin, terasseihin, ulkorakennuksiin ja saunoihin."
 />
 
 <main id="main" tabindex="-1">
