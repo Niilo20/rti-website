@@ -1,6 +1,6 @@
 # RTI pre-launch SEO and accessibility audit — 19 November 2026
 
-Related: [Issue #75](https://github.com/VesaMalaska/rti-website/issues/75).
+Related: [Issue #75](https://github.com/Niilo20/rti-website/issues/75).
 Audited baseline: fetched `origin/main`, commit `a2298f226fc085310fe54e30d69aca661bd4a7ac`
 (includes PR #74). Branch: `audit/issue-75-sitewide-seo-accessibility`.
 
@@ -229,7 +229,7 @@ header/mobile/footer.** **Evidence:** `SiteHeader.svelte:27` and
 `SiteFooter.svelte:7` compare `page.url.pathname` with `resolve(href)`. Each built
 document contains **zero `aria-current` attributes**; header `current-page` classes
 are absent too. For example `/mikko` is compared with `./mikko` during prerendering.
-This confirms the [PR #74 observation](https://github.com/VesaMalaska/rti-website/pull/74).
+This confirms the [PR #74 observation](https://github.com/Niilo20/rti-website/pull/74).
 
 **Expected/minimal follow-up:** compare normalized route identity/pathnames,
 keeping `resolve()` for link destinations. Provide one current link per navigation

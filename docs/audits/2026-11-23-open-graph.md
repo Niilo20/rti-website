@@ -1,6 +1,6 @@
 # Open Graph preparation — 23 November 2026
 
-Related: [Issue #84](https://github.com/VesaMalaska/rti-website/issues/84).
+Related: [Issue #84](https://github.com/Niilo20/rti-website/issues/84).
 Baseline: `origin/main` at `4a4d485`, including merged canonical and sitemap PRs
 #101 and #102. This implements the bounded social metadata scope approved in
 Issue #84 on 23 November; it does not complete deferred release acceptance.

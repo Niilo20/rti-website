@@ -1,7 +1,7 @@
 # Issue #93 — narrow hero contrast
 
 Baseline: latest fetched `origin/main`, `0a4ea9d37a66b926e7739d52c426cce4152115a7`.
-Related: [Issue #93](https://github.com/VesaMalaska/rti-website/issues/93) and
+Related: [Issue #93](https://github.com/Niilo20/rti-website/issues/93) and
 [original rendered audit](2026-11-21-issue-82-rendered-accessibility.md#qa82-03--fail--medium--narrow-hero-contrast).
 
 ## Change and cause

@@ -2,13 +2,15 @@
 
 This is the **repository-level working agreement for Codex**. Keep it practical and lightweight. Read `ROADMAP.md` before implementing a sprint chunk.
 
+Mikko owns the GitHub repository. Wolfy is the authorized developer and technical reviewer and gives explicit **WOLFY APPROVAL** after human code review and manual QA.
+
 ## GitHub issue-driven tasks
 
 GitHub Issues are the primary source of implementation task requirements.
 
-When the owner assigns an issue by number, such as "Implement Issue #92":
+When Mikko or Wolfy assigns an issue by number, such as "Implement Issue #92":
 
-1. Interpret the number as an issue in this repository (`VesaMalaska/rti-website`), unless another repository is explicitly specified.
+1. Interpret the number as an issue in this repository (`Niilo20/rti-website`), unless another repository is explicitly specified.
 2. Read the actual GitHub issue, including its requirements, acceptance criteria and relevant references, before implementing.
 3. Read `ROADMAP.md`, `AGENTS.md` and other relevant project documentation for context and constraints.
 4. Implement only the assigned issue. If requirements are ambiguous or conflict with approved decisions, ask for clarification rather than guessing.
@@ -16,7 +18,7 @@ When the owner assigns an issue by number, such as "Implement Issue #92":
 
 If the issue cannot be retrieved, report that limitation. Do not invent its requirements.
 
-A short instruction such as **"Implement Issue #92"** is sufficient to initiate a task. The owner does not need to repeat the issue description in the prompt.
+A short instruction such as **"Implement Issue #92"** is sufficient to initiate a task. The person assigning the issue does not need to repeat its description in the prompt.
 
 Never merge a PR without explicit **WOLFY APPROVAL**.
 
@@ -191,7 +193,7 @@ The header and footer belong to the shared site layout even though they appear i
 1. Work on a focused feature branch; create a pull request targeting `main`. Never commit directly to `main`.
 2. Before opening or updating a PR, run `pnpm check`, `pnpm lint` and `pnpm build` for code changes. If a command cannot be run or fails, report that accurately; do not claim success.
 3. Describe the implemented chunk, files/behavior changed, commands run, responsive/manual checks actually completed, notable decisions and remaining issues.
-4. Request **human code review and manual QA**. The owner decides acceptance and merge. Do not merge or expand scope without explicit approval.
+4. Request **human code review and manual QA**. Wolfy reviews the change and gives explicit **WOLFY APPROVAL** before merge. Seek explicit approval before expanding scope.
 5. Do not mark a chunk complete simply because code compiles. Visual fidelity, content accuracy, accessibility and real interaction behavior must be reviewed.
 6. When making structural refactors, clearly identify moved components and confirm that behavior and page composition remain unchanged.
 

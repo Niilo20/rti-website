@@ -40,7 +40,7 @@ characters for Sans regular, 3,091 for Sans italic, and 2,965 for Serif regular.
 
 ### Earlier provenance limitation (resolved by the recovered package below)
 
-[PR #10](https://github.com/VesaMalaska/rti-website/pull/10) describes the bundled
+[PR #10](https://github.com/Niilo20/rti-website/pull/10) describes the bundled
 WOFF2 files as locally converted. They entered the main history in commit
 `1b2101beb3ba73c628311ecfbc64b25a5b1c890e`; neither the original input TTFs nor
 the download URLs, conversion tool/version or command were recorded there.
@@ -173,7 +173,7 @@ notices found exactly one changed line: the archive's introductory FAQ URL is
 existing authentic notices are preserved without modification; this is not a
 byte-identity claim for the archive and repository notice files.
 
-[Issue #79](https://github.com/VesaMalaska/rti-website/issues/79) can reasonably
+[Issue #79](https://github.com/Niilo20/rti-website/issues/79) can reasonably
 be closed by the owner after human review and **WOLFY APPROVAL** of this
 record and verification that the existing notices ship with the distribution.
 No material font-data discrepancy needs further investigation. The owner's
