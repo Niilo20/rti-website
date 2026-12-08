@@ -11,7 +11,7 @@ This is the **small, practical design reference** for the Rakennustyö Immonen h
 
 ## Color palette
 
-The Tailwind CSS v4 theme is defined in `src/routes/layout.css`. Colors used by the standalone 404 page are declared in `static/styles/rti-theme.css` and mapped into the Tailwind theme.
+The Tailwind CSS v4 theme is defined in `src/routes/layout.css`, including the tokens used by the shared 404 content.
 
 | Design role                 | Hex       | Tailwind utility example      |
 | --------------------------- | --------- | ----------------------------- |
@@ -41,7 +41,7 @@ The fixed sticky header background spans the full viewport width, including ultr
 - Hero, section and service headings: **Noto Serif**, generally 700.
 - Tailwind: `font-sans` and `font-serif`; the CSS theme maps these to the approved families with fallbacks.
 - Use Finnish diacritics correctly (ä, ö, å), appropriate line height and responsive line breaks.
-- **Noto font files are bundled and loaded locally** from `static/fonts/`: variable Noto Sans regular/italic and Noto Serif regular. Both 404 pages and the Tailwind theme use the `@font-face` definitions in `static/styles/rti-theme.css`. The verified original OFL notices ship with the static build. See the [font provenance record](../../static/fonts/README.md) for sources and checksums.
+- **Noto font files are bundled and loaded locally** from `static/fonts/`: variable Noto Sans regular/italic and Noto Serif regular. The `@font-face` definitions in `src/routes/layout.css` apply to both 404 pages. The verified original OFL notices ship with the static build. See the [font provenance record](../../static/fonts/README.md) for sources and checksums.
 - Use the approved full-name logo SVG; **do not render the brand mark as ordinary heading text**.
 
 ## Homepage visual direction

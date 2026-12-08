@@ -23,7 +23,9 @@ pnpm exec wrangler dev --local
 
 ## Cloudflare Workers Static Assets
 
-Cloudflare Workers Static Assets is the selected production host. SvelteKit prerenders all six pages with strict `adapter-static` and writes the deployable site to `build/`. Cloudflare serves that directory directly. `drop-trailing-slash` normalizes HTML URLs to their extensionless canonicals, and `404-page` serves the branded Finnish `404.html` with HTTP 404 for missing paths. During SvelteKit development, `+error.svelte` uses the same visual design and shows the actual error status. Both error pages carry `noindex`. See [Cloudflare HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) and [custom 404 routing](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
+Cloudflare Workers Static Assets is the selected production host. Strict `adapter-static` prerenders the six content pages and the dedicated `/404` route into `build/`. The `/404` route generates `build/404.html` with the normal site header and footer. Cloudflare’s `404-page` routing serves this document with HTTP 404 for missing paths. Asset and navigation links use root-relative URLs so they work at any missing URL depth. `drop-trailing-slash` normalizes HTML URLs to their extensionless canonicals. See [Cloudflare HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) and [custom 404 routing](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
+
+SvelteKit's `+error.svelte` uses the same content component and shared layout, with the actual error status. Both error pages carry `noindex`.
 
 After separate deployment approval, configure Workers Builds in the owner's Cloudflare account with the following values. Set up any Git integration with the owner's explicit approval, since connecting the production branch can trigger a deployment. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and the [build image version selection](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/).
 
